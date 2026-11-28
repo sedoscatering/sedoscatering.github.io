@@ -169,28 +169,37 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .loading{padding:60px 16px;text-align:center;color:var(--muted)}
 
 /* delivery picker */
-.dl{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px}
-.dl.need{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
-.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.cal-h b{font-size:15.5px;font-weight:800}
-.cal-h button{width:40px;height:40px;border-radius:10px;font-size:20px;font-weight:800;color:var(--primary)}
-.cal-h button:hover:not([disabled]){background:rgba(0,0,0,.05)}
-.cal-h button[disabled]{opacity:.25}
-.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal-g .wd{font-size:11.5px;font-weight:800;color:var(--muted);padding:4px 0;text-transform:uppercase}
-.cal-g button{height:40px;border-radius:10px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-.cal-g button:not([disabled]):hover{background:rgba(0,0,0,.05)}
-.cal-g button[disabled]{color:var(--muted);opacity:.38;text-decoration:line-through;text-decoration-thickness:1px}
-.cal-g button.today{box-shadow:inset 0 0 0 1.5px var(--line)}
-.cal-g button[aria-pressed="true"]{background:var(--add);color:var(--on-add);opacity:1}
-.slots-h{font-size:13.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:212px;overflow-y:auto;padding:2px}
-.slots button{min-height:42px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;background:#fff}
+.blk-h.first{margin-top:4px}
+.dlf{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;min-height:64px}
+.dlf:hover{border-color:var(--add)}
+.dlf .ic{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--add);color:var(--on-add)}
+.dlf .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dlf .tx{flex:1;min-width:0}
+.dlf .tx b{display:block;font-size:15.5px;font-weight:800;color:var(--ink)}
+.dlf .tx small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.dlf .tx .dlph{color:var(--tag)}
+.dlf .chev{font-size:24px;color:var(--muted);line-height:1}
+.dlf.set{border-color:var(--add);background:rgba(0,0,0,.015)}
+.dlf.need{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.dl-err{margin-top:8px;color:#b3261e;font-weight:800;font-size:14px}
+.dl-none{color:var(--muted);font-size:14.5px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:16px}
+.dlp{position:fixed;inset:0;z-index:72;background:rgba(20,20,8,.5);display:flex;align-items:flex-end;justify-content:center}
+.dlp-c{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:dlpIn .24s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.dlp{align-items:center}.dlp-c{border-radius:22px}}
+@keyframes dlpIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.dlp-b{padding:6px 0 calc(16px + env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.dlp-lb{font-size:13.5px;font-weight:800;color:var(--muted);margin:6px 18px 8px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 18px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.days button{flex:0 0 66px;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums}
+.days button small{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.days button b{font-size:21px;font-weight:800;line-height:1.15}
+.days button i{font-style:normal;font-size:12px;color:var(--muted)}
+.days button[aria-pressed="true"]{background:var(--add);border-color:var(--add);color:var(--on-add)}
+.days button[aria-pressed="true"] small,.days button[aria-pressed="true"] i{color:var(--on-add);opacity:.85}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;overflow-y:auto;padding:2px 18px 4px;min-height:0;flex:1 1 auto;max-height:46vh;max-height:46dvh}
+.slots button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums;background:#fff}
 .slots button:hover{border-color:var(--add)}
 .slots button[aria-pressed="true"]{background:var(--tag);border-color:var(--tag);color:var(--on-tag)}
-.dl-sum{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.04);font-weight:800;font-size:14.5px}
-.dl-err{margin-top:10px;color:#b3261e;font-weight:800;font-size:14px}
-.dl-none{color:var(--muted);font-size:14.5px;padding:8px 0}
 
 /* campaign popup */
 .pov{position:fixed;inset:0;z-index:75;background:rgba(20,20,8,.58);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -358,9 +367,10 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden>
   <div class="sh-head"><h2 id="sh-t"></h2><button class="x" type="button" data-act="close" id="sh-x">×</button></div>
   <div class="sh-body" id="sh-body">
+    <div class="blk-h first"><h3><span id="dl-t"></span> <span class="req">*</span></h3></div>
+    <div id="dl"></div>
+    <div class="blk-h"><h3 id="ls-t"></h3></div>
     <div id="sh-list"></div>
-    <div class="blk-h"><h3><span id="dl-t"></span> <span class="req">*</span></h3></div>
-    <div class="dl" id="dl"></div>
     <div class="sh-form">
       <input id="f-nm" type="text" autocomplete="name" maxlength="80">
       <textarea id="f-note" maxlength="500"></textarea>
@@ -377,6 +387,12 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
   </div>
 </div>
 
+<div class="dlp" id="dlp" role="dialog" aria-modal="true" aria-labelledby="dlp-t" hidden>
+  <div class="dlp-c">
+    <div class="sh-head"><h2 id="dlp-t"></h2><button class="x" type="button" data-dl="close" id="dlp-x">×</button></div>
+    <div class="dlp-b" id="dlp-b"></div>
+  </div>
+</div>
 <div class="pov" id="pov" hidden></div>
 <div class="consent" id="consent" role="region" hidden></div>
 
@@ -406,7 +422,7 @@ var STR={
   hello:"Merhaba! {n} web sitesinden yazıyorum. Menü ve sipariş hakkında bilgi almak istiyorum.",ask:"Merhaba! {n} web sitesinden yazıyorum. Şu ürünle ilgileniyorum: ",
   msgHi:"Merhaba {n}! Web sitenizden sipariş veriyorum:",msgName:"Ad",msgNote:"Not / adres",menu:"Menü kategorileri",
   unitPc:"adet",unitKg:"kg",oneKg:"1 kg",onePc:"1 adet",inside:"İçindekiler",
-  dlTitle:"Teslimat zamanı",pickTime:"Saat seçin",noSlots:"Şu anda uygun teslimat zamanı yok. Lütfen WhatsApp'tan yazın.",
+  dlTitle:"Teslimat zamanı",dlTap:"Gün ve saat seçmek için dokunun",dlChange:"Değiştirmek için dokunun",pickDay:"Gün seçin",listT:"Ürünler",pickTime:"Saat seçin",noSlots:"Şu anda uygun teslimat zamanı yok. Lütfen WhatsApp'tan yazın.",
   needTime:"Lütfen teslimat günü ve saatini seçin.",chosen:"Seçilen",dlMsg:"Teslimat zamanı",prevM:"Önceki ay",nextM:"Sonraki ay",
   badge:"Kampanya",endsIn:"Bitmesine kalan",cdU:["gün","sa","dk","sn"],browse:"Menüye göz at",ctaDef:"Hemen incele",
   promoAsk:"Merhaba! {n} web sitesindeki şu kampanya hakkında bilgi almak istiyorum: ",tz:"Bakü saati, GMT+4",
@@ -418,7 +434,7 @@ var STR={
   hello:"Salam! {n} saytından yazıram. Menyu və sifariş barədə məlumat almaq istəyirəm.",ask:"Salam! {n} saytından yazıram. Bu məhsulla maraqlanıram: ",
   msgHi:"Salam {n}! Saytınızdan sifariş verirəm:",msgName:"Ad",msgNote:"Qeyd / ünvan",menu:"Menyu kateqoriyaları",
   unitPc:"ədəd",unitKg:"kq",oneKg:"1 kq",onePc:"1 ədəd",inside:"Tərkibi",
-  dlTitle:"Çatdırılma vaxtı",pickTime:"Saat seçin",noSlots:"Hazırda uyğun çatdırılma vaxtı yoxdur. Zəhmət olmasa WhatsApp-a yazın.",
+  dlTitle:"Çatdırılma vaxtı",dlTap:"Gün və saat seçmək üçün toxunun",dlChange:"Dəyişmək üçün toxunun",pickDay:"Gün seçin",listT:"Məhsullar",pickTime:"Saat seçin",noSlots:"Hazırda uyğun çatdırılma vaxtı yoxdur. Zəhmət olmasa WhatsApp-a yazın.",
   needTime:"Zəhmət olmasa çatdırılma günü və saatını seçin.",chosen:"Seçilib",dlMsg:"Çatdırılma vaxtı",prevM:"Əvvəlki ay",nextM:"Növbəti ay",
   badge:"Kampaniya",endsIn:"Bitməsinə qalıb",cdU:["gün","saat","dəq","san"],browse:"Menyuya bax",ctaDef:"İndi bax",
   promoAsk:"Salam! {n} saytındakı bu kampaniya barədə məlumat almaq istəyirəm: ",tz:"Bakı vaxtı, GMT+4",
@@ -430,7 +446,7 @@ var STR={
   hello:"Здравствуйте! Пишу с сайта {n}. Хочу узнать о меню и заказе.",ask:"Здравствуйте! Пишу с сайта {n}. Интересует: ",
   msgHi:"Здравствуйте, {n}! Оформляю заказ с вашего сайта:",msgName:"Имя",msgNote:"Комментарий / адрес",menu:"Категории меню",
   unitPc:"шт",unitKg:"кг",oneKg:"1 кг",onePc:"1 шт",inside:"Состав",
-  dlTitle:"Время доставки",pickTime:"Выберите время",noSlots:"Сейчас нет доступного времени доставки. Пожалуйста, напишите в WhatsApp.",
+  dlTitle:"Время доставки",dlTap:"Нажмите, чтобы выбрать день и время",dlChange:"Нажмите, чтобы изменить",pickDay:"Выберите день",listT:"Товары",pickTime:"Выберите время",noSlots:"Сейчас нет доступного времени доставки. Пожалуйста, напишите в WhatsApp.",
   needTime:"Пожалуйста, выберите день и время доставки.",chosen:"Выбрано",dlMsg:"Время доставки",prevM:"Предыдущий месяц",nextM:"Следующий месяц",
   badge:"Акция",endsIn:"До конца акции",cdU:["дн","ч","мин","сек"],browse:"Смотреть меню",ctaDef:"Подробнее",
   promoAsk:"Здравствуйте! Хочу узнать об акции на сайте {n}: ",tz:"бакинское время, GMT+4",
@@ -442,7 +458,7 @@ var STR={
   hello:"Hello! I'm writing from the {n} website. I'd like to know more about the menu and ordering.",ask:"Hello! I'm writing from the {n} website. I'm interested in: ",
   msgHi:"Hello {n}! I'm placing an order from your website:",msgName:"Name",msgNote:"Note / address",menu:"Menu categories",
   unitPc:"pcs",unitKg:"kg",oneKg:"1 kg",onePc:"1 pc",inside:"What's included",
-  dlTitle:"Delivery time",pickTime:"Choose a time",noSlots:"No delivery times are available right now. Please message us on WhatsApp.",
+  dlTitle:"Delivery time",dlTap:"Tap to choose a day and time",dlChange:"Tap to change",pickDay:"Choose a day",listT:"Items",pickTime:"Choose a time",noSlots:"No delivery times are available right now. Please message us on WhatsApp.",
   needTime:"Please choose a delivery day and time.",chosen:"Selected",dlMsg:"Delivery time",prevM:"Previous month",nextM:"Next month",
   badge:"Offer",endsIn:"Ends in",cdU:["d","h","m","s"],browse:"Browse the menu",ctaDef:"See offer",
   promoAsk:"Hello! I'd like to know about this offer on the {n} website: ",tz:"Baku time, GMT+4",
@@ -707,7 +723,7 @@ function renderStatic(){
   $('#langs').innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('');
   $('#sh-t').textContent=T('cartTitle'); $('#sh-est').textContent=T('est'); $('#send-t').textContent=T('send');
   $('#sh-fine').textContent=T('fine'); $('#clear-t').textContent=T('clear'); $('#f-nm').placeholder=T('phName'); $('#f-note').placeholder=T('phNote');
-  $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=T('dlTitle');
+  $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=T('dlTitle'); $('#ls-t').textContent=T('listT'); $('#dlp-t').textContent=T('dlTitle'); $('#dlp-x').setAttribute('aria-label',T('close'));
 }
 function renderBar(){
   var n=count(), on=cfg.layout.cart&&n>0;
@@ -759,32 +775,52 @@ function syncDeliv(){
   deliv.month=Math.min(Math.max(deliv.month,lo),hi);
   return {R:R,e:e,today:today,last:last,lo:lo,hi:hi};
 }
+var dlpOpen=false, dlpFocus=null;
+var CAL_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg>';
 function renderDelivery(){
   var box=$('#dl'); if(!box||$('#sheet').hidden) return;
-  var k=syncDeliv(), R=k.R, e=k.e, today=k.today; lastEarliest=e;
-  if(deliv.date==null){box.innerHTML='<p class="dl-none">'+esc(T('noSlots'))+'</p>'; box.classList.remove('need'); return;}
-  var m=new Date(deliv.month), y=m.getUTCFullYear(), mo=m.getUTCMonth();
-  var first=Date.UTC(y,mo,1), dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate(), off=(new Date(first).getUTCDay()+6)%7;
-  var h='<div class="cal-h"><button type="button" data-dl="prev" aria-label="'+esc(T('prevM'))+'"'+(deliv.month<=k.lo?' disabled':'')+'>‹</button>'+
-    '<b>'+esc(fMonth(first))+'</b>'+
-    '<button type="button" data-dl="next" aria-label="'+esc(T('nextM'))+'"'+(deliv.month>=k.hi?' disabled':'')+'>›</button></div><div class="cal-g">';
-  for(var w=0;w<7;w++) h+='<span class="wd">'+esc(fWd(w))+'</span>';
-  for(var i=0;i<off;i++) h+='<span></span>';
-  for(var d=1;d<=dim;d++){
-    var ds=Date.UTC(y,mo,d), ok=slotsFor(ds,R,e,today).length>0;
-    h+='<button type="button" data-dl="day" data-v="'+ds+'"'+(ok?'':' disabled')+(ds===today?' class="today"':'')+
-      ' aria-pressed="'+(ds===deliv.date)+'" aria-label="'+esc(fDay(ds))+'">'+d+'</button>';
-  }
-  h+='</div>';
-  var sl=slotsFor(deliv.date,R,e,today);
-  h+='<p class="slots-h">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group">';
-  h+=sl.map(function(v){return '<button type="button" data-dl="slot" data-v="'+v+'" aria-pressed="'+(v===deliv.time)+'">'+hmStr(v)+'</button>';}).join('');
-  h+='</div>';
-  if(deliv.time>=0) h+='<p class="dl-sum">✓ '+esc(T('chosen'))+': '+esc(dlText())+'</p>';
-  else if(dlNeed) h+='<p class="dl-err" role="alert">'+esc(T('needTime'))+'</p>';
+  var k=syncDeliv(); lastEarliest=k.e;
+  if(deliv.date==null){box.innerHTML='<p class="dl-none">'+esc(T('noSlots'))+'</p>'; if(dlpOpen) closeDlp(); return;}
+  var set=deliv.time>=0, need=dlNeed&&!set;
+  var h='<button type="button" class="dlf'+(set?' set':'')+(need?' need':'')+'" data-dl="open" aria-haspopup="dialog">'+
+    '<span class="ic">'+CAL_SVG+'</span><span class="tx">'+
+    (set?'<b>'+esc(cap(fDay(deliv.date),lang))+' · '+hmStr(deliv.time)+'</b><small>'+esc(T('tz'))+' · '+esc(T('dlChange'))+'</small>'
+        :'<b class="dlph">'+esc(T('dlTap'))+'</b><small>'+esc(T('tz'))+'</small>')+
+    '</span><span class="chev" aria-hidden="true">›</span></button>';
+  if(need) h+='<p class="dl-err" role="alert">'+esc(T('needTime'))+'</p>';
   box.innerHTML=h;
-  box.classList.toggle('need',dlNeed&&deliv.time<0);
-  var sel=box.querySelector('.slots [aria-pressed="true"]'); if(sel&&sel.scrollIntoView){var s=box.querySelector('.slots'); s.scrollTop=sel.offsetTop-s.offsetTop-60;}
+  if(dlpOpen) renderDlp(true);
+}
+function shortMon(ms){var d=new Date(ms), n=DN[lang]; return (n.mg||n.m)[d.getUTCMonth()].slice(0,3);}
+function renderDlp(keepScroll){
+  var b=$('#dlp-b'); if(!b) return;
+  var k=syncDeliv(), R=k.R, e=k.e, today=k.today;
+  if(deliv.date==null){closeDlp(); renderDelivery(); return;}
+  var oldDays=b.querySelector('.days'), oldX=oldDays?oldDays.scrollLeft:0;
+  var h='<p class="dlp-lb">'+esc(T('pickDay'))+'</p><div class="days" role="group" aria-label="'+esc(T('pickDay'))+'">';
+  for(var d=today;d<=k.last;d+=DAY){
+    if(!slotsFor(d,R,e,today).length) continue;
+    var wd=(new Date(d).getUTCDay()+6)%7;
+    h+='<button type="button" data-dl="day" data-v="'+d+'" aria-pressed="'+(d===deliv.date)+'" aria-label="'+esc(fDay(d))+'">'+
+      '<small>'+esc(fWd(wd))+'</small><b>'+new Date(d).getUTCDate()+'</b><i>'+esc(shortMon(d))+'</i></button>';
+  }
+  h+='</div><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
+  h+=slotsFor(deliv.date,R,e,today).map(function(v){return '<button type="button" data-dl="slot" data-v="'+v+'" aria-pressed="'+(v===deliv.time)+'">'+hmStr(v)+'</button>';}).join('');
+  h+='</div>';
+  b.innerHTML=h;
+  var days=b.querySelector('.days'), sd=days.querySelector('[aria-pressed="true"]');
+  if(keepScroll) days.scrollLeft=oldX; else if(sd) days.scrollLeft=Math.max(0,sd.offsetLeft-days.offsetLeft-18);
+  var sl=b.querySelector('.slots'), ss=sl.querySelector('[aria-pressed="true"]');
+  if(ss) sl.scrollTop=Math.max(0,ss.offsetTop-sl.offsetTop-50);
+}
+function openDlp(){
+  if(dlpOpen||deliv.date==null) return;
+  dlpOpen=true; dlpFocus=document.activeElement; $('#dlp').hidden=false; renderDlp(); 
+  var f=$('#dlp-b [aria-pressed="true"]')||$('#dlp-x'); try{f.focus({preventScroll:true});}catch(x){f.focus();}
+}
+function closeDlp(){
+  if(!dlpOpen) return; dlpOpen=false; $('#dlp').hidden=true;
+  if(dlpFocus&&dlpFocus.focus&&document.body.contains(dlpFocus)){try{dlpFocus.focus();}catch(x){}} else {var f=$('#dl .dlf'); if(f) f.focus();}
 }
 function dlText(lg){
   if(deliv.date==null||deliv.time<0) return '';
@@ -831,6 +867,7 @@ function openSheet(){
 }
 function closeSheet(){
   if($('#sheet').hidden) return;
+  if(dlpOpen) closeDlp();
   $('#ov').hidden=true; $('#sheet').hidden=true; lockScroll(false);
   if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}
 }
@@ -943,6 +980,7 @@ document.addEventListener('click',function(e){
     if(!deliveryValid()){
       e.preventDefault(); dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks();
       var d=$('#dl'); if(d&&d.scrollIntoView) d.scrollIntoView({block:'center',behavior:'smooth'});
+      openDlp();
       return;
     }
     send.href=waLink(orderMsg());
@@ -956,13 +994,15 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-wa]')){track('contact',{}); return;}
   if(e.target.closest('[data-ask]')){track('contact',{}); return;}
 
+  if(e.target.id==='dlp'){closeDlp(); return;}
   var dl=e.target.closest('[data-dl]');
   if(dl&&!dl.disabled){
     var a=dl.getAttribute('data-dl'), v=+dl.getAttribute('data-v');
-    if(a==='prev'||a==='next'){var mm=new Date(deliv.month); deliv.month=Date.UTC(mm.getUTCFullYear(),mm.getUTCMonth()+(a==='next'?1:-1),1);}
-    else if(a==='day'){ if(v!==deliv.date){deliv.date=v; deliv.time=-1;} deliv.month=monthOf(v); }
-    else if(a==='slot'){ deliv.time=v; dlNeed=false; }
-    renderDelivery(); syncLinks(); return;
+    if(a==='open'){openDlp(); return;}
+    if(a==='close'){closeDlp(); return;}
+    if(a==='day'){ if(v!==deliv.date){deliv.date=v; deliv.time=-1;} renderDlp(true); syncLinks(); return; }
+    if(a==='slot'){ deliv.time=v; dlNeed=false; closeDlp(); renderDelivery(); syncLinks(); return; }
+    return;
   }
 
   var t=e.target.closest('[data-act],[data-chip],[data-lang]'); if(!t) return;
@@ -983,8 +1023,15 @@ document.addEventListener('change',function(e){
   var v=parseInt(String(el.value).replace(/\D/g,''),10); setQty(el.getAttribute('data-qty'),isNaN(v)?0:v);
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){ if(popupOpen){closePopup(); return;} if(!$('#sheet').hidden) closeSheet(); }
+  if(e.key==='Escape'){ if(dlpOpen){closeDlp(); return;} if(popupOpen){closePopup(); return;} if(!$('#sheet').hidden) closeSheet(); }
   if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-qty')) e.target.blur();
+  if(e.key==='Tab'&&dlpOpen){
+    var g=$$('#dlp button'); if(g.length){var g0=g[0], gz=g[g.length-1];
+      if(e.shiftKey&&document.activeElement===g0){e.preventDefault(); gz.focus();}
+      else if(!e.shiftKey&&document.activeElement===gz){e.preventDefault(); g0.focus();}
+      else if(!$('#dlp').contains(document.activeElement)){e.preventDefault(); g0.focus();}}
+    return;
+  }
   if(e.key==='Tab'&&popupOpen){
     var f=$$('#pov button,#pov a[href]'); if(!f.length) return;
     var a=f[0], z=f[f.length-1];
