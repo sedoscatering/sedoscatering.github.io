@@ -229,6 +229,13 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .consent .no{border:1.5px solid rgba(255,255,255,.5)}
 
 /* ---------- owner-only editor ---------- */
+.glog{position:fixed;inset:0;z-index:90;background:rgba(20,20,8,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.glog-c{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#222}
+.glog-c h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.glog-c p{font-size:14px;line-height:1.5;color:#555;margin-bottom:12px}
+.glog-c input{width:100%;min-height:48px;border:1.5px solid #ccc;border-radius:12px;padding:0 12px;font-size:16px}
+.glog-c .gerr{color:#b3261e;font-weight:700;min-height:20px;margin:8px 0 4px}
+.glog-c .grow{display:flex;gap:8px;justify-content:flex-end}
 .gear{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:#1d1d1d;color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .panel{position:fixed;top:0;right:0;bottom:0;width:100%;z-index:90;background:#f7f6f2;color:#232311;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease,box-shadow .22s;font-size:15px;box-shadow:none;visibility:hidden}
 .panel.open{transform:none;box-shadow:-10px 0 40px rgba(0,0,0,.25);visibility:visible}
@@ -398,6 +405,15 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 
 <!-- owner-only editor -->
 <button class="gear" id="gear" type="button" hidden>✎ Düzenle</button>
+<div class="glog" id="glog" role="dialog" aria-modal="true" aria-labelledby="glog-t" hidden>
+  <form class="glog-c" id="glog-f" autocomplete="off">
+    <h2 id="glog-t">Yönetici girişi</h2>
+    <p>Bu bölüm yalnızca site sahibi içindir. GitHub'dan aldığınız <b>yönetici anahtarını</b> yapıştırın. Anahtar yalnızca bu cihazda saklanır.</p>
+    <input id="glog-k" type="password" spellcheck="false" autocapitalize="off" placeholder="github_pat_…" maxlength="300" aria-label="Yönetici anahtarı">
+    <p class="gerr" id="glog-e" role="alert"></p>
+    <div class="grow"><button class="pbtn sec2" type="button" id="glog-x">Vazgeç</button><button class="pbtn ok" type="submit" id="glog-s">Giriş</button></div>
+  </form>
+</div>
 <aside class="panel" id="panel" aria-label="Yönetim paneli">
   <div class="ph-head"><h2>Yönetim paneli</h2><span class="pstat" id="pstat"></span><button class="pclose" type="button" data-pa="close">Siteyi gör</button></div>
   <div class="ptabs" role="tablist" id="ptabs"></div>
@@ -469,12 +485,14 @@ var DEF_THEME={primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg
 var DEF_LAYOUT={cardMin:210,mobileCols:2,textScale:100,tagScale:100,tagText:100,radius:16,cart:true};
 var DEF_ORDER={lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[]};
 var PRESETS=[
- {id:'sedos',name:'Sedoş (önerilen)',t:{primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',ink:'#23251a'}},
- {id:'zeytin',name:'Zeytin',t:{primary:'#4b4b03',tag:'#62781a',add:'#4b4b03',accent:'#a98649',bg:'#f1f0ec',card:'#fafafa',ink:'#2a2910'}},
- {id:'bordo',name:'Bordo',t:{primary:'#6b1f2e',tag:'#c2563a',add:'#6b1f2e',accent:'#b08a4a',bg:'#f6efe9',card:'#fffaf6',ink:'#2a1a1d'}},
- {id:'lacivert',name:'Lacivert',t:{primary:'#1f3a5f',tag:'#2f7d5a',add:'#1f3a5f',accent:'#b58a3c',bg:'#eef1f4',card:'#fbfcfd',ink:'#16212f'}},
- {id:'terakota',name:'Terakota',t:{primary:'#6e3b2a',tag:'#b5532c',add:'#6e3b2a',accent:'#c49a4a',bg:'#f5eee6',card:'#fffaf4',ink:'#2b1d16'}},
- {id:'orman',name:'Orman',t:{primary:'#1f4d3a',tag:'#2e7d4f',add:'#1f4d3a',accent:'#b9974a',bg:'#eef2ee',card:'#fbfdfb',ink:'#17261f'}}
+ {id:'sedos',name:'Sedoş (zeytin & kiremit)',t:{primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',ink:'#23251a'}},
+ {id:'orman',name:'Orman',t:{primary:'#1f4d3a',tag:'#2e7d4f',add:'#1f4d3a',accent:'#b9974a',bg:'#eef2ee',card:'#fbfdfb',ink:'#17261f'}},
+ {id:'nar',name:'Nar (kırmızı & altın)',t:{primary:'#8c1c2c',tag:'#e2a11b',add:'#8c1c2c',accent:'#d4572e',bg:'#fbf1ec',card:'#fffaf7',ink:'#2d1418'}},
+ {id:'okyanus',name:'Okyanus (turkuaz & turuncu)',t:{primary:'#0b5f6e',tag:'#f07b22',add:'#0b5f6e',accent:'#19a4a8',bg:'#eef6f6',card:'#fbfefe',ink:'#0f2a30'}},
+ {id:'lavanta',name:'Lavanta (mor & pembe)',t:{primary:'#4a2c73',tag:'#e04e7c',add:'#4a2c73',accent:'#9b7bd1',bg:'#f5f1fa',card:'#fdfbff',ink:'#221633'}},
+ {id:'gunes',name:'Güneş (hardal & turuncu)',t:{primary:'#6b3f0a',tag:'#f2a516',add:'#c2410c',accent:'#e2731b',bg:'#fdf6e7',card:'#fffcf4',ink:'#2e1d08'}},
+ {id:'gece',name:'Gece (lacivert & altın)',t:{primary:'#18223a',tag:'#e8b83a',add:'#18223a',accent:'#4f74c8',bg:'#eef0f5',card:'#ffffff',ink:'#141b2c'}},
+ {id:'gul',name:'Gül (fuşya & şeftali)',t:{primary:'#8e1f5a',tag:'#f2875b',add:'#8e1f5a',accent:'#d6467f',bg:'#fcf0f4',card:'#fffafc',ink:'#2e1222'}}
 ];
 var TRK_RE={clarity:/^[a-z0-9]{6,20}$/i, meta:/^\d{8,20}$/, ga:/^G-[A-Z0-9]{4,20}$/};
 
@@ -499,6 +517,8 @@ function LM(o){if(!o||typeof o!=='object') return ''; var m=ML(); return String(
 function L(o){if(!o||typeof o!=='object') return ''; return String(o[lang]||o.tr||o.en||o.az||o.ru||'');}
 function hex(c,d){return (typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))?c:d;}
 function num(v,d,mn,mx){v=parseFloat(v); if(!isFinite(v)) v=d; if(mn!=null) v=Math.max(mn,v); if(mx!=null) v=Math.min(mx,v); return v;}
+var PREV={};
+function IMS(u){return PREV[u]||u;}
 function safeImg(u){u=String(u||''); return (/^img\/[A-Za-z0-9._-]+$/.test(u)||/^\/_blob\/[A-Za-z0-9._~:@+-]+$/.test(u)||/^https:\/\/[^\s"'<>]+$/.test(u))?u:'';}
 function onColor(h){h=hex(h,'#000000'); var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
   function f(c){return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);} var l=.2126*f(r)+.7152*f(g)+.0722*f(b); return l>.45?'#1b1b10':'#ffffff';}
@@ -655,7 +675,7 @@ function actHTML(it){
 }
 function photoHTML(it,now){
   var p=effPrice(it,now), off=p<it.price?Math.round((1-p/it.price)*100):0;
-  var inner=it.img?'<img src="'+esc(it.img)+'" alt="'+esc(L(it.name))+'" loading="lazy" decoding="async">'
+  var inner=it.img?'<img src="'+esc(IMS(it.img))+'" alt="'+esc(L(it.name))+'" loading="lazy" decoding="async">'
     :'<div class="phold"><span>'+esc((L(it.name)||'?').charAt(0).toUpperCase())+'</span></div>';
   return '<div class="ph'+(it.type==='m'?' m':'')+'">'+inner+(off>0?'<span class="off">−'+off+'%</span>':'')+'<span class="pr">'+esc(p>0?fmt(p):'—')+'</span></div>';
 }
@@ -712,7 +732,7 @@ function renderStatic(){
   $('#h-tag').textContent=L(b.tagline); $('#f-tag').textContent=L(b.tagline);
   $('#h-bolt').textContent=L(b.bolt); $('#f-bolt').textContent=L(b.bolt); $('#h-bolt').hidden=!L(b.bolt);
   $('#f-name').textContent=b.name;
-  $('#h-logo').src=b.logo; $('#f-logo').src=b.logo; $('#h-logo').alt=b.name;
+  $('#h-logo').src=IMS(b.logo); $('#f-logo').src=IMS(b.logo); $('#h-logo').alt=b.name;
   $('#h-wa').textContent=T('waBtn');
   var ig=b.ig, tt=b.tt;
   $('#h-ig').href=ig?'https://www.instagram.com/'+ig+'/':'#'; $('#f-ig').href=$('#h-ig').href; $('#h-ig').hidden=$('#f-ig').hidden=!ig;
@@ -879,7 +899,7 @@ var sessionSeen={};
 function markDismissed(id){sessionSeen[id]=true; try{localStorage.setItem('sedos-promo-'+id,'1');}catch(e){}}
 function openPopup(p,preview){
   if(popupOpen) closePopup(true);
-  var img=p.img?'<div class="pimgw"><img src="'+esc(p.img)+'" alt=""></div>':'';
+  var img=p.img?'<div class="pimgw"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'';
   var txt=L(p.text).split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean).map(function(s){return '<p>'+esc(s)+'</p>';}).join('');
   var cd=cdHTML(p);
   var cta=ctaHTML(p,'btn tagbtn');
@@ -1023,7 +1043,7 @@ document.addEventListener('change',function(e){
   var v=parseInt(String(el.value).replace(/\D/g,''),10); setQty(el.getAttribute('data-qty'),isNaN(v)?0:v);
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){ if(dlpOpen){closeDlp(); return;} if(popupOpen){closePopup(); return;} if(!$('#sheet').hidden) closeSheet(); }
+  if(e.key==='Escape'){ if(!$('#glog').hidden){closeLogin(); return;} if(dlpOpen){closeDlp(); return;} if(popupOpen){closePopup(); return;} if(!$('#sheet').hidden) closeSheet(); }
   if(e.key==='Enter'&&e.target.hasAttribute&&e.target.hasAttribute('data-qty')) e.target.blur();
   if(e.key==='Tab'&&dlpOpen){
     var g=$$('#dlp button'); if(g.length){var g0=g[0], gz=g[g.length-1];
@@ -1048,7 +1068,7 @@ $('#f-nm').addEventListener('input',syncLinks); $('#f-note').addEventListener('i
 ===================================================================== */
 var trk={on:false,ids:{}};
 function trackIds(){var o={}; Object.keys(TRK_RE).forEach(function(k){var v=cfg.track[k]; if(TRK_RE[k].test(v)) o[k]=v;}); return o;}
-function trackingPossible(){return !ON_CLAUDE&&Object.keys(trackIds()).length>0;}
+function trackingPossible(){return !ON_CLAUDE&&!ghTok()&&Object.keys(trackIds()).length>0;}
 function consentVal(){try{return localStorage.getItem('sedos-consent');}catch(e){return null;}}
 function renderConsent(){
   var box=$('#consent');
@@ -1198,7 +1218,7 @@ function itemList(){
     '<button class="pbtn full" type="button" data-pa="newitem">+ Yeni ürün ekle</button><div style="height:12px"></div>';
   h+=its.map(function(i){
     var c=catById(i.cat), fl=[], ep=effPrice(i,now); if(i.pop) fl.push('★ çok satan'); if(ep<i.price) fl.push('indirimde'); if(i.sold) fl.push('tükendi'); if(i.hidden) fl.push('gizli');
-    var th=i.img?'<img class="pt" src="'+esc(i.img)+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
+    var th=i.img?'<img class="pt" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
     return '<div class="prow" data-s="'+esc((trName(i.name)+' '+L(i.name)).toLowerCase())+'">'+th+
       '<button class="pi" type="button" data-pa="edititem" data-id="'+esc(i.id)+'"><b>'+esc(trName(i.name))+'</b><small>'+esc(c?trName(c.name):'Kategorisiz')+' · '+esc(fmtNum(ep))+' '+esc(cfg.brand.currency)+(fl.length?' · '+esc(fl.join(', ')):'')+'</small></button>'+
       (canMove?'<div class="mv"><button type="button" data-pa="moveitem" data-id="'+esc(i.id)+'" data-d="-1" aria-label="Yukarı">▲</button><button type="button" data-pa="moveitem" data-id="'+esc(i.id)+'" data-d="1" aria-label="Aşağı">▼</button></div>':'')+'</div>';
@@ -1210,7 +1230,7 @@ function itemEditor(){
   var a='data-item="'+esc(i.id)+'"';
   var catOpts=cfg.cats.filter(function(c){return !c.special;}).map(function(c){return '<option value="'+esc(c.id)+'"'+(i.cat===c.id?' selected':'')+'>'+esc(trName(c.name))+'</option>';}).join('');
   var prOpts='<option value="">Her zaman geçerli</option>'+cfg.promos.map(function(p){return '<option value="'+esc(p.id)+'"'+(i.promoId===p.id?' selected':'')+'>'+esc(trName(p.title))+'</option>';}).join('');
-  var pv=i.img?'<img class="pv" src="'+esc(i.img)+'" alt="">':'<span class="pv">'+esc(trName(i.name).charAt(0))+'</span>';
+  var pv=i.img?'<img class="pv" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pv">'+esc(trName(i.name).charAt(0))+'</span>';
   var bad=i.promoPrice!=null&&!(i.promoPrice<i.price);
   return '<button class="back" type="button" data-pa="backitems">← Ürün listesi</button>'+(ed.isNew?'<span class="dirty">Yeni ürün</span>':'')+errBox()+
    (i.hidden?'<div class="box warn"><p class="note" style="margin:0">Bu ürün müşteriden <b>gizli</b>. Hazır olunca aşağıdaki "Müşteriden gizle" işaretini kaldırın.</p></div>':'')+
@@ -1276,7 +1296,7 @@ function promoEditor(){
   var a='data-promo="'+esc(p.id)+'"';
   var catOpts=cfg.cats.map(function(c){return '<option value="'+esc(c.id)+'"'+(p.ctaCat===c.id?' selected':'')+'>'+esc(trName(c.name))+'</option>';}).join('');
   var linked=cfg.items.filter(function(i){return i.promoId===p.id&&i.promoPrice!=null;});
-  var pv=p.img?'<img class="pv" src="'+esc(p.img)+'" alt="">':'<span class="pv">%</span>';
+  var pv=p.img?'<img class="pv" src="'+esc(IMS(p.img))+'" alt="">':'<span class="pv">%</span>';
   var s=p.start?parseWall(p.start):null, e=p.end?parseWall(p.end):null;
   return '<button class="back" type="button" data-pa="backpromos">← Kampanya listesi</button>'+errBox()+
    '<div class="box">Durum: '+stLabel(p)+'</div>'+
@@ -1344,7 +1364,7 @@ function infoTab(){
    '<div><label>Para birimi</label><input type="text" maxlength="8" data-key="brand.currency" value="'+esc(b.currency)+'"></div></div>'+
    '<div class="row2"><div><label>Instagram kullanıcı adı</label><input type="text" data-key="brand.ig" value="'+esc(b.ig)+'"></div>'+
    '<div><label>TikTok kullanıcı adı</label><input type="text" data-key="brand.tt" value="'+esc(b.tt)+'"></div></div>'+
-   '<label>Logo</label><div class="pimg"><img class="pv" style="border-radius:50%" src="'+esc(b.logo)+'" alt=""><div><button class="pbtn sec2" type="button" data-pa="picklogo">Logo seç</button></div></div><input type="file" id="plogo" accept="image/jpeg,image/png,image/webp" hidden>'+
+   '<label>Logo</label><div class="pimg"><img class="pv" style="border-radius:50%" src="'+esc(IMS(b.logo))+'" alt=""><div><button class="pbtn sec2" type="button" data-pa="picklogo">Logo seç</button></div></div><input type="file" id="plogo" accept="image/jpeg,image/png,image/webp" hidden>'+
    '<h3 style="margin-top:18px">Yazılar (4 dilde)</h3>'+
    '<label>Küçük üst başlık</label>'+langFields('',b.eyebrow,'brand.eyebrow')+
    '<label>Slogan</label>'+langFields('',b.tagline,'brand.tagline',true)+
@@ -1367,14 +1387,24 @@ function trackTab(){
 /* ---- publish ---- */
 function strip(o){var c=clone(o); delete c.rev; return JSON.stringify(c);}
 function pubTab(){
-  var dirty=baked&&strip(cfg)!==strip(baked);
-  return '<h3>Yayın durumu</h3>'+
-   (dirty?'<div class="box warn"><p class="note" style="margin:0;font-size:14px"><b>Yayınlanmamış değişiklikler var.</b> Bunları şu an yalnızca siz görüyorsunuz. Herkese yansıması için sohbette Claude\'a <b>"menüyü yayına al"</b> yazın.</p></div>'
-   :'<div class="box ok"><p class="note" style="margin:0;font-size:14px">Müşterilerin gördüğü menü ile buradaki aynı.</p></div>')+
-   '<p class="note">Kampanya bitiş saatleri, indirimler ve teslimat kuralları yayına alındıktan sonra müşterinin cihazında saat saat kendiliğinden işler; her kampanya bitiminde tekrar yayınlamanız gerekmez.</p>'+
+  var dirty=baked&&strip(cfg)!==strip(baked), h='<h3>Yayın durumu</h3>';
+  if(GH){
+    if(ps.pubBusy) h+='<div class="box"><p class="note" style="margin:0;font-size:14px"><b>Yayınlanıyor…</b></p></div>';
+    else if(ps.pubWarn) h+='<div class="box warn"><p class="note" style="margin:0 0 10px;font-size:14px"><b>Sitedeki menü siz bu sayfayı açtıktan sonra başka bir yerden değişmiş</b> (ör. başka bir cihazdan ya da Claude yayınlamış). Yayınlarsanız sizin buradaki hâliniz geçerli olur.</p>'+
+      '<button class="pbtn danger full" type="button" data-pa="ghforce">Yine de yayınla</button><div style="height:8px"></div><button class="pbtn sec2 full" type="button" data-pa="ghreload">Sayfayı yenile (sitedeki hâli yükle)</button></div>';
+    else if(dirty) h+='<div class="box warn"><p class="note" style="margin:0 0 10px;font-size:14px"><b>Yayınlanmamış değişiklikler var.</b> Şu an yalnızca siz görüyorsunuz.</p><button class="pbtn ok full" type="button" data-pa="ghpub" style="min-height:52px;font-size:16px">Yayınla — herkes görsün</button></div>';
+    else h+='<div class="box ok"><p class="note" style="margin:0;font-size:14px">'+(ps.pubDone&&Date.now()-ps.pubDone<600000?'<b>Yayınlandı ✓</b> Değişiklik 1–2 dakika içinde sitede görünür (görmezseniz sayfayı yenileyin).':'Müşterilerin gördüğü menü ile buradaki aynı.')+'</p></div>';
+    if(ps.pubErr){h+='<div class="box err"><p class="note" style="margin:0">'+esc(ps.pubErr)+'</p></div>'; ps.pubErr='';}
+  } else {
+    h+=(dirty?'<div class="box warn"><p class="note" style="margin:0;font-size:14px"><b>Yayınlanmamış değişiklikler var.</b> Bunları şu an yalnızca siz görüyorsunuz. Herkese yansıması için sohbette Claude\'a <b>"menüyü yayına al"</b> yazın.</p></div>'
+     :'<div class="box ok"><p class="note" style="margin:0;font-size:14px">Müşterilerin gördüğü menü ile buradaki aynı.</p></div>');
+  }
+  h+='<p class="note">Kampanya bitiş saatleri, indirimler ve teslimat kuralları yayına alındıktan sonra müşterinin cihazında kendiliğinden işler; her kampanya bitiminde tekrar yayınlamanız gerekmez.</p>'+
    '<h3 style="margin-top:16px">Yedek</h3><button class="pbtn sec2 full" type="button" data-pa="copyjson">Menüyü kopyala (yedek)</button>'+
    '<label>Yedekten geri yükle (yapıştırın)</label><textarea id="pimport" placeholder="{ ... }"></textarea><div style="height:8px"></div><button class="pbtn full" type="button" data-pa="import">Yedekten yükle</button>'+
-   '<h3 style="margin-top:18px">Başa dön</h3><button class="pbtn danger full" type="button" data-pa="reset">Yayınlanmış menüye geri dön</button>';
+   '<h3 style="margin-top:18px">Başa dön</h3><button class="pbtn danger full" type="button" data-pa="reset">Yayınlanmamış değişiklikleri sil</button>';
+  if(GH) h+='<h3 style="margin-top:18px">Bu cihaz</h3><p class="note">Çıkış yaparsanız bu cihazdaki anahtar ve yayınlanmamış değişiklikler silinir. Tekrar girmek için adresin sonuna <b>#yonetim</b> yazın.</p><button class="pbtn sec2 full" type="button" data-pa="ghlogout">Çıkış yap</button>';
+  return h;
 }
 
 /* ---- panel events ---- */
@@ -1462,6 +1492,10 @@ document.addEventListener('click',function(e){
   else if(a==='import'){
     try{var o=JSON.parse($('#pimport').value); if(!o||!Array.isArray(o.items)||!Array.isArray(o.cats)) throw 0; cfg=normalize(o); commit(true); renderPanel(); setStat('Yüklendi ✓');}catch(x){setStat('Geçersiz yedek');}
   }
+  else if(a==='ghpub') ghPublish(false);
+  else if(a==='ghforce') arm(t,'Emin misiniz? Tekrar dokunun',function(){ps.pubWarn=false; ghPublish(true);});
+  else if(a==='ghreload'){try{localStorage.removeItem('sedos-draft');}catch(x){} location.reload();}
+  else if(a==='ghlogout') arm(t,'Çıkış yapılsın mı? Tekrar dokunun',ghLogout);
   else if(a==='reset') arm(t,'Emin misiniz? Tekrar dokunun',function(){cfg=normalize(clone(baked)); commit(true); renderPanel();});
 });
 function fallbackCopy(txt){var ta=$('#pimport'); if(ta){ta.value=txt; ta.focus(); ta.select();} setStat('Metni seçip kopyalayın');}
@@ -1508,6 +1542,100 @@ document.addEventListener('change',function(e){
 });
 
 /* =====================================================================
+   SITE OWNER MODE ON GITHUB PAGES
+   - entry: open the site with #yonetim, paste a fine-grained GitHub token
+     limited to this one repository (Contents: read & write)
+   - token + draft live only in this browser's localStorage
+   - "Yayınla" commits menu.json (and uploaded photos) straight to the repo
+===================================================================== */
+var GH=null;
+function ghRepo(){
+  var h=location.hostname.toLowerCase(), m=h.match(/^([a-z0-9-]+)\.github\.io$/);
+  return m?{owner:m[1],repo:h}:{owner:'sedoscatering',repo:'sedoscatering.github.io'};
+}
+function ghTok(){try{var t=localStorage.getItem('sedos-gh')||''; return /^(github_pat_|ghp_)[A-Za-z0-9_]{20,260}$/.test(t)?t:'';}catch(e){return '';}}
+function ghApi(path,opt){
+  opt=opt||{}; var R=ghRepo();
+  return fetch('https://api.github.com/repos/'+R.owner+'/'+R.repo+path,{method:opt.method||'GET',cache:'no-store',
+    headers:{'Authorization':'Bearer '+opt.tok,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
+    body:opt.body?JSON.stringify(opt.body):undefined
+  }).then(function(r){
+    if(r.status===401){var e=new Error('auth'); e.code=401; throw e;}
+    if(r.status===403||r.status===404){var e2=new Error('perm'); e2.code=r.status; throw e2;}
+    if(r.status===409||r.status===422){var e3=new Error('conflict'); e3.code=r.status; throw e3;}
+    if(!r.ok){var e4=new Error('http'); e4.code=r.status; throw e4;}
+    return r.status===204?null:r.json();
+  });
+}
+function b64utf8(str){var u=new TextEncoder().encode(str), s='', i; for(i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s);}
+function utf8b64(b){var bin=atob(String(b).replace(/\s/g,'')), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new TextDecoder().decode(u);}
+function blobB64(blob){return new Promise(function(res,rej){var r=new FileReader(); r.onload=function(){res(String(r.result).split(',')[1]||'');}; r.onerror=rej; r.readAsDataURL(blob);});}
+function ghCheck(tok){
+  return ghApi('',{tok:tok}).then(function(j){ if(!j||!j.permissions||!j.permissions.push){var e=new Error('perm'); e.code=403; throw e;} return true; });
+}
+function ghErrText(err){
+  var c=err&&err.code;
+  if(c===401) return 'Anahtar geçersiz ya da süresi dolmuş. Yeni anahtar oluşturup tekrar giriş yapın.';
+  if(c===403||c===404) return 'Bu anahtarın siteye yazma izni yok. Anahtarı oluştururken bu depoyu seçip "Contents: Read and write" iznini verin.';
+  if(c===409||c===422) return 'Aynı anda başka bir güncelleme oldu. Birkaç saniye sonra tekrar deneyin.';
+  return 'Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.';
+}
+function ghStart(tok){
+  GH={tok:tok, remoteSha:null};
+  isAdmin=true; $('#gear').hidden=false;
+  docRef={set:function(d){ try{localStorage.setItem('sedos-draft',JSON.stringify(d)); return Promise.resolve();}catch(e){var x=new Error('q'); x.code='quota_exceeded'; return Promise.reject(x);} }};
+  assets={upload:function(blob){
+    var name='img/u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.jpg';
+    return blobB64(blob).then(function(c){
+      return ghApi('/contents/'+name,{tok:GH.tok,method:'PUT',body:{message:'Fotoğraf yüklendi',content:c}});
+    }).then(function(){ PREV[name]=URL.createObjectURL(blob); return {url:name}; });
+  }};
+  var d=null; try{d=JSON.parse(localStorage.getItem('sedos-draft')||'null');}catch(e){}
+  if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)&&(+d.rev||0)>(baked.rev||0)){cfg=normalize(d); renderAll();}
+  else { try{localStorage.removeItem('sedos-draft');}catch(e){} }
+}
+function ghLogout(){
+  try{localStorage.removeItem('sedos-gh'); localStorage.removeItem('sedos-draft');}catch(e){}
+  location.replace(location.pathname);
+}
+function openLogin(){
+  if(GH){openPanel(); return;}
+  $('#glog').hidden=false; $('#glog-e').textContent=''; $('#glog-k').value=''; setTimeout(function(){$('#glog-k').focus();},30);
+}
+function closeLogin(){ $('#glog').hidden=true; if(/^#yonetim$/i.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
+function ghPublish(force){
+  if(!GH) return;
+  var R=ghRepo();
+  setStat('Yayınlanıyor…'); ps.pubBusy=true; renderPanel();
+  var out=normalize(clone(cfg)); out.rev=Date.now();
+  ghApi('/contents/menu.json?ref=main',{tok:GH.tok}).then(function(j){
+    var remote=null; try{remote=normalize(JSON.parse(utf8b64(j.content)));}catch(e){}
+    if(!force&&remote&&baked&&strip(remote)!==strip(baked)){ps.pubBusy=false; ps.pubWarn=true; renderPanel(); setStat(''); return;}
+    return ghApi('/contents/menu.json',{tok:GH.tok,method:'PUT',body:{message:'Menü güncellendi (yönetim paneli)',content:b64utf8(JSON.stringify(out)),sha:j.sha,branch:'main'}}).then(function(){
+      baked=normalize(clone(out)); cfg.rev=out.rev; docRef.set(clone(cfg));
+      ps.pubBusy=false; ps.pubWarn=false; ps.pubDone=Date.now(); renderPanel(); setStat('Yayınlandı ✓');
+    });
+  }).catch(function(err){
+    ps.pubBusy=false; renderPanel(); setStat('Yayınlanamadı'); ps.pubErr=ghErrText(err); renderPanel();
+    if(err&&err.code===401){try{localStorage.removeItem('sedos-gh');}catch(e){}}
+  });
+}
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='glog-f') return; e.preventDefault();
+  var tok=$('#glog-k').value.trim(), btn=$('#glog-s');
+  if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,260}$/.test(tok)){$('#glog-e').textContent='Bu bir GitHub anahtarına benzemiyor. "github_pat_" ile başlamalı.'; return;}
+  btn.disabled=true; $('#glog-e').textContent='Kontrol ediliyor…';
+  ghCheck(tok).then(function(){
+    try{localStorage.setItem('sedos-gh',tok);}catch(x){}
+    closeLogin(); ghStart(tok); openPanel(); setStat('Giriş yapıldı ✓');
+  }).catch(function(err){$('#glog-e').textContent=ghErrText(err);}).then(function(){btn.disabled=false;});
+});
+document.addEventListener('click',function(e){
+  if(e.target.id==='glog-x'||e.target.id==='glog'){closeLogin(); return;}
+});
+window.addEventListener('hashchange',function(){ if(/^#yonetim$/i.test(location.hash)&&!ON_CLAUDE) openLogin(); });
+
+/* =====================================================================
    BOOT
    Customers: published menu.json.  Owner/editors: their private draft
    (db path "site", readable and writable by editors only).
@@ -1542,7 +1670,8 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
   renderAll();
   setInterval(tick,1000);
   if(trackingPossible()){ if(consentVal()==='yes') loadTrackers(); else renderConsent(); }
-  initCaps();
+  if(!ON_CLAUDE){ var tk=ghTok(); if(tk) ghStart(tk); else if(/^#yonetim$/i.test(location.hash)) openLogin(); }
+  else initCaps();
   setTimeout(maybePopup,900);
 }).catch(function(){ $('#menu').innerHTML='<p class="loading">Menü yüklenemedi. Sayfayı yenileyin.</p>'; });
 })();
