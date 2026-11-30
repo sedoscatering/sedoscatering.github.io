@@ -440,7 +440,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
     </div>
     <div class="ped-bg" id="ped-bgw"><span>Boş alan:</span>
       <button type="button" data-pe="bg" data-v="none" class="chk" aria-label="Şeffaf">Şeffaf</button>
-      <button type="button" data-pe="bg" data-v="#ffffff" style="background:#fff">Beyaz</button>
+      <button type="button" data-pe="bg" data-v="#ffffff" style="background:#fff">Beyaz (önerilen)</button>
       <button type="button" data-pe="bg" data-v="card" id="ped-bgcard">Kart rengi</button>
     </div>
     <p class="ped-msg" id="ped-msg" role="status"></p>
@@ -1460,11 +1460,11 @@ function arm(btn,text,fn){
 }
 var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel)\.(tr|az|ru|en)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
-function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
+function openPanel(){ if(!isAdmin) return; if(GH) setTimeout(function(){prefetchBgAI(true);},1500); if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
 
 /* ---------------- photo editor: frame, move/zoom, AI background removal ---------------- */
-var PE=null, BGAI={ort:null,sess:null,loading:null};
+var PE=null, BGAI={ort:null,sess:null,loading:null,prog:0,ready:false}, MODEL_BYTES=44173029;
 function loadImg(file){
   return new Promise(function(res,rej){
     if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>25*1024*1024){rej(new Error('type')); return;}
@@ -1496,7 +1496,7 @@ function openEditor(file,frame,cb){
     $('#ped-stage').style.borderRadius=PE.round?'50%':'14px';
     $('#ped-bgcard').style.background=cfg.theme.card;
     $('#ped-cut').hidden=ON_CLAUDE; $('#ped-busy').hidden=true; pedMsg('');
-    $('#ped').hidden=false; pedReset(); 
+    $('#ped').hidden=false; pedReset(); prefetchBgAI();
     if(PE.useCut) pedFit();
     try{$('#ped-ok').focus({preventScroll:true});}catch(e){}
   }).catch(function(err){setStat(err&&err.message==='type'?'Yalnızca JPG/PNG/WebP (en fazla 25 MB)':'Fotoğraf açılamadı');});
@@ -1550,34 +1550,56 @@ function fetchModel(url,onp){
   function net(){
     return fetch(url,{cache:'no-cache'}).then(function(r){
       if(!r.ok) throw new Error('net');
-      var total=+r.headers.get('content-length')||0;
-      if(!r.body||!total) return r.arrayBuffer();
+      if(!r.body) return r.arrayBuffer();
+      var total=MODEL_BYTES;
       var rd=r.body.getReader(), got=0, parts=[];
-      function pump(){return rd.read().then(function(o){ if(o.done){var u=new Uint8Array(got),p=0; parts.forEach(function(c){u.set(c,p);p+=c.length;}); return u.buffer;} parts.push(o.value); got+=o.value.length; onp(got/total); return pump(); });}
+      function pump(){return rd.read().then(function(o){ if(o.done){var u=new Uint8Array(got),p=0; parts.forEach(function(c){u.set(c,p);p+=c.length;}); return u.buffer;} parts.push(o.value); got+=o.value.length; onp(Math.min(.99,got/total)); return pump(); });}
       return pump();
     }).then(function(buf){ try{ if(window.caches) caches.open('sedos-bg-v1').then(function(c){c.put(key,new Response(buf.slice(0)));}); }catch(e){} return buf; });
   }
   if(!window.caches) return net();
   return caches.open('sedos-bg-v1').then(function(c){return c.match(key);}).then(function(hit){return hit?hit.arrayBuffer():net();}).catch(net);
 }
+function bgProg(){ if(!$('#ped-busy').hidden&&!BGAI.ready) bgBusy(BGAI.prog<1?'Yapay zekâ modeli indiriliyor… %'+Math.round(BGAI.prog*100)+' (yalnızca ilk seferde)':'Hazırlanıyor…'); }
+function mkSession(ortMod,buf,eps){
+  var S=320, z=new ortMod.Tensor('float32',new Float32Array(3*S*S),[1,3,S,S]);
+  return ortMod.InferenceSession.create(buf,{executionProviders:eps,graphOptimizationLevel:'all'}).then(function(sess){
+    var f={}; f[sess.inputNames[0]]=z;
+    return sess.run(f).then(function(){ return sess; }); // warm-up (compiles shaders / allocates once)
+  });
+}
 function loadBgAI(){
   if(BGAI.sess) return Promise.resolve(BGAI.sess);
   if(BGAI.loading) return BGAI.loading;
-  var base=new URL('bg/',location.href).href;
-  BGAI.loading=import(base+'ort.wasm.bundle.min.mjs').then(function(ort){
-    BGAI.ort=ort; ort.env.wasm.wasmPaths=base; ort.env.wasm.numThreads=1; ort.env.wasm.proxy=false;
-    return fetchModel(base+'silueta.onnx',function(f){bgBusy('Yapay zekâ modeli indiriliyor… %'+Math.round(f*100)+'\n(yalnızca ilk seferde, ~44 MB)');});
-  }).then(function(buf){
-    bgBusy('Hazırlanıyor…');
-    return BGAI.ort.InferenceSession.create(buf,{executionProviders:['wasm'],graphOptimizationLevel:'all'});
-  }).then(function(sess){BGAI.sess=sess; return sess;})
+  var base=new URL('bg/',location.href).href, model=null;
+  var gpu=!!(navigator.gpu&&window.isSecureContext);
+  function useWasm(){
+    return import(base+'ort.wasm.bundle.min.mjs').then(function(ort){
+      ort.env.wasm.wasmPaths=base; ort.env.wasm.numThreads=1; ort.env.wasm.proxy=false; BGAI.ort=ort;
+      return mkSession(ort,model,['wasm']);
+    });
+  }
+  BGAI.loading=fetchModel(base+'silueta.onnx',function(f){BGAI.prog=f; bgProg();}).then(function(buf){
+    model=buf; BGAI.prog=1; bgProg();
+    if(!gpu) return useWasm();
+    return import(base+'ort.webgpu.bundle.min.mjs').then(function(ort){
+      ort.env.wasm.wasmPaths=base; ort.env.wasm.numThreads=1; ort.env.wasm.proxy=false; BGAI.ort=ort;
+      return mkSession(ort,model,['webgpu']);
+    }).catch(function(){ return useWasm(); });
+  }).then(function(sess){BGAI.sess=sess; BGAI.ready=true; return sess;})
   .catch(function(e){BGAI.loading=null; throw e;});
   return BGAI.loading;
 }
+function prefetchBgAI(wifiOnly){
+  if(ON_CLAUDE||BGAI.sess||BGAI.loading) return;
+  var c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))) return;
+  if(wifiOnly&&c&&c.type==='cellular') return;
+  loadBgAI().catch(function(){});
+}
 function removeBg(){
   if(!PE||PE.busy) return;
-  if(PE.cut){PE.useCut=!PE.useCut; if(!PE.useCut&&PE.bg==='none') PE.bg='#ffffff'; if(PE.useCut){PE.bg='none'; pedFit();} else pedReset(); return;}
-  PE.busy=true; pedMsg(''); bgBusy('Hazırlanıyor…');
+  if(PE.cut){PE.useCut=!PE.useCut; if(!PE.useCut&&PE.bg==='none') PE.bg='#ffffff'; if(PE.useCut){pedFit();} else pedReset(); return;}
+  PE.busy=true; pedMsg(''); bgBusy('Hazırlanıyor…'); bgProg();
   var pe=PE;
   loadBgAI().then(function(sess){
     if(PE!==pe) return;
@@ -1597,7 +1619,7 @@ function removeBg(){
         var cut=document.createElement('canvas'); cut.width=src.width; cut.height=src.height; var cx=cut.getContext('2d');
         cx.drawImage(src,0,0); cx.globalCompositeOperation='destination-in'; cx.imageSmoothingQuality='high'; cx.drawImage(mc,0,0,src.width,src.height);
         if(PE!==pe) return;
-        pe.cut=cut; pe.useCut=true; pe.bg='none'; pedFit(); pedMsg('Arka plan temizlendi ✓ Gerekirse sürükleyip büyütün.');
+        pe.cut=cut; pe.useCut=true; pe.bg='#ffffff'; pedFit(); pedMsg('Arka plan temizlendi ✓ Gerekirse sürükleyip büyütün.');
       });
     });
   }).catch(function(e){ try{console.error('bgai',e&&e.message||e);}catch(x){} if(PE===pe) pedMsg('Arka plan temizlenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.',true); })
