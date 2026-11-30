@@ -242,6 +242,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ped-hint{font-size:12.5px;color:#77755f;text-align:center;margin:8px 0 4px}
 .ped-zoom{display:flex;align-items:center;gap:10px;font-weight:800;color:#77755f}.ped-zoom input{flex:1;accent-color:#232311}
+.ped-tol{margin-top:10px}.ped-tol::before{content:'Hassasiyet';font-size:12.5px;font-weight:800;color:#77755f;margin-right:2px}
 .ped-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ped-row .pbtn{flex:1 1 auto;min-height:46px}
 .pbtn.ai{background:linear-gradient(135deg,#5b3fd6,#c2459a);color:#fff;border:0}
 .ped-bg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;font-weight:700;color:#55533f}
@@ -438,6 +439,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
       <button class="pbtn sec2" type="button" data-pe="fit" id="ped-fit">Ortala</button>
       <button class="pbtn sec2" type="button" data-pe="reset">Sıfırla</button>
     </div>
+    <div class="ped-zoom ped-tol" id="ped-tolw" hidden><span title="Daha az sil">Az</span><input type="range" id="ped-tol" min="8" max="110" step="1" value="34" aria-label="Temizleme hassasiyeti"><span title="Daha çok sil">Çok</span></div>
     <div class="ped-bg" id="ped-bgw"><span>Boş alan:</span>
       <button type="button" data-pe="bg" data-v="none" class="chk" aria-label="Şeffaf">Şeffaf</button>
       <button type="button" data-pe="bg" data-v="#ffffff" style="background:#fff">Beyaz (önerilen)</button>
@@ -644,6 +646,8 @@ function normalize(c){
       banner:p.banner!==false,popup:p.popup!==false,cta:['none','cat','wa'].indexOf(p.cta)>-1?p.cta:'none',
       ctaCat:idOk(p.ctaCat)?p.ctaCat:'',ctaLabel:lobj(p.ctaLabel)};});
   var ml=(c.msgLang&&typeof c.msgLang==='object')?c.msgLang:{}; c.msgLang={}; LANGS.forEach(function(l){c.msgLang[l]=LANGS.indexOf(ml[l])>-1?ml[l]:DEF_MSGLANG[l];});
+  if(!(+c.mig>=1)){ c.cats.forEach(function(k){ if(k.id==='maras'&&k.name&&k.name.tr==='Maraş Tepsi') k.name={tr:'Tepsiler',az:'Sinilər',ru:'Подносы',en:'Platters'}; }); }
+  c.mig=1;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1460,11 +1464,11 @@ function arm(btn,text,fn){
 }
 var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel)\.(tr|az|ru|en)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
-function openPanel(){ if(!isAdmin) return; if(GH) setTimeout(function(){prefetchBgAI(true);},1500); if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
+function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
 
 /* ---------------- photo editor: frame, move/zoom, AI background removal ---------------- */
-var PE=null, BGAI={ort:null,sess:null,loading:null,prog:0,ready:false}, MODEL_BYTES=44173029;
+var PE=null;
 function loadImg(file){
   return new Promise(function(res,rej){
     if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>25*1024*1024){rej(new Error('type')); return;}
@@ -1490,13 +1494,13 @@ function alphaBox(c){
 function openEditor(file,frame,cb){
   setStat('');
   loadImg(file).then(function(src){
-    PE={src:src, cut:hasAlpha(src)?src:null, useCut:false, W:frame.w, H:frame.h, round:!!frame.round, cb:cb, sc:1, ox:0, oy:0, bg:'#ffffff', ptr:{}, pinch:null};
+    PE={src:src, tol:34, keyed:false, cut:hasAlpha(src)?src:null, useCut:false, W:frame.w, H:frame.h, round:!!frame.round, cb:cb, sc:1, ox:0, oy:0, bg:'#ffffff', ptr:{}, pinch:null};
     PE.useCut=!!PE.cut; if(PE.useCut) PE.bg='none';
     var cv=$('#ped-cv'); cv.width=PE.W; cv.height=PE.H;
     $('#ped-stage').style.borderRadius=PE.round?'50%':'14px';
     $('#ped-bgcard').style.background=cfg.theme.card;
-    $('#ped-cut').hidden=ON_CLAUDE; $('#ped-busy').hidden=true; pedMsg('');
-    $('#ped').hidden=false; pedReset(); prefetchBgAI();
+$('#ped-busy').hidden=true; pedMsg('');
+    $('#ped-tolw').hidden=true; $('#ped-tol').value=PE.tol; $('#ped').hidden=false; pedReset();
     if(PE.useCut) pedFit();
     try{$('#ped-ok').focus({preventScroll:true});}catch(e){}
   }).catch(function(err){setStat(err&&err.message==='type'?'Yalnızca JPG/PNG/WebP (en fazla 25 MB)':'Fotoğraf açılamadı');});
@@ -1543,87 +1547,73 @@ function pedOutput(){
     },'image/webp',.9);
   });
 }
-/* AI: U²-Net "silueta" model, run locally in the browser with ONNX Runtime (files hosted on this site, nothing sent anywhere) */
+/* Background removal by colour key ("magic wand"): the photo is shot on a plain / distinct
+   background; we learn its colours from the image border and remove only the area of those
+   colours that is connected to the border. Plates, trays and everything inside them stay. */
 function bgBusy(t){$('#ped-busy').hidden=!t; $('#ped-bt').textContent=t||'';}
-function fetchModel(url,onp){
-  var key=new URL(url,location.href).href;
-  function net(){
-    return fetch(url,{cache:'no-cache'}).then(function(r){
-      if(!r.ok) throw new Error('net');
-      if(!r.body) return r.arrayBuffer();
-      var total=MODEL_BYTES;
-      var rd=r.body.getReader(), got=0, parts=[];
-      function pump(){return rd.read().then(function(o){ if(o.done){var u=new Uint8Array(got),p=0; parts.forEach(function(c){u.set(c,p);p+=c.length;}); return u.buffer;} parts.push(o.value); got+=o.value.length; onp(Math.min(.99,got/total)); return pump(); });}
-      return pump();
-    }).then(function(buf){ try{ if(window.caches) caches.open('sedos-bg-v1').then(function(c){c.put(key,new Response(buf.slice(0)));}); }catch(e){} return buf; });
+function borderPalette(d,w,h){
+  var bins={}, n=0, step=Math.max(1,Math.round((w+h)/600));
+  function add(x,y){var i=(y*w+x)*4; if(d[i+3]<128) return; var k=(d[i]>>4)+'_'+(d[i+1]>>4)+'_'+(d[i+2]>>4), b=bins[k]||(bins[k]={r:0,g:0,b:0,c:0}); b.r+=d[i];b.g+=d[i+1];b.b+=d[i+2];b.c++; n++;}
+  for(var x=0;x<w;x+=step){add(x,0);add(x,1);add(x,h-1);add(x,h-2);}
+  for(var y=0;y<h;y+=step){add(0,y);add(1,y);add(w-1,y);add(w-2,y);}
+  var arr=Object.keys(bins).map(function(k){var b=bins[k]; return {r:b.r/b.c,g:b.g/b.c,b:b.b/b.c,c:b.c};}).sort(function(a,b){return b.c-a.c;});
+  var pal=[], cov=0;
+  for(var i=0;i<arr.length&&pal.length<6;i++){ if(arr[i].c<n*0.03&&cov>0.6) break; pal.push(arr[i]); cov+=arr[i].c/n; }
+  return {pal:pal,cov:cov};
+}
+function colorKey(src,tol){
+  var w=src.width,h=src.height,x=src.getContext('2d'),img=x.getImageData(0,0,w,h),d=img.data,N=w*h;
+  var P=borderPalette(d,w,h), pal=P.pal; if(!pal.length) return null;
+  var dist=new Float32Array(N), i, j;
+  for(i=0;i<N;i++){ var r=d[i*4],g=d[i*4+1],b=d[i*4+2],m=1e9;
+    for(j=0;j<pal.length;j++){var dr=r-pal[j].r,dg=g-pal[j].g,db=b-pal[j].b, rm=(r+pal[j].r)/2, v=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db; if(v<m)m=v;}
+    dist[i]=Math.sqrt(m)/3; }               // ~0..255
+  var bg=new Uint8Array(N), q=new Int32Array(N), qh=0, qt=0, lim=tol*1.15;
+  function seed(k){ if(!bg[k]&&dist[k]<=lim&&d[k*4+3]>8){bg[k]=1;q[qt++]=k;} else if(d[k*4+3]<=8&&!bg[k]){bg[k]=1;q[qt++]=k;} }
+  for(i=0;i<w;i++){seed(i);seed((h-1)*w+i);} for(i=0;i<h;i++){seed(i*w);seed(i*w+w-1);}
+  while(qh<qt){ var k=q[qh++], kx=k%w;
+    if(kx>0) seed(k-1); if(kx<w-1) seed(k+1); if(k>=w) seed(k-w); if(k<N-w) seed(k+w); }
+  var area=0; for(i=0;i<N;i++) area+=bg[i];
+  // alpha: background 0; soft edge on the foreground pixels touching background
+  var al=new Uint8ClampedArray(N);
+  for(i=0;i<N;i++){
+    if(bg[i]){al[i]=0; continue;}
+    var ix=i%w, edge=(ix>0&&bg[i-1])||(ix<w-1&&bg[i+1])||(i>=w&&bg[i-w])||(i<N-w&&bg[i+w]);
+    al[i]=edge?Math.max(0,Math.min(255,Math.round((dist[i]-tol*0.55)/(tol*0.9)*255))):255;
   }
-  if(!window.caches) return net();
-  return caches.open('sedos-bg-v1').then(function(c){return c.match(key);}).then(function(hit){return hit?hit.arrayBuffer():net();}).catch(net);
-}
-function bgProg(){ if(!$('#ped-busy').hidden&&!BGAI.ready) bgBusy(BGAI.prog<1?'Yapay zekâ modeli indiriliyor… %'+Math.round(BGAI.prog*100)+' (yalnızca ilk seferde)':'Hazırlanıyor…'); }
-function mkSession(ortMod,buf,eps){
-  var S=320, z=new ortMod.Tensor('float32',new Float32Array(3*S*S),[1,3,S,S]);
-  return ortMod.InferenceSession.create(buf,{executionProviders:eps,graphOptimizationLevel:'all'}).then(function(sess){
-    var f={}; f[sess.inputNames[0]]=z;
-    return sess.run(f).then(function(){ return sess; }); // warm-up (compiles shaders / allocates once)
-  });
-}
-function loadBgAI(){
-  if(BGAI.sess) return Promise.resolve(BGAI.sess);
-  if(BGAI.loading) return BGAI.loading;
-  var base=new URL('bg/',location.href).href, model=null;
-  var gpu=!!(navigator.gpu&&window.isSecureContext);
-  function useWasm(){
-    return import(base+'ort.wasm.bundle.min.mjs').then(function(ort){
-      ort.env.wasm.wasmPaths=base; ort.env.wasm.numThreads=1; ort.env.wasm.proxy=false; BGAI.ort=ort;
-      return mkSession(ort,model,['wasm']);
-    });
+  // light feather (3x3 box) only around edges
+  var out=new Uint8ClampedArray(al);
+  for(var y=1;y<h-1;y++) for(var x2=1;x2<w-1;x2++){ i=y*w+x2; if(al[i]===255||al[i]===0){ var nb=al[i-1]+al[i+1]+al[i-w]+al[i+w]; if(nb===1020||nb===0) continue; }
+    out[i]=(al[i]*4+al[i-1]+al[i+1]+al[i-w]+al[i+w]+al[i-w-1]+al[i-w+1]+al[i+w-1]+al[i+w+1])/12|0; }
+  // write + remove background colour spill on semi-transparent pixels
+  for(i=0;i<N;i++){
+    var A=Math.min(out[i],d[i*4+3]); 
+    if(A>0&&A<250){ var a1=A/255, pb=pal[0]; for(j=0;j<pal.length;j++){} 
+      d[i*4]=Math.max(0,Math.min(255,(d[i*4]-(1-a1)*pb.r)/a1)); d[i*4+1]=Math.max(0,Math.min(255,(d[i*4+1]-(1-a1)*pb.g)/a1)); d[i*4+2]=Math.max(0,Math.min(255,(d[i*4+2]-(1-a1)*pb.b)/a1)); }
+    d[i*4+3]=A;
   }
-  BGAI.loading=fetchModel(base+'silueta.onnx',function(f){BGAI.prog=f; bgProg();}).then(function(buf){
-    model=buf; BGAI.prog=1; bgProg();
-    if(!gpu) return useWasm();
-    return import(base+'ort.webgpu.bundle.min.mjs').then(function(ort){
-      ort.env.wasm.wasmPaths=base; ort.env.wasm.numThreads=1; ort.env.wasm.proxy=false; BGAI.ort=ort;
-      return mkSession(ort,model,['webgpu']);
-    }).catch(function(){ return useWasm(); });
-  }).then(function(sess){BGAI.sess=sess; BGAI.ready=true; return sess;})
-  .catch(function(e){BGAI.loading=null; throw e;});
-  return BGAI.loading;
-}
-function prefetchBgAI(wifiOnly){
-  if(ON_CLAUDE||BGAI.sess||BGAI.loading) return;
-  var c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))) return;
-  if(wifiOnly&&c&&c.type==='cellular') return;
-  loadBgAI().catch(function(){});
+  var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(img,0,0);
+  return {cut:c, frac:area/N, cov:P.cov};
 }
 function removeBg(){
   if(!PE||PE.busy) return;
-  if(PE.cut){PE.useCut=!PE.useCut; if(!PE.useCut&&PE.bg==='none') PE.bg='#ffffff'; if(PE.useCut){pedFit();} else pedReset(); return;}
-  PE.busy=true; pedMsg(''); bgBusy('Hazırlanıyor…'); bgProg();
-  var pe=PE;
-  loadBgAI().then(function(sess){
+  if(PE.cut){ PE.useCut=!PE.useCut; if(PE.useCut) pedFit(); else pedReset(); $('#ped-tolw').hidden=!PE.useCut||!PE.keyed; return; }
+  runKey(true);
+}
+function runKey(first){
+  var pe=PE; if(!pe) return;
+  pe.busy=true; bgBusy('Arka plan temizleniyor…'); pedMsg('');
+  setTimeout(function(){
+    var r=null; try{ r=colorKey(pe.src,pe.tol); }catch(e){}
+    pe.busy=false; bgBusy('');
     if(PE!==pe) return;
-    bgBusy('Arka plan temizleniyor…');
-    return new Promise(function(r){setTimeout(r,30);}).then(function(){
-      var S=320, src=pe.src, t=document.createElement('canvas'); t.width=S; t.height=S;
-      var tx=t.getContext('2d'); tx.imageSmoothingQuality='high'; tx.drawImage(src,0,0,S,S);
-      var d=tx.getImageData(0,0,S,S).data, n=S*S, f=new Float32Array(3*n), M=[.485,.456,.406], SD=[.229,.224,.225];
-      for(var i=0;i<n;i++){ for(var ch=0;ch<3;ch++) f[ch*n+i]=(d[i*4+ch]/255-M[ch])/SD[ch]; }
-      var feeds={}; feeds[sess.inputNames[0]]=new BGAI.ort.Tensor('float32',f,[1,3,S,S]);
-      return sess.run(feeds).then(function(out){
-        var o=out[sess.outputNames[0]].data, mn=Infinity, mx=-Infinity, i;
-        for(i=0;i<n;i++){ if(o[i]<mn) mn=o[i]; if(o[i]>mx) mx=o[i]; }
-        var mc=document.createElement('canvas'); mc.width=S; mc.height=S; var mx2=mc.getContext('2d'), md=mx2.createImageData(S,S);
-        for(i=0;i<n;i++){ var v=(o[i]-mn)/((mx-mn)||1); v=Math.max(0,Math.min(1,(v-0.08)/0.84)); md.data[i*4+3]=Math.round(v*255); }
-        mx2.putImageData(md,0,0);
-        var cut=document.createElement('canvas'); cut.width=src.width; cut.height=src.height; var cx=cut.getContext('2d');
-        cx.drawImage(src,0,0); cx.globalCompositeOperation='destination-in'; cx.imageSmoothingQuality='high'; cx.drawImage(mc,0,0,src.width,src.height);
-        if(PE!==pe) return;
-        pe.cut=cut; pe.useCut=true; pe.bg='#ffffff'; pedFit(); pedMsg('Arka plan temizlendi ✓ Gerekirse sürükleyip büyütün.');
-      });
-    });
-  }).catch(function(e){ try{console.error('bgai',e&&e.message||e);}catch(x){} if(PE===pe) pedMsg('Arka plan temizlenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.',true); })
-  .then(function(){ pe.busy=false; if(PE===pe) bgBusy(''); });
+    if(!r||r.frac<0.02){ pedMsg('Arka plan ayırt edilemedi. Ürünü düz, ürüne benzemeyen renkte bir zeminde çekin ya da hassasiyeti artırın.',true); }
+    if(!r) return;
+    pe.cut=r.cut; pe.keyed=true; pe.useCut=true; if(first) pe.bg='#ffffff';
+    $('#ped-tolw').hidden=false;
+    if(first) pedFit(); else {pedSync(); pedDraw();}
+    if(r.frac>=0.02) pedMsg(r.cov<0.55?'Temizlendi. Zemin çok renkli; kalan parça olursa hassasiyeti artırın.':'Arka plan temizlendi ✓ Kalan/eksik yer olursa hassasiyeti ayarlayın.');
+  },30);
 }
 function pedAccept(){
   if(!PE||PE.busy) return;
@@ -1649,6 +1639,7 @@ function uploadFile(file,frame,cb){
   function up(e){ if(!PE) return; delete PE.ptr[e.pointerId]; if(Object.keys(PE.ptr).length<2) PE.pinch=null; }
   st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
   st.addEventListener('wheel',function(e){ if(!PE) return; e.preventDefault(); var p=stageXY(e); pedZoomTo(PE.sc*Math.exp(-e.deltaY*0.0015),p.x,p.y); },{passive:false});
+  var tolT=null; $('#ped-tol').addEventListener('input',function(e){ if(!PE) return; PE.tol=+e.target.value; clearTimeout(tolT); tolT=setTimeout(function(){ if(PE&&PE.keyed&&!PE.busy) runKey(false); },140); });
   $('#ped-z').addEventListener('input',function(e){ if(!PE) return; pedZoomTo(pedCover()*(+e.target.value)/100,PE.W/2,PE.H/2); });
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-pe]'); if(!t||!PE) return;
