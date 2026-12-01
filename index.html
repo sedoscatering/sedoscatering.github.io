@@ -156,6 +156,29 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .blk-h h3{font-size:16px;font-weight:800}
 .req{color:#b3261e}
 .sh-form{display:grid;gap:8px;margin-top:6px}
+.pay{margin-top:14px}
+.pay h3{font-size:15px;font-weight:800;margin:0 0 8px}
+.pm-opts{display:grid;gap:8px}
+.pm-o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px;font-weight:700;font-size:15px;color:var(--ink)}
+.pm-o i{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--muted);position:relative}
+.pm-o[aria-pressed="true"]{border-color:var(--add);box-shadow:0 0 0 3px color-mix(in srgb,var(--add) 14%,transparent)}
+.pm-o[aria-pressed="true"] i{border-color:var(--add)}
+.pm-o[aria-pressed="true"] i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--add)}
+.pm-o small{display:block;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:1px}
+.pm-box{margin-top:10px;background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}
+.pm-box p{margin:0 0 8px}
+.pm-kv{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.pm-kv span{flex:0 0 auto;min-width:74px;color:var(--muted);font-size:12.5px;font-weight:700}
+.pm-kv b{flex:1;min-width:0;word-break:break-all;font-variant-numeric:tabular-nums;font-size:14.5px}
+.pm-kv button{flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:12.5px}
+.pm-code{font-weight:800;letter-spacing:.04em}
+.pm-err{color:#b3261e;font-weight:800;margin-top:8px;font-size:14px}
+.btn.paynow{width:100%;min-height:56px;margin-top:10px;background:var(--tag);color:var(--on-tag)}
+.btn.wa.card{background:var(--add);color:var(--on-add);box-shadow:none}
+.paynote{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:80;width:calc(100% - 24px);max-width:480px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:16px 16px 14px;color:var(--ink)}
+.paynote h2{font-size:18px;font-weight:800;margin:0 0 6px}.paynote p{font-size:14.5px;margin:0 0 12px;line-height:1.5}
+.paynote .row{display:flex;gap:8px;flex-wrap:wrap}.paynote .btn{flex:1 1 auto;min-height:46px;font-size:15px}
+.paynote .btn.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
 .sh-form input,.sh-form textarea{width:100%;font:16px var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
 .sh-form textarea{min-height:76px}
 .sh-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
@@ -405,6 +428,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
       <input id="f-nm" type="text" autocomplete="name" maxlength="80">
       <textarea id="f-note" maxlength="500"></textarea>
     </div>
+    <div id="pay"></div>
   </div>
   <div class="sh-foot">
     <div class="tot"><span id="sh-est"></span><b id="sh-total"></b></div>
@@ -412,6 +436,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span id="send-t"></span>
     </a>
+    <a class="btn paynow" id="paynow" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
     <p class="fine" id="sh-fine"></p>
     <button class="link" type="button" data-act="clear" id="clear-t"></button>
   </div>
@@ -424,6 +449,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
   </div>
 </div>
 <div class="pov" id="pov" hidden></div>
+<div class="paynote" id="paynote" role="alertdialog" aria-live="assertive" hidden></div>
 <div class="consent" id="consent" role="region" hidden></div>
 
 <!-- owner-only editor -->
@@ -632,6 +658,7 @@ function normalize(c){
   var th=Object.assign({},DEF_THEME,c.theme||{}); Object.keys(DEF_THEME).forEach(function(k){th[k]=hex(th[k],DEF_THEME[k]);}); c.theme=th;
   c.layout=Object.assign({},DEF_LAYOUT,c.layout||{}); c.layout.cart=c.layout.cart!==false;
   c.order=fixOrder(c.order);
+  c.pay=fixPay(c.pay);
   var tr=(c.track&&typeof c.track==='object')?c.track:{}; c.track={clarity:String(tr.clarity||'').trim(),meta:String(tr.meta||'').trim(),ga:String(tr.ga||'').trim()};
   c.cats=(Array.isArray(c.cats)?c.cats:[]).filter(function(k){return k&&idOk(k.id);}).map(function(k){
     return {id:k.id,special:k.special==='popular'?'popular':undefined,layout:k.layout==='feature'?'feature':'grid',hidden:!!k.hidden,name:lobj(k.name)};});
@@ -699,6 +726,178 @@ function applyTheme(){
 /* =====================================================================
    CUSTOMER VIEW
 ===================================================================== */
+/* =====================================================================
+   PAYMENTS
+   Methods (owner turns them on/off in the panel):
+   wa       – pay after confirmation on WhatsApp (classic, always possible)
+   cod      – pay on delivery
+   transfer – bank / card-to-card transfer, details + order code shown
+   link     – a payment link from any provider (Payriff, Epoint, bank e-commerce,
+              iyzico / PayTR link, Shopier…). Optional placeholders:
+              {amount} {order} {currency} {lang}
+   api      – full online card payment through the owner's own small server
+              (endpoint). The browser only sends item ids + quantities; the
+              server prices the order from menu.json, creates the payment with
+              the provider's SECRET key and returns {url}. Customer comes back
+              with ?odeme=ok|hata&siparis=CODE
+===================================================================== */
+var PAY_TYPES=['wa','transfer','link','api','cod'];
+var PSTR={
+ tr:{payT:"Ödeme şekli",wa:"Sipariş onayından sonra",waS:"Ödeme bilgisi WhatsApp'tan iletilir",cod:"Teslimatta ödeme",codS:"Nakit veya kart",transfer:"Havale / karta transfer",transferS:"Hesap bilgileri aşağıda",link:"Online kartla ödeme",linkS:"Ödeme bağlantısı ile",api:"Kartla hemen öde",apiS:"Güvenli ödeme sayfası",
+   code:"Sipariş kodu",bank:"Banka",holder:"Alıcı",iban:"IBAN",card:"Kart no",copy:"Kopyala",copied:"Kopyalandı ✓",
+   trInfo:"Ödemeyi aşağıdaki hesaba yapın ve açıklamaya sipariş kodunu yazın. Dekontu WhatsApp'tan gönderebilirsiniz.",
+   linkInfo:"Önce siparişi WhatsApp ile gönderin, ardından burada çıkan “Şimdi öde” düğmesiyle ödemeyi yapın.",
+   payNow:"Şimdi öde",payBtn:"Kartla öde",payWait:"Ödeme sayfası açılıyor…",payErr:"Ödeme sayfası şu an açılamadı. WhatsApp ile sipariş verebilirsiniz.",
+   msgPay:"Ödeme",msgCode:"Sipariş kodu",msgTr:"Havale/transfer yapacağım, dekontu göndereceğim.",
+   okT:"Ödemeniz alındı ✓",okP:"Teşekkürler! Siparişiniz hazırlanmak üzere kayda alındı. İsterseniz WhatsApp'tan da bize haber verin.",failT:"Ödeme tamamlanmadı",failP:"Kartınızdan çekim yapılmadı. Tekrar deneyebilir ya da WhatsApp ile sipariş verebilirsiniz.",
+   waConfirm:"WhatsApp'tan bildir",ok:"Tamam",paidMsg:"Merhaba! Web sitesinden online ödemeli sipariş verdim."},
+ az:{payT:"Ödəniş üsulu",wa:"Sifariş təsdiqindən sonra",waS:"Ödəniş məlumatı WhatsApp-da göndəriləcək",cod:"Çatdırılmada ödəniş",codS:"Nağd və ya kart",transfer:"Kartdan karta / bank köçürməsi",transferS:"Hesab məlumatları aşağıdadır",link:"Onlayn kartla ödəniş",linkS:"Ödəniş linki ilə",api:"Kartla dərhal ödə",apiS:"Təhlükəsiz ödəniş səhifəsi",
+   code:"Sifariş kodu",bank:"Bank",holder:"Alan",iban:"IBAN",card:"Kart №",copy:"Kopyala",copied:"Kopyalandı ✓",
+   trInfo:"Ödənişi aşağıdakı hesaba edin və təyinatda sifariş kodunu yazın. Qəbzi WhatsApp-da göndərə bilərsiniz.",
+   linkInfo:"Əvvəlcə sifarişi WhatsApp ilə göndərin, sonra burada çıxan “İndi ödə” düyməsi ilə ödəniş edin.",
+   payNow:"İndi ödə",payBtn:"Kartla ödə",payWait:"Ödəniş səhifəsi açılır…",payErr:"Ödəniş səhifəsi hazırda açılmadı. WhatsApp ilə sifariş verə bilərsiniz.",
+   msgPay:"Ödəniş",msgCode:"Sifariş kodu",msgTr:"Köçürmə edəcəyəm, qəbzi göndərəcəyəm.",
+   okT:"Ödənişiniz qəbul edildi ✓",okP:"Təşəkkürlər! Sifarişiniz qeydə alındı. İstəsəniz WhatsApp-da da bizə xəbər verin.",failT:"Ödəniş tamamlanmadı",failP:"Kartınızdan vəsait çıxılmadı. Yenidən cəhd edə və ya WhatsApp ilə sifariş verə bilərsiniz.",
+   waConfirm:"WhatsApp-da bildir",ok:"Oldu",paidMsg:"Salam! Saytdan onlayn ödənişli sifariş verdim."},
+ ru:{payT:"Способ оплаты",wa:"После подтверждения заказа",waS:"Реквизиты пришлём в WhatsApp",cod:"Оплата при получении",codS:"Наличные или карта",transfer:"Перевод на карту / счёт",transferS:"Реквизиты ниже",link:"Онлайн-оплата картой",linkS:"По ссылке на оплату",api:"Оплатить картой сейчас",apiS:"Защищённая страница оплаты",
+   code:"Код заказа",bank:"Банк",holder:"Получатель",iban:"IBAN",card:"Карта №",copy:"Копировать",copied:"Скопировано ✓",
+   trInfo:"Переведите оплату на счёт ниже и укажите код заказа в назначении. Чек можно отправить в WhatsApp.",
+   linkInfo:"Сначала отправьте заказ в WhatsApp, затем оплатите кнопкой «Оплатить», которая появится здесь.",
+   payNow:"Оплатить",payBtn:"Оплатить картой",payWait:"Открываем страницу оплаты…",payErr:"Страница оплаты сейчас недоступна. Вы можете оформить заказ через WhatsApp.",
+   msgPay:"Оплата",msgCode:"Код заказа",msgTr:"Сделаю перевод и отправлю чек.",
+   okT:"Оплата получена ✓",okP:"Спасибо! Ваш заказ принят. При желании напишите нам и в WhatsApp.",failT:"Оплата не завершена",failP:"Деньги не списаны. Попробуйте ещё раз или оформите заказ через WhatsApp.",
+   waConfirm:"Написать в WhatsApp",ok:"Хорошо",paidMsg:"Здравствуйте! Я оформил(а) заказ на сайте с онлайн-оплатой."},
+ en:{payT:"Payment method",wa:"After order confirmation",waS:"We'll send payment details on WhatsApp",cod:"Pay on delivery",codS:"Cash or card",transfer:"Bank / card transfer",transferS:"Account details below",link:"Pay online by card",linkS:"Via payment link",api:"Pay by card now",apiS:"Secure payment page",
+   code:"Order code",bank:"Bank",holder:"Recipient",iban:"IBAN",card:"Card no",copy:"Copy",copied:"Copied ✓",
+   trInfo:"Transfer the payment to the account below and write the order code in the description. You can send the receipt on WhatsApp.",
+   linkInfo:"First send your order on WhatsApp, then pay with the “Pay now” button that appears here.",
+   payNow:"Pay now",payBtn:"Pay by card",payWait:"Opening payment page…",payErr:"The payment page can't be opened right now. You can still order on WhatsApp.",
+   msgPay:"Payment",msgCode:"Order code",msgTr:"I'll make a transfer and send the receipt.",
+   okT:"Payment received ✓",okP:"Thank you! Your order has been recorded. You can also let us know on WhatsApp.",failT:"Payment not completed",failP:"Your card was not charged. You can try again or order on WhatsApp.",
+   waConfirm:"Tell us on WhatsApp",ok:"OK",paidMsg:"Hello! I placed an order with online payment on your website."}
+};
+function PT(k){return PSTR[lang][k];}
+function PTM(k){return PSTR[ML()][k];}
+function luhn(n){var s=0,dbl=false; for(var i=n.length-1;i>=0;i--){var d=+n[i]; if(dbl){d*=2; if(d>9)d-=9;} s+=d; dbl=!dbl;} return s%10===0;}
+function cleanIban(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,34);}
+function ibanOk(v){ if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(v)) return false;
+  var r=(v.slice(4)+v.slice(0,4)).replace(/[A-Z]/g,function(c){return String(c.charCodeAt(0)-55);}), m=0;
+  for(var i=0;i<r.length;i++) m=(m*10+(+r[i]))%97; return m===1; }
+function cleanCard(v){return String(v||'').replace(/\D/g,'').slice(0,19);}
+function cardOk(v){return /^\d{16,19}$/.test(v)&&luhn(v);}
+function httpsOk(u){ if(typeof u!=='string'||u.length>600||!/^https:\/\//i.test(u)) return false; try{var x=new URL(u.replace(/\{(amount|order|currency|lang)\}/g,'0')); return x.protocol==='https:'&&!!x.hostname&&x.hostname.indexOf('.')>0;}catch(e){return false;} }
+function fixPay(p){
+  p=(p&&typeof p==='object')?p:{};
+  function txt(v,n){return String(v==null?'':v).replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);}
+  var o={wa:{on:p.wa?p.wa.on!==false:true}, cod:{on:!!(p.cod&&p.cod.on)}};
+  var t=p.transfer||{}; o.transfer={on:!!t.on,bank:txt(t.bank,60),holder:txt(t.holder,80),iban:cleanIban(t.iban),card:cleanCard(t.card),note:lobj(t.note)};
+  var k=p.link||{}; o.link={on:!!k.on,provider:txt(k.provider,40),url:txt(k.url,600)};
+  var a=p.api||{}; o.api={on:!!a.on,provider:txt(a.provider,40),endpoint:txt(a.endpoint,300)};
+  var ord=Array.isArray(p.order)?p.order.filter(function(x){return PAY_TYPES.indexOf(x)>-1;}):[];
+  PAY_TYPES.forEach(function(x){if(ord.indexOf(x)<0) ord.push(x);}); o.order=ord.filter(function(x,i){return ord.indexOf(x)===i;});
+  return o;
+}
+function payReady(t){
+  var P=cfg.pay, m=P[t]; if(!m||!m.on) return false;
+  if(t==='transfer') return (m.iban&&ibanOk(m.iban))||(m.card&&cardOk(m.card));
+  if(t==='link') return httpsOk(m.url);
+  if(t==='api') return httpsOk(m.endpoint);
+  return true;
+}
+function payList(){var l=cfg.pay.order.filter(payReady); if(!l.length) l=['wa']; return l;}
+var payM=null, orderCode='', linkStep=false, payBusy=false, payErrMsg='';
+try{payM=sessionStorage.getItem('sedos-pay');}catch(e){}
+function curPay(){var l=payList(); if(l.indexOf(payM)<0) payM=l[0]; return payM;}
+function newCode(){
+  var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r=new Uint8Array(4), s='';
+  try{crypto.getRandomValues(r);}catch(e){for(var i=0;i<4;i++) r[i]=Math.random()*256|0;}
+  for(var j=0;j<4;j++) s+=A[r[j]%A.length];
+  var d=new Date(wallNow()); return 'S'+String(d.getUTCFullYear()).slice(2)+('0'+(d.getUTCMonth()+1)).slice(-2)+('0'+d.getUTCDate()).slice(-2)+'-'+s;
+}
+function code(){ if(!orderCode){ try{orderCode=sessionStorage.getItem('sedos-code')||'';}catch(e){} if(!/^S\d{6}-[A-Z0-9]{4}$/.test(orderCode)){orderCode=newCode(); try{sessionStorage.setItem('sedos-code',orderCode);}catch(e){}} } return orderCode; }
+function resetCode(){orderCode=''; linkStep=false; try{sessionStorage.removeItem('sedos-code');}catch(e){}}
+function payLink(){
+  var u=cfg.pay.link.url, amt=total(wallNow()).toFixed(2);
+  return u.replace(/\{amount\}/g,encodeURIComponent(amt)).replace(/\{order\}/g,encodeURIComponent(code()))
+          .replace(/\{currency\}/g,encodeURIComponent(cfg.brand.currency||'')).replace(/\{lang\}/g,encodeURIComponent(lang));
+}
+function grp4(v){return v.replace(/(.{4})/g,'$1 ').trim();}
+function renderPay(){
+  var box=$('#pay'); if(!box) return;
+  var l=payList(), t=curPay();
+  if(l.length===1&&t==='wa'){box.innerHTML=''; box.className=''; syncPayBtn(); return;}
+  var h='<h3>'+esc(PT('payT'))+'</h3>';
+  if(l.length>1) h+='<div class="pm-opts" role="radiogroup" aria-label="'+esc(PT('payT'))+'">'+l.map(function(x){
+    return '<button type="button" class="pm-o" role="radio" data-pay="'+x+'" aria-pressed="'+(x===t)+'" aria-checked="'+(x===t)+'"><i></i><span>'+esc(PT(x))+'<small>'+esc(PT(x+'S'))+'</small></span></button>';}).join('')+'</div>';
+  else h+='<div class="pm-o" aria-pressed="true"><i></i><span>'+esc(PT(t))+'<small>'+esc(PT(t+'S'))+'</small></span></div>';
+  var P=cfg.pay;
+  if(t==='transfer'){
+    var tr=P.transfer, nt=L(tr.note);
+    h+='<div class="pm-box"><p>'+esc(PT('trInfo'))+'</p>'+(nt?'<p>'+esc(nt)+'</p>':'')+
+      kv(PT('code'),code(),'pm-code')+
+      (tr.bank?kv(PT('bank'),tr.bank):'')+(tr.holder?kv(PT('holder'),tr.holder):'')+
+      (tr.iban&&ibanOk(tr.iban)?kv(PT('iban'),grp4(tr.iban),'',tr.iban):'')+
+      (tr.card&&cardOk(tr.card)?kv(PT('card'),grp4(tr.card),'',tr.card):'')+'</div>';
+  } else if(t==='link'){
+    h+='<div class="pm-box"><p>'+esc(PT('linkInfo'))+'</p>'+kv(PT('code'),code(),'pm-code')+'</div>';
+  }
+  if(payErrMsg) h+='<p class="pm-err" role="alert">'+esc(payErrMsg)+'</p>';
+  box.className='pay'; box.innerHTML=h; syncPayBtn();
+}
+function kv(k,v,cls,raw){return '<div class="pm-kv"><span>'+esc(k)+'</span><b class="'+(cls||'')+'">'+esc(v)+'</b><button type="button" data-copy="'+esc(raw||v)+'">'+esc(PT('copy'))+'</button></div>';}
+function syncPayBtn(){
+  var t=curPay(), s=$('#send'), pn=$('#paynow');
+  s.classList.toggle('card',t==='api');
+  $('#send-t').textContent=t==='api'?(payBusy?PT('payWait'):PT('payBtn')):T('send');
+  s.setAttribute('aria-disabled',payBusy?'true':'false');
+  if(t==='link'&&linkStep&&count()){pn.hidden=false; pn.textContent=PT('payNow')+' — '+fmt(total(wallNow())); pn.href=payLink();}
+  else pn.hidden=true;
+}
+function startApiPay(){
+  if(payBusy) return;
+  var P=cfg.pay.api; if(!httpsOk(P.endpoint)) return;
+  payBusy=true; payErrMsg=''; renderPay();
+  var body={order:code(),lang:lang,currency:cfg.brand.currency,
+    items:cartItems().map(function(it){return {id:it.id,qty:cart[it.id]};}),
+    delivery:{date:new Date(deliv.date).toISOString().slice(0,10),time:hmStr(deliv.time)},
+    name:$('#f-nm').value.trim().slice(0,80),note:$('#f-note').value.trim().slice(0,500),
+    returnUrl:location.origin+location.pathname};
+  var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){if(ctl) ctl.abort();},20000);
+  fetch(P.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined,credentials:'omit',referrerPolicy:'strict-origin'})
+  .then(function(r){if(!r.ok) throw new Error('http'); return r.json();})
+  .then(function(j){
+    clearTimeout(to);
+    if(!j||!httpsOk(j.url)) throw new Error('url');
+    track('order',{value:total(),method:'card'});
+    location.assign(j.url);
+  }).catch(function(){ clearTimeout(to); payBusy=false; payErrMsg=PT('payErr'); renderPay(); });
+}
+function payReturn(){
+  var q=new URLSearchParams(location.search), st=q.get('odeme'), oc=q.get('siparis')||'';
+  if(st!=='ok'&&st!=='hata') return;
+  if(!/^S\d{6}-[A-Z0-9]{4}$/.test(oc)) oc='';
+  history.replaceState(null,'',location.pathname+location.hash);
+  var ok=st==='ok';
+  if(ok){cart={}; saveCart(); resetCode(); renderAll&&renderAll();}
+  var msg=PTM('paidMsg')+(oc?'\n'+PTM('msgCode')+': '+oc:'');
+  var n=$('#paynote');
+  n.innerHTML='<h2>'+esc(ok?PT('okT'):PT('failT'))+'</h2><p>'+esc(ok?PT('okP'):PT('failP'))+(oc?'<br><b>'+esc(PT('code'))+': '+esc(oc)+'</b>':'')+'</p>'+
+    '<div class="row"><a class="btn wa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(ok?msg:TM('hello')))+'">'+esc(PT('waConfirm'))+'</a><button class="btn sec" type="button" data-paynote-x>'+esc(PT('ok'))+'</button></div>';
+  n.hidden=false;
+  if(ok) track('purchase',{order:oc});
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-paynote-x]')){$('#paynote').hidden=true; return;}
+  var c=e.target.closest('[data-copy]');
+  if(c){ var v=c.getAttribute('data-copy'), done=function(){var o=c.textContent; c.textContent=PT('copied'); setTimeout(function(){c.textContent=o;},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done,function(){}); else { var ta=document.createElement('textarea'); ta.value=v; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(x){} ta.remove(); }
+    return; }
+  var b=e.target.closest('[data-pay]');
+  if(b){ payM=b.getAttribute('data-pay'); payErrMsg=''; try{sessionStorage.setItem('sedos-pay',payM);}catch(x){} renderPay(); syncLinks(); return; }
+  var pn=e.target.closest('#paynow');
+  if(pn){ track('pay_link',{value:total()}); }
+});
+
 function waLink(text){return 'https://wa.me/'+cfg.brand.wa+'?text='+encodeURIComponent(text);}
 function unitLabel(it){ if(it.unit==='kg') return T('oneKg'); if(it.unit==='pc') return T('onePc'); return L(it.unitText); }
 function qtyLabelM(it,q){
@@ -787,7 +986,7 @@ function renderStatic(){
   $('#f-wa').textContent='WhatsApp · '+pretty;
   $('#h-contact').innerHTML='<b>'+esc(pretty)+'</b>'+(ig?' · @'+esc(ig):'');
   $('#langs').innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('');
-  $('#sh-t').textContent=T('cartTitle'); $('#sh-est').textContent=T('est'); $('#send-t').textContent=T('send');
+  $('#sh-t').textContent=T('cartTitle'); $('#sh-est').textContent=T('est'); $('#send-t').textContent=T('send'); if($('#pay')) renderPay();
   $('#sh-fine').textContent=T('fine'); $('#clear-t').textContent=T('clear'); $('#f-nm').placeholder=T('phName'); $('#f-note').placeholder=T('phNote');
   $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=T('dlTitle'); $('#ls-t').textContent=T('listT'); $('#dlp-t').textContent=T('dlTitle'); $('#dlp-x').setAttribute('aria-label',T('close'));
 }
@@ -808,7 +1007,7 @@ function renderSheet(){
   }).join(''):'<p class="emptyline">'+esc(T('empty'))+'</p>';
   $('#sh-total').textContent=fmt(total(now));
   $('#send').style.display=its.length?'':'none'; $('#clear-t').style.display=its.length?'':'none';
-  renderDelivery();
+  renderDelivery(); renderPay();
 }
 
 /* =====================================================================
@@ -901,6 +1100,9 @@ function orderMsg(){
   if(deliveryValid()) m.push(TM('dlMsg')+': '+dlText(ML()));
   var nm=$('#f-nm').value.trim().slice(0,80), nt=$('#f-note').value.trim().slice(0,500);
   if(nm) m.push('',TM('msgName')+': '+nm); if(nt) m.push(TM('msgNote')+': '+nt);
+  var pt=curPay(), many=payList().length>1||pt!=='wa';
+  if(many){ m.push('',PTM('msgCode')+': '+code(), PTM('msgPay')+': '+PSTR[ML()][pt]+(pt==='link'&&cfg.pay.link.provider?' ('+cfg.pay.link.provider+')':''));
+    if(pt==='transfer') m.push(PTM('msgTr')); }
   return m.join('\n');
 }
 function syncLinks(){
@@ -1049,8 +1251,10 @@ document.addEventListener('click',function(e){
       openDlp();
       return;
     }
+    if(curPay()==='api'){ e.preventDefault(); startApiPay(); return; }
     send.href=waLink(orderMsg());
-    track('order',{value:total()});
+    track('order',{value:total(),method:curPay()});
+    if(curPay()==='link'){ linkStep=true; setTimeout(syncPayBtn,50); }
     return;
   }
   if(e.target.closest('[data-pclose]')||e.target.id==='pov'){closePopup(); return;}
@@ -1082,7 +1286,7 @@ document.addEventListener('click',function(e){
   else if(act==='dec') setQty(id,(cart[id]||0)-1);
   else if(act==='open') openSheet();
   else if(act==='close') closeSheet();
-  else if(act==='clear'){cart={};saveCart();cfg.items.forEach(function(it){refreshCard(it.id);});renderBar();syncLinks();closeSheet();}
+  else if(act==='clear'){cart={};saveCart();resetCode();cfg.items.forEach(function(it){refreshCard(it.id);});renderBar();syncLinks();closeSheet();}
 });
 document.addEventListener('change',function(e){
   var el=e.target; if(!el.hasAttribute||!el.hasAttribute('data-qty')) return;
@@ -1204,7 +1408,7 @@ function saveEdit(){
   ed=null; ps.view='list'; commit(true); renderPanel(); setStat('Kaydedildi ✓');
 }
 var saveTimer=null, saving=false, pending=false, menuTimer=null, armed=null;
-var TABS=[['items','Ürünler'],['cats','Kategoriler'],['promos','Kampanyalar'],['order','Sipariş'],['look','Görünüm'],['info','Bilgiler'],['track','Takip'],['pub','Yayın']];
+var TABS=[['items','Ürünler'],['cats','Kategoriler'],['promos','Kampanyalar'],['order','Sipariş'],['pay','Ödeme'],['look','Görünüm'],['info','Bilgiler'],['track','Takip'],['pub','Yayın']];
 var LN={tr:'Türkçe',az:'Azərbaycanca',ru:'Русский',en:'English'};
 var WD=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 
@@ -1246,6 +1450,7 @@ function renderPanel(){
   else if(ps.tab==='cats') h=ps.view==='edit'?catEditor():catList();
   else if(ps.tab==='promos') h=ps.view==='edit'?promoEditor():promoList();
   else if(ps.tab==='order') h=orderTab();
+  else if(ps.tab==='pay') h=payTab();
   else if(ps.tab==='look') h=lookTab();
   else if(ps.tab==='info') h=infoTab();
   else if(ps.tab==='track') h=trackTab();
@@ -1385,6 +1590,33 @@ function orderTab(){
    '<h3 style="margin-top:16px">Sipariş şekli</h3>'+chk('cc','','layout.cart',cfg.layout.cart,'Sepet ile sipariş al (kapalıysa her ürün doğrudan WhatsApp\'a yönlendirir, teslimat saati sorulmaz)');
 }
 
+/* ---- payments ---- */
+function payTab(){
+  var P=cfg.pay, t=P.transfer, k=P.link, a=P.api;
+  function warn(c,msg){return c?'':'<p class="note" style="color:#b3261e;font-weight:700;margin-top:4px">⚠ '+msg+'</p>';}
+  function head(key,title,desc){return '<div class="box" style="margin-top:12px">'+chk('pm_'+key,'','pay.'+key+'.on',P[key].on,'<b>'+title+'</b>')+'<p class="note" style="margin:6px 0 0">'+desc+'</p>';}
+  var ibanBad=t.iban&&!ibanOk(t.iban), cardBad=t.card&&!cardOk(t.card);
+  var live=payList().map(function(x){return PSTR.tr[x];}).join(' · ');
+  return '<h3>Ödeme yöntemleri</h3><p class="note">Müşteriye sepette yalnızca açık ve bilgileri tam olan yöntemler gösterilir. Hepsi kapalıysa sistem eskisi gibi “WhatsApp ile sipariş” olarak çalışır. Her siparişe otomatik bir <b>sipariş kodu</b> verilir (ör. S261201-K7QM), WhatsApp mesajında ve ödeme açıklamasında görünür.</p>'+
+   '<div class="box ok"><p class="note" style="margin:0">Şu an müşterinin gördüğü: <b>'+esc(live)+'</b></p></div>'+
+   head('wa','Sipariş onayından sonra ödeme','Bugünkü düzen: sipariş WhatsApp\'a gelir, ödemeyi siz konuşarak alırsınız.')+'</div>'+
+   head('transfer','Havale / karta transfer','Şirket kurulmadan da kullanılabilir. Müşteri hesap bilgilerini ve sipariş kodunu görür, kopyalayabilir.')+
+     '<label>Banka adı</label><input type="text" maxlength="60" data-key="pay.transfer.bank" value="'+esc(t.bank)+'" placeholder="ör. Kapital Bank">'+
+     '<label>Alıcı adı soyadı / şirket</label><input type="text" maxlength="80" data-key="pay.transfer.holder" value="'+esc(t.holder)+'">'+
+     '<label>IBAN</label><input type="text" maxlength="42" autocapitalize="characters" spellcheck="false" data-key="pay.transfer.iban" value="'+esc(grp4(t.iban))+'" placeholder="AZ.. / TR..">'+warn(!ibanBad,'IBAN hatalı görünüyor, kontrol edin.')+
+     '<label>Kart numarası (kartdan karta için, isteğe bağlı)</label><input type="text" inputmode="numeric" maxlength="23" data-key="pay.transfer.card" value="'+esc(grp4(t.card))+'">'+warn(!cardBad,'Kart numarası hatalı görünüyor.')+
+     '<label>Ek not (isteğe bağlı, her dilde)</label>'+langFields('',t.note,'pay.transfer.note',true)+
+     (t.on&&!payReady('transfer')?warn(false,'Açık ama geçerli IBAN veya kart numarası yok; müşteriye gösterilmiyor.'):'')+'</div>'+
+   head('link','Online ödeme bağlantısı','Ödeme kuruluşunun verdiği bağlantı. Sabit link olabilir ya da tutar/sipariş kodu eklenebilir: <code>{amount}</code> <code>{order}</code> <code>{currency}</code> <code>{lang}</code>. Müşteri önce siparişi WhatsApp\'a gönderir, sonra “Şimdi öde” düğmesi çıkar. Gelen ödemenin tutarını panelinizde siparişle karşılaştırın.')+
+     '<label>Ödeme kuruluşu adı</label><input type="text" maxlength="40" data-key="pay.link.provider" value="'+esc(k.provider)+'" placeholder="ör. Payriff, Epoint, iyzico, PayTR">'+
+     '<label>Bağlantı (https://…)</label><input type="text" inputmode="url" autocapitalize="off" maxlength="600" spellcheck="false" data-key="pay.link.url" value="'+esc(k.url)+'" placeholder="https://…?amount={amount}&order={order}">'+warn(!k.url||httpsOk(k.url),'Bağlantı https:// ile başlamalı.')+'</div>'+
+   head('api','Tam entegre kartla ödeme (şirket + sanal POS sonrası)','Müşteri doğrudan güvenli ödeme sayfasına gider, tutar sunucuda hesaplanır, değiştirilemez. Ödeme kuruluşuyla sözleşme yapınca küçük bir ödeme sunucusu kurulur (Claude kurar) ve adresi buraya yazılır.')+
+     '<label>Ödeme kuruluşu</label><input type="text" maxlength="40" data-key="pay.api.provider" value="'+esc(a.provider)+'">'+
+     '<label>Ödeme sunucusu adresi (https://…)</label><input type="text" inputmode="url" autocapitalize="off" maxlength="300" spellcheck="false" data-key="pay.api.endpoint" value="'+esc(a.endpoint)+'">'+warn(!a.endpoint||httpsOk(a.endpoint),'Adres https:// ile başlamalı.')+'</div>'+
+   head('cod','Teslimatta ödeme','Müşteri teslimatta nakit veya kartla öder.')+'</div>'+
+   '<p class="note" style="margin-top:14px">Kart bilgileri hiçbir zaman bu siteden geçmez; müşteri kartını yalnızca ödeme kuruluşunun kendi sayfasına girer. Gizli anahtarlar (secret key) bu panele yazılmaz.</p>';
+}
+
 /* ---- look ---- */
 function colorRow(k,label){return '<label><input type="color" data-key="theme.'+k+'" value="'+cfg.theme[k]+'" aria-label="'+label+'"><span>'+label+'</span></label>';}
 function rngRow(label,key,mn,mx,st,suf){var v=cfg.layout[key]; return '<label>'+label+'</label><div class="rng"><input type="range" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+v+'" data-key="layout.'+key+'" data-type="num" data-suf="'+suf+'"><b>'+v+suf+'</b></div>';}
@@ -1462,7 +1694,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel)\.(tr|az|ru|en)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel)\.(tr|az|ru|en)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
@@ -1722,6 +1954,7 @@ document.addEventListener('input',function(e){
   var el=e.target; if(!isAdmin||!$('#panel').contains(el)) return;
   if(el.id==='psearch'){var q=el.value.trim().toLowerCase(); $$('.prow',$('#pbody')).forEach(function(r){r.hidden=!!q&&r.getAttribute('data-s').indexOf(q)<0;}); return;}
   var key=el.getAttribute('data-key'); if(!key||!SAFE_KEY.test(key)) return;
+  if(key==='pay.transfer.iban'||key==='pay.transfer.card'){ var raw=key==='pay.transfer.iban'?cleanIban(el.value):cleanCard(el.value); setPath(cfg,key,raw); commit(); return; }
   var obj=panelTarget(el); if(!obj) return;
   var type=el.getAttribute('data-type'), val;
   if(el.type==='checkbox') val=el.checked;
@@ -1740,7 +1973,7 @@ document.addEventListener('input',function(e){
 document.addEventListener('change',function(e){
   var el=e.target; if(!isAdmin||!$('#panel').contains(el)) return;
   if(el.id==='pfilter'){ps.fcat=el.value; renderPanel(); return;}
-  if(el.hasAttribute('data-pa-rerender')||/^(order\.|track\.)/.test(el.getAttribute('data-key')||'')||el.getAttribute('data-key')==='start'||el.getAttribute('data-key')==='end'||el.getAttribute('data-key')==='active'||el.getAttribute('data-key')==='promoPrice'||el.getAttribute('data-key')==='price'){setTimeout(renderPanel,0); return;}
+  if(el.hasAttribute('data-pa-rerender')||/^(order\.|track\.|pay\.)/.test(el.getAttribute('data-key')||'')||el.getAttribute('data-key')==='start'||el.getAttribute('data-key')==='end'||el.getAttribute('data-key')==='active'||el.getAttribute('data-key')==='promoPrice'||el.getAttribute('data-key')==='price'){setTimeout(renderPanel,0); return;}
   if(el.hasAttribute('data-pa-day')){
     var dd=+el.getAttribute('data-pa-day'), cl=cfg.order.closed.filter(function(x){return x!==dd;}); if(el.checked) cl.push(dd);
     cfg.order.closed=cl; commit(true); renderPanel(); return;
@@ -1883,6 +2116,7 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
   renderAll();
   setInterval(tick,1000);
   if(trackingPossible()){ if(consentVal()==='yes') loadTrackers(); else renderConsent(); }
+  try{payReturn();}catch(e){}
   if(!ON_CLAUDE){ var tk=ghTok(); if(tk) ghStart(tk); else if(/^#yonetim$/i.test(location.hash)) openLogin(); }
   else initCaps();
   setTimeout(maybePopup,900);
