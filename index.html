@@ -648,6 +648,7 @@ function cap(s,lg){s=String(s||''); return s.charAt(0).toLocaleUpperCase(LOC[lg|
 /* =====================================================================
    NORMALIZE (all data is validated before use)
 ===================================================================== */
+var MIG3={"cat": {"id": "tatli", "layout": "grid", "hidden": false, "name": {"tr": "Tatlılar", "az": "Şirniyyatlar", "ru": "Десерты", "en": "Desserts"}}, "items": [{"id": "sekerpare", "price": 40, "unit": "kg", "img": "img/sekerpare.jpg", "name": {"tr": "Şekerpare", "az": "Şəkərpare (şərbətli peçenye)", "ru": "Шекерпаре (печенье в сиропе)", "en": "Semolina Cookies in Syrup"}}, {"id": "revani", "price": 35, "unit": "kg", "img": "img/revani.jpg", "name": {"tr": "Revani", "az": "Revani (şərbətli manna tortu)", "ru": "Ревани (манник в сиропе)", "en": "Semolina Cake in Syrup"}}, {"id": "orman-tart", "price": 50, "unit": "kg", "img": "img/orman-tart.jpg", "name": {"tr": "Muhallebili Orman Meyveli Tart", "az": "Kremli meşə meyvəli tart", "ru": "Тарт с заварным кремом и лесными ягодами", "en": "Custard Tart with Mixed Forest Berries"}}, {"id": "browni-kurabiye", "price": 40, "unit": "kg", "img": "img/browni-kurabiye.jpg", "name": {"tr": "Şerbetli Browni Kurabiye", "az": "Şərbətli brauni peçenyesi", "ru": "Печенье-брауни в сиропе", "en": "Syrup-Soaked Brownie Cookies"}}, {"id": "sutlac", "price": 3, "unit": "pc", "img": "img/sutlac.jpg", "name": {"tr": "Fırında Sütlaç", "az": "Sobada bişmiş südlü düyü (sütlac)", "ru": "Запечённый рисовый пудинг (сютлач)", "en": "Baked Rice Pudding"}}]};
 var BPOS=['tl','tr','bl','br'];
 function fixBadge(b){b=(b&&typeof b==='object')?b:{}; var t={}; LANGS.forEach(function(l){var v=b.text&&b.text[l]; if(typeof v==='string') t[l]=v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,28);}); return {text:t,color:hex(b.color,'#c0392b'),pos:BPOS.indexOf(b.pos)>-1?b.pos:'tl'};}
 function L0(o){return !!(o&&typeof o==='object'&&LANGS.some(function(l){return o[l]&&String(o[l]).trim();}));}
@@ -690,7 +691,13 @@ function normalize(c){
       if(i.id==='girik'&&i.unit==='kg'&&(i.price===30||i.price===40)){ i.price=30; i.unit='custom'; i.unitText={tr:'10 adet',az:'10 ədəd',ru:'10 шт',en:'10 pcs'}; }
       if(i.id==='maras'&&!L0(i.badge&&i.badge.text)) i.badge={text:{tr:'Tepsi Hediye',az:'Sini hədiyyə',ru:'Поднос в подарок',en:'Tray included'},color:'#c0392b',pos:'tl'};
     }); }
-  c.mig=2;
+  if(!(+c.mig>=3)){
+    c.items.forEach(function(i){ if(i.id==='mercimek') i.price=25; if(i.id==='perasski') i.price=30; });
+    if(!c.cats.some(function(k){return k.id===MIG3.cat.id;})) c.cats.push(clone(MIG3.cat));
+    MIG3.items.forEach(function(n){ if(!c.items.some(function(i){return i.id===n.id;}))
+      c.items.push({id:n.id,cat:MIG3.cat.id,name:clone(n.name),desc:{},price:n.price,unit:n.unit,unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},img:n.img,type:'std',pop:false,sold:false,hidden:false,promoPrice:null,promoId:''}); });
+  }
+  c.mig=3;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
