@@ -1705,6 +1705,9 @@ function strip(o){var c=clone(o); delete c.rev; return JSON.stringify(c);}
 function pubTab(){
   var dirty=baked&&strip(cfg)!==strip(baked), h='<h3>Yayın durumu</h3>';
   if(GH){
+    var od=null; try{od=localStorage.getItem('sedos-draft-old');}catch(e){}
+    if(od) h+='<div class="box warn"><p class="note" style="margin:0 0 10px;font-size:14px"><b>Eski bir taslağınız kenara alındı.</b> Siz bu cihazda düzenleme yaptıktan sonra site başka yerden (ör. Claude) güncellendiği için şu an güncel yayın gösteriliyor. Eski taslağı geri yüklerseniz sonradan yapılan güncellemeler (ör. yeni ürünler) taslakta kaybolabilir.</p>'+
+      '<button class="pbtn sec2 full" type="button" data-pa="olddraft">Eski taslağı geri yükle</button><div style="height:8px"></div><button class="pbtn danger full" type="button" data-pa="olddraftx">Eski taslağı sil</button></div>';
     if(ps.pubBusy) h+='<div class="box"><p class="note" style="margin:0;font-size:14px"><b>Yayınlanıyor…</b></p></div>';
     else if(ps.pubWarn) h+='<div class="box warn"><p class="note" style="margin:0 0 10px;font-size:14px"><b>Sitedeki menü siz bu sayfayı açtıktan sonra başka bir yerden değişmiş</b> (ör. başka bir cihazdan ya da Claude yayınlamış). Yayınlarsanız sizin buradaki hâliniz geçerli olur.</p>'+
       '<button class="pbtn danger full" type="button" data-pa="ghforce">Yine de yayınla</button><div style="height:8px"></div><button class="pbtn sec2 full" type="button" data-pa="ghreload">Sayfayı yenile (sitedeki hâli yükle)</button></div>';
@@ -1977,6 +1980,8 @@ document.addEventListener('click',function(e){
     try{var o=JSON.parse($('#pimport').value); if(!o||!Array.isArray(o.items)||!Array.isArray(o.cats)) throw 0; cfg=normalize(o); commit(true); renderPanel(); setStat('Yüklendi ✓');}catch(x){setStat('Geçersiz yedek');}
   }
   else if(a==='ghpub') ghPublish(false);
+  else if(a==='olddraft') arm(t,'Emin misiniz? Tekrar dokunun',function(){ var d=null; try{d=JSON.parse(localStorage.getItem('sedos-draft-old')||'null'); localStorage.removeItem('sedos-draft-old');}catch(x){} if(d){ cfg=normalize(d); cfg.rev=Date.now(); commit(true); renderAll(); } renderPanel(); setStat('Eski taslak yüklendi'); });
+  else if(a==='olddraftx') arm(t,'Silinsin mi? Tekrar dokunun',function(){ try{localStorage.removeItem('sedos-draft-old');}catch(x){} renderPanel(); });
   else if(a==='ghforce') arm(t,'Emin misiniz? Tekrar dokunun',function(){ps.pubWarn=false; ghPublish(true);});
   else if(a==='ghreload'){try{localStorage.removeItem('sedos-draft');}catch(x){} location.reload();}
   else if(a==='ghlogout') arm(t,'Çıkış yapılsın mı? Tekrar dokunun',ghLogout);
@@ -2077,7 +2082,14 @@ function ghStart(tok){
   }};
   var d=null; try{d=JSON.parse(localStorage.getItem('sedos-draft')||'null');}catch(e){}
   if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)&&(+d.rev||0)>(baked.rev||0)){cfg=normalize(d); renderAll();}
-  else { try{localStorage.removeItem('sedos-draft');}catch(e){} }
+  else {
+    // the site was published after this draft was made: the published menu wins; a draft with
+    // real unpublished changes is set aside (not lost) and offered back in the Yayın tab
+    try{
+      if(d&&Array.isArray(d.items)&&strip(normalize(clone(d)))!==strip(baked)){ localStorage.setItem('sedos-draft-old',JSON.stringify(d)); }
+      localStorage.removeItem('sedos-draft');
+    }catch(e){}
+  }
 }
 function ghLogout(){
   try{localStorage.removeItem('sedos-gh'); localStorage.removeItem('sedos-draft');}catch(e){}
