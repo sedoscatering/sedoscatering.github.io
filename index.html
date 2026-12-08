@@ -760,7 +760,8 @@ function normalize(c){
     if(ki>-1){ var kk=c.items.splice(ki,1)[0], last=-1; c.items.forEach(function(i,ix){if(i.cat==='kofte')last=ix;}); c.items.splice(last+1,0,kk); }
   }
   if(!(+c.mig>=7)){ c.items.forEach(function(i){ if(i.id==='peynir-topu'||i.id==='kanepe'){ i.price=i.id==='kanepe'?35:25; i.unit='custom'; i.unitText={tr:'16 adet',az:'16 ədəd',ru:'16 шт',en:'16 pcs'}; } }); }
-  c.mig=7;
+  if(!(+c.mig>=8)){ c.items.forEach(function(i){ if(i.id==='mercimek') i.price=30; }); }
+  c.mig=8;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
