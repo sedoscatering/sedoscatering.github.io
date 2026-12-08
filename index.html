@@ -649,6 +649,7 @@ function cap(s,lg){s=String(s||''); return s.charAt(0).toLocaleUpperCase(LOC[lg|
    NORMALIZE (all data is validated before use)
 ===================================================================== */
 var MIG3={"cat": {"id": "tatli", "layout": "grid", "hidden": false, "name": {"tr": "Tatlılar", "az": "Şirniyyatlar", "ru": "Десерты", "en": "Desserts"}}, "items": [{"id": "sekerpare", "price": 40, "unit": "kg", "img": "img/sekerpare.jpg", "name": {"tr": "Şekerpare", "az": "Şəkərpare (şərbətli peçenye)", "ru": "Шекерпаре (печенье в сиропе)", "en": "Semolina Cookies in Syrup"}}, {"id": "revani", "price": 35, "unit": "kg", "img": "img/revani.jpg", "name": {"tr": "Revani", "az": "Revani (şərbətli manna tortu)", "ru": "Ревани (манник в сиропе)", "en": "Semolina Cake in Syrup"}}, {"id": "orman-tart", "price": 50, "unit": "kg", "img": "img/orman-tart.jpg", "name": {"tr": "Muhallebili Orman Meyveli Tart", "az": "Kremli meşə meyvəli tart", "ru": "Тарт с заварным кремом и лесными ягодами", "en": "Custard Tart with Mixed Forest Berries"}}, {"id": "browni-kurabiye", "price": 40, "unit": "kg", "img": "img/browni-kurabiye.jpg", "name": {"tr": "Şerbetli Browni Kurabiye", "az": "Şərbətli brauni peçenyesi", "ru": "Печенье-брауни в сиропе", "en": "Syrup-Soaked Brownie Cookies"}}, {"id": "sutlac", "price": 3, "unit": "pc", "img": "img/sutlac.jpg", "name": {"tr": "Fırında Sütlaç", "az": "Sobada bişmiş südlü düyü (sütlac)", "ru": "Запечённый рисовый пудинг (сютлач)", "en": "Baked Rice Pudding"}}]};
+var MIG4={"cat": {"id": "tuzlu", "layout": "grid", "hidden": false, "name": {"tr": "Tuzlular", "az": "Duzlu xəmir işləri", "ru": "Солёная выпечка", "en": "Savory Pastries"}}, "items": [{"id": "pogaca", "price": 20, "name": {"tr": "Poğaça", "az": "Poğaça", "ru": "Погача", "en": "Savory Buns (Poğaça)"}, "img": "img/pogaca.jpg", "unit": "kg"}, {"id": "dereotlu-pogaca", "price": 25, "name": {"tr": "Dereotlu Poğaça", "az": "Şüyüdlü poğaça", "ru": "Погача с укропом", "en": "Dill Poğaça"}, "img": "img/dereotlu-pogaca.jpg", "unit": "kg"}, {"id": "tuzlu-kurabiye", "price": 25, "name": {"tr": "Tuzlu Kurabiye", "az": "Duzlu peçenye", "ru": "Солёное печенье", "en": "Savory Cookies"}, "img": "img/tuzlu-kurabiye.jpg", "unit": "kg"}, {"id": "hashasli-pogaca", "price": 20, "name": {"tr": "Haşhaşlı Poğaça", "az": "Xaşxaşlı poğaça", "ru": "Погача с маком", "en": "Poppy Seed Poğaça"}, "img": "img/hashasli-pogaca.jpg", "unit": "kg"}, {"id": "mini-pizza", "price": 30, "name": {"tr": "Mini Pizzalar", "az": "Mini pitsalar", "ru": "Мини-пиццы", "en": "Mini Pizzas"}, "img": "img/mini-pizza.jpg", "unit": "kg"}, {"id": "pisi", "price": 20, "name": {"tr": "Pişi", "az": "Pişi (qızardılmış xəmir)", "ru": "Пиши (жареные пончики)", "en": "Pişi (Fried Dough Rings)"}, "img": "img/pisi.jpg", "unit": "kg"}]};
 var BPOS=['tl','tr','bl','br'];
 function fixBadge(b){b=(b&&typeof b==='object')?b:{}; var t={}; LANGS.forEach(function(l){var v=b.text&&b.text[l]; if(typeof v==='string') t[l]=v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,28);}); return {text:t,color:hex(b.color,'#c0392b'),pos:BPOS.indexOf(b.pos)>-1?b.pos:'tl'};}
 function L0(o){return !!(o&&typeof o==='object'&&LANGS.some(function(l){return o[l]&&String(o[l]).trim();}));}
@@ -697,7 +698,14 @@ function normalize(c){
     MIG3.items.forEach(function(n){ if(!c.items.some(function(i){return i.id===n.id;}))
       c.items.push({id:n.id,cat:MIG3.cat.id,name:clone(n.name),desc:{},price:n.price,unit:n.unit,unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},img:n.img,type:'std',pop:false,sold:false,hidden:false,promoPrice:null,promoId:''}); });
   }
-  c.mig=3;
+  if(!(+c.mig>=4)){
+    if(!c.cats.some(function(k){return k.id===MIG4.cat.id;})){ var bi=-1; c.cats.forEach(function(k,ix){if(k.id==='borek') bi=ix;}); c.cats.splice(bi>-1?bi+1:c.cats.length,0,clone(MIG4.cat)); }
+    MIG4.items.forEach(function(n){ if(!c.items.some(function(i){return i.id===n.id;}))
+      c.items.push({id:n.id,cat:MIG4.cat.id,name:clone(n.name),desc:{},price:n.price,unit:n.unit,unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},img:n.img,type:'std',pop:false,sold:false,hidden:false,promoPrice:null,promoId:''}); });
+    c.items.forEach(function(i){ if(i.id==='perasski'){ i.cat=MIG4.cat.id; i.price=35; } });
+    var pk=-1,pz=-1; c.items.forEach(function(i,ix){if(i.id==='perasski')pk=ix;}); if(pk>-1){ var pr=c.items.splice(pk,1)[0]; c.items.forEach(function(i,ix){if(i.id==='pisi')pz=ix;}); c.items.splice(pz>-1?pz:c.items.length,0,pr); }
+  }
+  c.mig=4;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
