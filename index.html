@@ -596,7 +596,7 @@ var STR={
 var PILL=['#e6d6c3','#efd3c2','#e0d5df','#d6dfd0','#e9e1c9'];
 var DEF_THEME={primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',wa:'#1d8a52',ink:'#23251a'};
 var DEF_LAYOUT={cardMin:210,mobileCols:2,textScale:100,tagScale:100,tagText:100,radius:16,cart:true};
-var DEF_ORDER={lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[]};
+var DEF_ORDER={lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[],lateOn:true,lateAfter:'17:00',lateNext:'17:00'};
 var PRESETS=[
  {id:'sedos',name:'Sedoş (zeytin & kiremit)',t:{primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',ink:'#23251a'}},
  {id:'orman',name:'Orman',t:{primary:'#1f4d3a',tag:'#2e7d4f',add:'#1f4d3a',accent:'#b9974a',bg:'#eef2ee',card:'#fbfdfb',ink:'#17261f'}},
@@ -697,6 +697,9 @@ function fixOrder(o){
   if(hm(o.close)==null) o.close=DEF_ORDER.close;
   if(hm(o.close)<hm(o.open)){var t=o.open;o.open=o.close;o.close=t;}
   o.maxDays=Math.round(num(o.maxDays,30,1,120));
+  o.lateOn=o.lateOn!==false&&o.lateOn!=='false';
+  if(hm(o.lateAfter)==null) o.lateAfter=DEF_ORDER.lateAfter;
+  if(hm(o.lateNext)==null) o.lateNext=DEF_ORDER.lateNext;
   o.closed=(Array.isArray(o.closed)?o.closed:[]).map(Number).filter(function(d,i,a){return d>=0&&d<=6&&Math.floor(d)===d&&a.indexOf(d)===i;});
   return o;
 }
@@ -1107,8 +1110,18 @@ function renderSheet(){
    - earlier slots are simply not offered; a slot is required to send
 ===================================================================== */
 var deliv={date:null,time:-1,month:null}, dlNeed=false, lastEarliest=0;
-function rules(){var o=cfg.order; return {lead:o.lead,open:hm(o.open),close:hm(o.close),maxDays:o.maxDays,closed:o.closed};}
-function earliestMs(R){var n=Math.floor(wallNow()/MIN)*MIN+R.lead*3600000, step=30*MIN; return Math.ceil(n/step)*step;}
+function rules(){var o=cfg.order; return {lead:o.lead,open:hm(o.open),close:hm(o.close),maxDays:o.maxDays,closed:o.closed,lateOn:o.lateOn,lateAfter:hm(o.lateAfter),lateNext:hm(o.lateNext)};}
+function earliestMs(R){
+  var now=Math.floor(wallNow()/MIN)*MIN, n=now+R.lead*3600000, step=30*MIN, e=Math.ceil(n/step)*step;
+  if(R.lateOn){ // evening / night orders: earliest delivery is the "next day" time
+    var today=dayStart(now), nm=Math.round((now-today)/MIN), c=null;
+    if(nm>=R.lateAfter) c=today+DAY+R.lateNext*MIN;          // after the cut-off tonight -> tomorrow
+    else if(nm<R.open) c=today+R.lateNext*MIN;               // after midnight, before opening -> today
+    else if(dayStart(e)>today||Math.round((e-dayStart(e))/MIN)>R.close) c=today+DAY+R.lateNext*MIN; // no slot left today -> tomorrow, same rule
+    if(c!=null&&c>e) e=c;
+  }
+  return e;
+}
 function slotsFor(day,R,earliest,today){
   if(day<today||day>today+R.maxDays*DAY) return [];
   if(R.closed.indexOf(new Date(day).getUTCDay())>-1) return [];
@@ -1788,6 +1801,10 @@ function orderTab(){
   return '<h3>Teslimat zamanı kuralları</h3>'+
    '<label>Siparişten en az kaç saat sonrası seçilebilsin</label><select data-key="order.lead" data-type="num">'+leads.map(function(v){return '<option value="'+v+'"'+(o.lead===v?' selected':'')+'>'+v+' saat</option>';}).join('')+'</select>'+
    '<div class="row2"><div><label>İlk teslimat saati</label><select data-key="order.open">'+timeOpts(o.open)+'</select></div><div><label>Son teslimat saati</label><select data-key="order.close">'+timeOpts(o.close)+'</select></div></div>'+
+   '<div class="box" style="margin-top:12px">'+chk('late','','order.lateOn',o.lateOn,'<b>Akşam ve gece siparişleri</b>')+
+   '<p class="note" style="margin:6px 0 8px">Açıkken, aşağıdaki saatten sonra (ve gece, ilk teslimat saatinden önce) verilen siparişlerde müşteri en erken ertesi gün belirlediğiniz saati seçebilir.</p>'+
+   '<div class="row2"><div><label>Bu saatten sonra verilen siparişler</label><select data-key="order.lateAfter">'+timeOpts(o.lateAfter)+'</select></div><div><label>Ertesi gün en erken teslim</label><select data-key="order.lateNext">'+timeOpts(o.lateNext)+'</select></div></div>'+
+   '<p class="note" style="margin:6px 0 0">Örnek: saat '+esc(o.lateAfter)+'’dan sonra ya da gece 02:00’de sipariş veren müşteri en erken '+(o.lateOn?'ertesi gün '+esc(o.lateNext):'—')+' seçebilir.</p></div>'+
    '<label>En fazla kaç gün sonrası için sipariş alınsın</label><select data-key="order.maxDays" data-type="num">'+[3,7,14,30,60,90].map(function(v){return '<option value="'+v+'"'+(o.maxDays===v?' selected':'')+'>'+v+' gün</option>';}).join('')+'</select>'+
    '<label>Kapalı günler (teslimat yok)</label><div class="days7">'+[1,2,3,4,5,6,0].map(function(d){return '<label><input type="checkbox" data-pa-day="'+d+'"'+(o.closed.indexOf(d)>-1?' checked':'')+'> '+WD[d]+'</label>';}).join('')+'</div>'+
    '<div class="box ok"><p class="note" style="margin:0">'+ex+'</p></div>'+
@@ -1904,7 +1921,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
