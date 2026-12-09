@@ -122,6 +122,7 @@ h1{font-family:var(--serif);color:var(--primary);font-weight:600;line-height:.95
 .ph.m .pr{left:calc(100% - 31.5%*var(--tagscale));top:.4%;width:calc(31.5%*var(--tagscale));height:calc(16.4%*var(--tagscale));font-size:calc(6.4cqw*var(--tagtext))}
 .off{position:absolute;left:0;top:0;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:max(12px,6.4cqw);padding:.4em .7em;border-bottom-right-radius:12px;line-height:1}
 .ph.m .off{font-size:max(12px,4.6cqw)}
+.win{margin:4px 0 0;font-size:13px;font-weight:700;color:var(--tag)}
 .bdg{position:absolute;z-index:2;max-width:62%;padding:.42em .8em;border-radius:999px;font-weight:800;font-size:max(11px,5.2cqw);line-height:1.1;letter-spacing:.01em;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph.m .bdg{font-size:max(12px,4cqw)}
 .bdg.tl{left:4%;top:4%}.bdg.tl.low{top:calc(4% + max(12px,6.4cqw)*2)}
@@ -336,7 +337,7 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 80px;-webkit-overflow-scrolling:touch}
 .pbody h3{font-size:16px;margin:4px 0 8px}
 .pbody label{display:block;font-size:12.5px;font-weight:800;margin:12px 0 4px;color:#5b5a46}
-.pbody input[type=text],.pbody input[type=number],.pbody input[type=datetime-local],.pbody textarea,.pbody select{width:100%;font:16px var(--sans);padding:10px 12px;border:1.5px solid #d4d2c4;border-radius:10px;background:#fff;color:#232311}
+.pbody input[type=text],.pbody input[type=number],.pbody input[type=datetime-local],.pbody input[type=date],.pbody textarea,.pbody select{width:100%;font:16px var(--sans);padding:10px 12px;border:1.5px solid #d4d2c4;border-radius:10px;background:#fff;color:#232311}
 .pbody textarea{min-height:84px;resize:vertical}
 .pbody .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pbody .row2 label{margin-top:8px}
@@ -687,6 +688,27 @@ var MIG3={"cat": {"id": "tatli", "layout": "grid", "hidden": false, "name": {"tr
 var MIG4={"cat": {"id": "tuzlu", "layout": "grid", "hidden": false, "name": {"tr": "Tuzlular", "az": "Duzlu xəmir işləri", "ru": "Солёная выпечка", "en": "Savory Pastries"}}, "items": [{"id": "pogaca", "price": 20, "name": {"tr": "Poğaça", "az": "Poğaça", "ru": "Погача", "en": "Savory Buns (Poğaça)"}, "img": "img/pogaca.jpg", "unit": "kg"}, {"id": "dereotlu-pogaca", "price": 25, "name": {"tr": "Dereotlu Poğaça", "az": "Şüyüdlü poğaça", "ru": "Погача с укропом", "en": "Dill Poğaça"}, "img": "img/dereotlu-pogaca.jpg", "unit": "kg"}, {"id": "tuzlu-kurabiye", "price": 25, "name": {"tr": "Tuzlu Kurabiye", "az": "Duzlu peçenye", "ru": "Солёное печенье", "en": "Savory Cookies"}, "img": "img/tuzlu-kurabiye.jpg", "unit": "kg"}, {"id": "hashasli-pogaca", "price": 20, "name": {"tr": "Haşhaşlı Poğaça", "az": "Xaşxaşlı poğaça", "ru": "Погача с маком", "en": "Poppy Seed Poğaça"}, "img": "img/hashasli-pogaca.jpg", "unit": "kg"}, {"id": "mini-pizza", "price": 30, "name": {"tr": "Mini Pizzalar", "az": "Mini pitsalar", "ru": "Мини-пиццы", "en": "Mini Pizzas"}, "img": "img/mini-pizza.jpg", "unit": "kg"}, {"id": "pisi", "price": 20, "name": {"tr": "Pişi", "az": "Pişi (qızardılmış xəmir)", "ru": "Пиши (жареные пончики)", "en": "Pişi (Fried Dough Rings)"}, "img": "img/pisi.jpg", "unit": "kg"}]};
 var MIG5={"order": ["popular", "maras", "sarma", "kofte", "borek", "tuzlu", "pilav", "salata", "meze", "kanepe", "tatli"], "cats": {"borek": {"tr": "Börekler", "az": "Börəklər", "ru": "Бёреки", "en": "Börek Pastries"}, "pilav": {"tr": "Pilavlar", "az": "Plovlar", "ru": "Пловы", "en": "Pilafs"}, "salata": {"tr": "Salatalar", "az": "Salatlar", "ru": "Салаты", "en": "Salads"}, "meze": {"tr": "Mezeler", "az": "Mezələr", "ru": "Мезе и закуски", "en": "Meze & Dips"}, "kanepe": {"tr": "Kanepe & Kokteyl", "az": "Kanape və kokteyl", "ru": "Канапе и фуршет", "en": "Canapés & Party Bites"}}, "move": {"biberli-ekmek": "tuzlu", "rus": "salata", "mevsim": "salata", "kisir": "salata", "lobya": "meze"}, "items": [{"id": "makarna-salatasi", "cat": "salata", "price": 25, "name": {"tr": "Makarna Salatası", "az": "Makaron salatı", "ru": "Салат с макаронами", "en": "Pasta Salad"}, "img": "img/makarna-salatasi.jpg", "unit": "kg", "unitText": {}}, {"id": "patates-salatasi", "cat": "salata", "price": 20, "name": {"tr": "Patates Salatası", "az": "Kartof salatı", "ru": "Картофельный салат", "en": "Potato Salad"}, "img": "img/patates-salatasi.jpg", "unit": "kg", "unitText": {}}, {"id": "mor-lahana-tursusu", "cat": "salata", "price": 25, "name": {"tr": "Mor Lahana Turşusu", "az": "Qırmızı kələm turşusu", "ru": "Маринованная красная капуста", "en": "Pickled Red Cabbage"}, "img": "img/mor-lahana-tursusu.jpg", "unit": "kg", "unitText": {}}, {"id": "mimoza", "cat": "salata", "price": 30, "name": {"tr": "Mimoza Salatası", "az": "Mimoza salatı", "ru": "Салат «Мимоза»", "en": "Mimosa Salad"}, "img": "img/mimoza.jpg", "unit": "kg", "unitText": {}}, {"id": "havuc-tarator", "cat": "meze", "price": 25, "name": {"tr": "Havuç Tarator", "az": "Yerkökü tarator", "ru": "Морковный таратор", "en": "Carrot Tarator (Yogurt Dip)"}, "img": "img/havuc-tarator.jpg", "unit": "kg", "unitText": {}}, {"id": "haydari", "cat": "meze", "price": 25, "name": {"tr": "Haydari", "az": "Heydəri (qatıqlı meze)", "ru": "Хайдари (йогуртовая закуска)", "en": "Haydari (Yogurt & Herb Dip)"}, "img": "img/haydari.jpg", "unit": "kg", "unitText": {}}, {"id": "saksuka", "cat": "meze", "price": 25, "name": {"tr": "Şakşuka", "az": "Şakşuka (tomatlı badımcan)", "ru": "Шакшука (баклажаны в томате)", "en": "Şakşuka (Eggplant in Tomato Sauce)"}, "img": "img/saksuka.jpg", "unit": "kg", "unitText": {}}, {"id": "muhammara", "cat": "meze", "price": 25, "name": {"tr": "Muhammara", "az": "Muhammara (bibər və qoz)", "ru": "Мухаммара (перец и грецкий орех)", "en": "Muhammara (Red Pepper & Walnut Dip)"}, "img": "img/muhammara.jpg", "unit": "kg", "unitText": {}}, {"id": "peynir-topu", "cat": "kanepe", "price": 20, "unit": "custom", "unitText": {"tr": "15 adet", "az": "15 ədəd", "ru": "15 шт", "en": "15 pcs"}, "name": {"tr": "Renkli Peynir Topları", "az": "Rəngli pendir topları", "ru": "Цветные сырные шарики", "en": "Colorful Cheese Balls"}, "img": "img/peynir-topu.jpg"}, {"id": "kanepe", "cat": "kanepe", "price": 25, "unit": "custom", "unitText": {"tr": "15 adet", "az": "15 ədəd", "ru": "15 шт", "en": "15 pcs"}, "name": {"tr": "Kanepe", "az": "Kanape", "ru": "Канапе", "en": "Canapés"}, "img": "img/kanepe.jpg"}]};
 var MIG6={"del": ["rus", "mevsim"], "move": {"kisir": "kofte", "lobya": "salata", "havuc-tarator": "salata", "haydari": "salata", "saksuka": "salata", "muhammara": "salata"}, "price": {"orman-tart": 45}, "pop": ["sarma", "kiymali-gul", "kuru-patlican", "icli-kofte", "girik"], "salata": {"tr": "Salata & Mezeler", "az": "Salat və mezələr", "ru": "Салаты и мезе", "en": "Salads & Meze"}, "dropcat": "meze"};
+function fixWin(w){w=(w&&typeof w==='object')?w:{}; function d(v){v=String(v||''); return /^20\d\d-[01]\d-[0-3]\d$/.test(v)?v:'';}
+  var o={from:d(w.from),to:d(w.to),until:d(w.until)}; if(o.from&&o.to&&o.to<o.from){var t=o.from;o.from=o.to;o.to=t;} return o;}
+var WSTR={tr:{del:"Teslimat",last:"Son sipariş",closed:"Siparişler kapandı"},az:{del:"Çatdırılma",last:"Son sifariş",closed:"Sifarişlər bağlandı"},
+ ru:{del:"Доставка",last:"Заказ до",closed:"Приём заказов закрыт"},en:{del:"Delivery",last:"Order by",closed:"Orders closed"}};
+function dMs(v){var p=String(v).split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function closedIt(it){return !!(it.win&&it.win.until&&dayStart(wallNow())>dMs(it.win.until));}
+function blocked(it){return !!(it.sold||closedIt(it));}
+function dShort(v){var ms=dMs(v); return new Date(ms).getUTCDate()+' '+shortMon(ms);}
+function winLine(it){
+  var w=it.win; if(!w||!(w.from||w.until)) return '';
+  var a=[];
+  if(w.from){ var f=dMs(w.from), t=w.to?dMs(w.to):f, sm=new Date(f).getUTCMonth()===new Date(t).getUTCMonth();
+    a.push(WSTR[lang].del+': '+(f===t?dShort(w.from):(sm?new Date(f).getUTCDate():dShort(w.from))+'–'+dShort(w.to||w.from))); }
+  if(w.until&&!closedIt(it)) a.push(WSTR[lang].last+': '+dShort(w.until));
+  return '<p class="win">📅 '+esc(a.join(' · '))+'</p>';
+}
+function cartWin(){ var lo=null,hi=null;
+  Object.keys(cart).forEach(function(k){var it=byId[k]; if(!it||!it.win||!it.win.from) return; var f=dMs(it.win.from), t=dMs(it.win.to||it.win.from);
+    lo=lo==null?f:Math.max(lo,f); hi=hi==null?t:Math.min(hi,t);});
+  return lo==null?null:{lo:lo,hi:hi};
+}
 var BPOS=['tl','tr','bl','br'];
 function fixBadge(b){b=(b&&typeof b==='object')?b:{}; var t={}; LANGS.forEach(function(l){var v=b.text&&b.text[l]; if(typeof v==='string') t[l]=v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,28);}); return {text:t,color:hex(b.color,'#c0392b'),pos:BPOS.indexOf(b.pos)>-1?b.pos:'tl'};}
 function L0(o){return !!(o&&typeof o==='object'&&LANGS.some(function(l){return o[l]&&String(o[l]).trim();}));}
@@ -721,7 +743,7 @@ function normalize(c){
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),img:safeImg(i.img),type:i.type==='m'?'m':'std',
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),img:safeImg(i.img),type:i.type==='m'?'m':'std',
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -772,7 +794,7 @@ function normalize(c){
   return c;
 }
 function rebuildIndex(){byId={}; cfg.items.forEach(function(i){byId[i.id]=i;});
-  Object.keys(cart).forEach(function(k){var it=byId[k]; var q=cart[k]; if(!it||!showable(it)||it.sold||!(q>0)||q>99) delete cart[k];});}
+  Object.keys(cart).forEach(function(k){var it=byId[k]; var q=cart[k]; if(!it||!showable(it)||blocked(it)||!(q>0)||q>99) delete cart[k];});}
 
 /* =====================================================================
    CAMPAIGNS + PRICES
@@ -1020,6 +1042,7 @@ function count(){return cartItems().length;}
 function actHTML(it){
   if(!cfg.layout.cart) return '<a class="add" data-ask="'+esc(it.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(TM('ask')+LM(it.name)))+'">'+esc(T('order'))+'</a>';
   if(it.sold) return '<button type="button" class="add" disabled>'+esc(T('sold'))+'</button>';
+  if(closedIt(it)) return '<button type="button" class="add" disabled>'+esc(WSTR[lang].closed)+'</button>';
   var q=cart[it.id]||0;
   if(!q) return '<button type="button" class="add" data-act="inc" data-id="'+esc(it.id)+'">+ '+esc(T('add'))+'</button>';
   return '<div class="step"><button type="button" data-act="dec" data-id="'+esc(it.id)+'" aria-label="'+esc(T('less'))+'">−</button>'+
@@ -1038,18 +1061,18 @@ function unitHTML(it,now){var p=effPrice(it,now); return '<p class="unit">'+esc(
 function descLines(it){return L(it.desc).split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);}
 function cardHTML(it,now){
   var d=descLines(it).join(' · ');
-  return '<article class="card'+(it.sold?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="cb"><h3>'+esc(L(it.name))+'</h3>'+
-    (d?'<p class="dsc">'+esc(d)+'</p>':'')+unitHTML(it,now)+'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
+  return '<article class="card'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="cb"><h3>'+esc(L(it.name))+'</h3>'+
+    (d?'<p class="dsc">'+esc(d)+'</p>':'')+unitHTML(it,now)+winLine(it)+'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function featureHTML(it,now){
   var pills=descLines(it).map(function(s,i){
     var p=s.split(' — '); var nm=p[0], q=p.slice(1).join(' — ');
     return '<li style="--c:'+PILL[i%PILL.length]+'">'+esc(nm)+(q?' <b>'+esc(q)+'</b>':'')+'</li>';}).join('');
-  return '<article class="feature'+(it.sold?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="fb"><h3>'+esc(L(it.name))+'</h3>'+
-    unitHTML(it,now)+(pills?'<p class="inc-h">'+esc(T('inside'))+'</p><ul class="pills">'+pills+'</ul>':'')+
+  return '<article class="feature'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="fb"><h3>'+esc(L(it.name))+'</h3>'+
+    unitHTML(it,now)+winLine(it)+(pills?'<p class="inc-h">'+esc(T('inside'))+'</p><ul class="pills">'+pills+'</ul>':'')+
     '<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
-function showable(i){return !i.hidden&&i.price>0&&!!L(i.name).trim();}
+function showable(i){return !i.hidden&&i.price>0&&!!L(i.name).trim()&&!(i.win&&i.win.to&&dayStart(wallNow())>dMs(i.win.to));}
 function catItems(c){return cfg.items.filter(function(i){return showable(i) && (c.special==='popular'?i.pop:i.cat===c.id);});}
 function visibleCats(){return cfg.cats.filter(function(c){return !c.hidden && catItems(c).length;});}
 
@@ -1141,19 +1164,21 @@ function earliestMs(R){
   return e;
 }
 function slotsFor(day,R,earliest,today){
-  if(day<today||day>today+R.maxDays*DAY) return [];
+  var W=cartWin();
+  if(day<today||(day>today+R.maxDays*DAY&&!(W&&day<=W.hi))) return [];
+  if(W&&(day<W.lo||day>W.hi)) return [];
   if(R.closed.indexOf(new Date(day).getUTCDay())>-1) return [];
   var out=[]; for(var m=R.open;m<=R.close;m+=30){ if(day+m*MIN>=earliest) out.push(m); }
   return out;
 }
-function firstDay(R,earliest,today){for(var d=today;d<=today+R.maxDays*DAY;d+=DAY){ if(slotsFor(d,R,earliest,today).length) return d; } return null;}
+function firstDay(R,earliest,today){var W=cartWin(), end=Math.max(today+R.maxDays*DAY,W?W.hi:0); for(var d=today;d<=end;d+=DAY){ if(slotsFor(d,R,earliest,today).length) return d; } return null;}
 function deliveryValid(){
   if(deliv.date==null||deliv.time<0) return false;
   var R=rules(), e=earliestMs(R), today=dayStart(wallNow());
   return slotsFor(deliv.date,R,e,today).indexOf(deliv.time)>-1;
 }
 function syncDeliv(){
-  var R=rules(), e=earliestMs(R), today=dayStart(wallNow()), last=today+R.maxDays*DAY;
+  var R=rules(), e=earliestMs(R), today=dayStart(wallNow()), W=cartWin(), last=Math.max(today+R.maxDays*DAY,W?W.hi:0);
   if(deliv.date==null||!slotsFor(deliv.date,R,e,today).length){deliv.date=firstDay(R,e,today); deliv.time=-1;}
   else if(slotsFor(deliv.date,R,e,today).indexOf(deliv.time)<0) deliv.time=-1;
   var lo=monthOf(today), hi=monthOf(last);
@@ -1233,7 +1258,7 @@ function syncLinks(){
 function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));}catch(e){}}
 function refreshCard(id){var it=byId[id]; if(!it) return; $$('.act[data-for]').forEach(function(el){if(el.getAttribute('data-for')===id) el.innerHTML=actHTML(it);});}
 function setQty(id,q){
-  var it=byId[id]; if(!it||it.sold||!showable(it)) return;
+  var it=byId[id]; if(!it||blocked(it)||!showable(it)) return;
   var prev=cart[id]||0;
   q=normQ(it,q); if(q>0) cart[id]=q; else delete cart[id];
   saveCart(); refreshCard(id); renderBar();
@@ -1722,6 +1747,9 @@ function itemEditor(){
    chk('c1',a,'pop',i.pop,'★ Çok satanlar bölümünde de göster')+
    chk('c2',a,'sold',i.sold,'Tükendi (sepete eklenemez)')+
    chk('c3',a,'hidden',i.hidden,'Müşteriden gizle')+
+   '<h3 style="margin-top:16px">Özel teslimat tarihleri (isteğe bağlı)</h3><p class="note">Örn. yılbaşı seti: yalnızca 30–31 Aralık teslim, son sipariş 28 Aralık. Sepette bu ürün varsa müşteri sadece bu günleri seçebilir; son sipariş gününden sonra ürün “Siparişler kapandı” olur. Boş bırakılırsa normal kurallar geçerlidir.</p>'+
+   '<div class="row2"><div><label>Teslimat ilk gün</label><input type="date" '+a+' data-key="win.from" value="'+esc(i.win&&i.win.from||'')+'"></div><div><label>Teslimat son gün</label><input type="date" '+a+' data-key="win.to" value="'+esc(i.win&&i.win.to||'')+'"></div></div>'+
+   '<label>Son sipariş günü</label><input type="date" '+a+' data-key="win.until" value="'+esc(i.win&&i.win.until||'')+'">'+
    badgeEditor(i,a)+
    '<h3 style="margin-top:16px">İndirimli fiyat (isteğe bağlı)</h3>'+
    '<div class="row2"><div><label>İndirimli fiyat</label><input type="number" inputmode="decimal" step="0.5" min="0" '+a+' data-key="promoPrice" data-type="numnull" value="'+esc(i.promoPrice==null?'':i.promoPrice)+'"></div>'+
@@ -1942,7 +1970,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
@@ -2147,7 +2175,7 @@ document.addEventListener('click',function(e){
   else if(a==='editpromo'){var o3=promoById(id); if(o3){startEdit('promo',o3,false); renderPanel();}}
   else if(a==='backitems'||a==='backcats'||a==='backpromos') leave(t,function(){ps.view='list'; renderPanel();});
   else if(a==='newitem'){
-    startEdit('item',{id:uid('i'),cat:(ps.fcat&&ps.fcat!=='pop'&&catById(ps.fcat))?ps.fcat:'',name:{},desc:{},price:0,unit:'kg',unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},img:'',type:'std',pop:ps.fcat==='pop',sold:false,hidden:false,promoPrice:null,promoId:''},true);
+    startEdit('item',{id:uid('i'),cat:(ps.fcat&&ps.fcat!=='pop'&&catById(ps.fcat))?ps.fcat:'',name:{},desc:{},price:0,unit:'kg',unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},win:{from:'',to:'',until:''},img:'',type:'std',pop:ps.fcat==='pop',sold:false,hidden:false,promoPrice:null,promoId:''},true);
     renderPanel();
   }
   else if(a==='moveitem'){
