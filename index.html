@@ -205,6 +205,10 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .pm-kv b{flex:1;min-width:0;word-break:break-all;font-variant-numeric:tabular-nums;font-size:14.5px}
 .pm-kv button{flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:12.5px}
 .pm-code{font-weight:800;letter-spacing:.04em}
+.bkmsg{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--add) 10%,#fff);border:1.5px solid var(--add);font-size:14px;line-height:1.5}
+.bkmsg.err{background:#fdf0ef;border-color:#e3a7a1;color:#8c1d16}.bkmsg p{margin:0}.bkmsg .bkwa{display:flex;margin-top:10px;min-height:46px}
+#f-nm.bad{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.btn.pulse{animation:pls 1.4s ease-in-out infinite}@keyframes pls{50%{transform:scale(1.03);box-shadow:0 0 0 6px color-mix(in srgb,var(--wa) 25%,transparent)}}
 .pm-err{color:#b3261e;font-weight:800;margin-top:8px;font-size:14px}
 .btn.paynow{width:100%;min-height:56px;margin-top:10px;background:var(--tag);color:var(--on-tag)}
 .btn.wa.card{background:var(--add);color:var(--on-add);box-shadow:none}
@@ -255,6 +259,9 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;overflow-y:auto;padding:2px 18px 4px;min-height:0;flex:1 1 auto;max-height:46vh;max-height:46dvh}
 .slots button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums;background:#fff}
 .slots button:hover{border-color:var(--add)}
+.slots{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.slots button.tk{opacity:.45;text-decoration:line-through;background:repeating-linear-gradient(45deg,#fff 0 6px,#f1f1ec 6px 12px)}
+.slots button small{display:block;font-size:11px;font-weight:700;text-decoration:none;color:#b3261e}
 .slots button[aria-pressed="true"]{background:var(--tag);border-color:var(--tag);color:var(--on-tag)}
 
 /* campaign popup */
@@ -374,6 +381,22 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .box{background:#fff;border:1px solid #dedcd0;border-radius:14px;padding:12px;margin:10px 0}
 .box.warn{background:#fff8e6;border-color:#f0d98a}
 .box.ok{background:#eef8ef;border-color:#bfe3c4}
+.bkv{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.bkv button{flex:1;min-height:42px;border-radius:999px;border:1.5px solid #d4d2c4;font-weight:800;font-size:14px;background:#fff}
+.bkv button[aria-pressed="true"]{background:#232311;color:#fff;border-color:#232311}
+.bko{border:1.5px solid #e2e0d4;border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}.bko.pend{border-color:#e0b64a;box-shadow:0 0 0 3px rgba(224,182,74,.15)}
+.bkh{display:flex;justify-content:space-between;gap:8px;align-items:center}.bkh b{font-size:15px}.bkh span{color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.bkn{margin:6px 0;font-weight:700}.bkn small{color:#888;font-weight:600}.bki{margin:0 0 6px 18px;font-size:14px;line-height:1.5}.bkt{font-size:14px;margin:0 0 8px}
+.bkb{display:flex;gap:6px;flex-wrap:wrap}.bkb .pbtn{flex:1 1 auto;min-height:40px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bkmv{margin-top:10px;border-top:1px dashed #ddd;padding-top:10px}
+.pbody .days{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}.pbody .days button{flex:0 0 58px;border:1.5px solid #d4d2c4;background:#fff;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center}
+.pbody .days button small{font-size:10.5px;font-weight:800;color:#888}.pbody .days button b{font-size:18px}.pbody .days button i{font-style:normal;font-size:11px;color:#888}
+.pbody .days button[aria-pressed="true"]{background:#232311;color:#fff;border-color:#232311}.pbody .days button[aria-pressed="true"] small,.pbody .days button[aria-pressed="true"] i{color:#ddd}
+.bkslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:8px}.bkslots button{min-height:44px;border-radius:10px;border:1.5px solid #d4d2c4;background:#fff;font-weight:800}
+.bkslots button[aria-pressed="true"]{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.bkslots button:disabled{opacity:.45}.bkslots small{display:block;font-size:10.5px;font-weight:700}
+.bkcal .bkrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;margin-bottom:6px;background:#fff;border:1.5px solid #e2e0d4}.bkrow b{flex:0 0 108px}.bkrow span{flex:1;font-size:13.5px}
+.bkrow.blocked{background:#f3f1ec;color:#777}.bkrow.hold{border-color:#e0b64a}.bkrow.booked{border-color:#2e7d4f}.bkrow .pbtn{min-height:36px;padding:0 12px}
+pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px solid #e2e0d4;border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.gear[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font:800 12px/22px var(--sans);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .bsw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bsw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}.bsw button[aria-pressed="true"]{box-shadow:0 0 0 3px #232311}.bsw input[type=color]{width:38px;height:32px;padding:0;border:0;background:none}
 .bprev{max-width:220px;border-radius:12px;overflow:hidden;border:1px solid #ddd;margin-top:4px}
 .pimg{display:flex;gap:12px;align-items:center}
@@ -471,6 +494,7 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
     <div id="sh-list"></div>
     <div class="sh-form">
       <input id="f-nm" type="text" autocomplete="name" maxlength="80">
+      <input id="f-ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
       <textarea id="f-note" maxlength="500"></textarea>
     </div>
     <div id="pay"></div>
@@ -709,6 +733,19 @@ function cartWin(){ var lo=null,hi=null;
     lo=lo==null?f:Math.max(lo,f); hi=hi==null?t:Math.min(hi,t);});
   return lo==null?null:{lo:lo,hi:hi};
 }
+function fixBook(b){
+  b=(b&&typeof b==='object')?b:{};
+  function t(v,d){return hm(v)!=null?v:d;}
+  function str(v,n){return String(v==null?'':v).replace(/[^\w.:\-@\/]/g,'').slice(0,n);}
+  var f=(b.fb&&typeof b.fb==='object')?b.fb:{};
+  var o={on:b.on!==false&&b.on!=='false', start:t(b.start,'16:00'), end:t(b.end,'22:00'),
+    len:[30,60,90,120].indexOf(+b.len)>-1?+b.len:60, minDays:[0,1,2,3].indexOf(+b.minDays)>-1?+b.minDays:1,
+    fb:{apiKey:str(f.apiKey,60),authDomain:str(f.authDomain,80),projectId:str(f.projectId,60),appId:str(f.appId,80)},
+    admin:String(b.admin||'').trim().toLowerCase().slice(0,80)};
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(o.admin)) o.admin='';
+  if(hm(o.end)<=hm(o.start)+o.len){o.start='16:00'; o.end='22:00';}
+  return o;
+}
 var BPOS=['tl','tr','bl','br'];
 function fixBadge(b){b=(b&&typeof b==='object')?b:{}; var t={}; LANGS.forEach(function(l){var v=b.text&&b.text[l]; if(typeof v==='string') t[l]=v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,28);}); return {text:t,color:hex(b.color,'#c0392b'),pos:BPOS.indexOf(b.pos)>-1?b.pos:'tl'};}
 function L0(o){return !!(o&&typeof o==='object'&&LANGS.some(function(l){return o[l]&&String(o[l]).trim();}));}
@@ -736,6 +773,7 @@ function normalize(c){
   var th=Object.assign({},DEF_THEME,c.theme||{}); Object.keys(DEF_THEME).forEach(function(k){th[k]=hex(th[k],DEF_THEME[k]);}); c.theme=th;
   c.layout=Object.assign({},DEF_LAYOUT,c.layout||{}); c.layout.cart=c.layout.cart!==false;
   c.order=fixOrder(c.order);
+  c.book=fixBook(c.book);
   c.pay=fixPay(c.pay);
   var tr=(c.track&&typeof c.track==='object')?c.track:{}; c.track={clarity:String(tr.clarity||'').trim(),meta:String(tr.meta||'').trim(),ga:String(tr.ga||'').trim()};
   c.cats=(Array.isArray(c.cats)?c.cats:[]).filter(function(k){return k&&idOk(k.id);}).map(function(k){
@@ -1121,7 +1159,7 @@ function renderStatic(){
   $('#h-contact').innerHTML='<b>'+esc(pretty)+'</b>'+(ig?' · @'+esc(ig):'');
   $('#langs').innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('');
   $('#sh-t').textContent=T('cartTitle'); $('#sh-est').textContent=T('est'); $('#send-t').textContent=T('send'); if($('#pay')) renderPay();
-  $('#sh-fine').textContent=T('fine'); $('#clear-t').textContent=T('clear'); $('#f-nm').placeholder=T('phName'); $('#f-note').placeholder=T('phNote');
+  $('#sh-fine').textContent=T('fine'); $('#clear-t').textContent=T('clear'); $('#f-nm').placeholder=bookOn()&&fbReady()?BSTR[lang].nameReq:T('phName'); $('#f-ph').placeholder=BSTR[lang].phone; $('#f-note').placeholder=T('phNote');
   $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=T('dlTitle'); $('#ls-t').textContent=T('listT'); $('#dlp-t').textContent=T('dlTitle'); $('#dlp-x').setAttribute('aria-label',T('close'));
 }
 function renderBar(){
@@ -1163,24 +1201,40 @@ function earliestMs(R){
   }
   return e;
 }
+function bookOn(){return !!(cfg.book&&cfg.book.on);}
+function slotLen(){return cfg.book.len;}
+function slotLabel(m){return bookOn()?hmStr(m)+'–'+hmStr(m+slotLen()):hmStr(m);}
+function dayKey(ms){var d=new Date(ms); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function slotId(day,m){return dayKey(day)+'_'+pad(Math.floor(m/60))+pad(m%60);}
+function bookSlots(){var a=[], st=hm(cfg.book.start), en=hm(cfg.book.end), L=slotLen(); for(var m=st;m+L<=en;m+=L) a.push(m); return a;}
+function isTaken(day,m){var id=slotId(day,m); return id!==BK.mine&&!!BK.taken[id];}
+function freeSlots(day,R,e,today){return slotsFor(day,R,e,today).filter(function(m){return !isTaken(day,m);});}
 function slotsFor(day,R,earliest,today){
   var W=cartWin();
+  if(bookOn()){
+    if(day<today+cfg.book.minDays*DAY) return [];
+    if(day>today+R.maxDays*DAY&&!(W&&day<=W.hi)) return [];
+    if(W&&(day<W.lo||day>W.hi)) return [];
+    if(R.closed.indexOf(new Date(day).getUTCDay())>-1) return [];
+    var nowMs=wallNow();
+    return bookSlots().filter(function(m){return day+m*MIN>nowMs;});
+  }
   if(day<today||(day>today+R.maxDays*DAY&&!(W&&day<=W.hi))) return [];
   if(W&&(day<W.lo||day>W.hi)) return [];
   if(R.closed.indexOf(new Date(day).getUTCDay())>-1) return [];
   var out=[]; for(var m=R.open;m<=R.close;m+=30){ if(day+m*MIN>=earliest) out.push(m); }
   return out;
 }
-function firstDay(R,earliest,today){var W=cartWin(), end=Math.max(today+R.maxDays*DAY,W?W.hi:0); for(var d=today;d<=end;d+=DAY){ if(slotsFor(d,R,earliest,today).length) return d; } return null;}
+function firstDay(R,earliest,today){var W=cartWin(), end=Math.max(today+R.maxDays*DAY,W?W.hi:0); for(var d=today;d<=end;d+=DAY){ if(freeSlots(d,R,earliest,today).length) return d; } return null;}
 function deliveryValid(){
   if(deliv.date==null||deliv.time<0) return false;
   var R=rules(), e=earliestMs(R), today=dayStart(wallNow());
-  return slotsFor(deliv.date,R,e,today).indexOf(deliv.time)>-1;
+  return freeSlots(deliv.date,R,e,today).indexOf(deliv.time)>-1;
 }
 function syncDeliv(){
   var R=rules(), e=earliestMs(R), today=dayStart(wallNow()), W=cartWin(), last=Math.max(today+R.maxDays*DAY,W?W.hi:0);
-  if(deliv.date==null||!slotsFor(deliv.date,R,e,today).length){deliv.date=firstDay(R,e,today); deliv.time=-1;}
-  else if(slotsFor(deliv.date,R,e,today).indexOf(deliv.time)<0) deliv.time=-1;
+  if(deliv.date==null||!freeSlots(deliv.date,R,e,today).length){deliv.date=firstDay(R,e,today); deliv.time=-1;}
+  else if(freeSlots(deliv.date,R,e,today).indexOf(deliv.time)<0) deliv.time=-1;
   var lo=monthOf(today), hi=monthOf(last);
   if(deliv.month==null) deliv.month=deliv.date!=null?monthOf(deliv.date):lo;
   deliv.month=Math.min(Math.max(deliv.month,lo),hi);
@@ -1195,7 +1249,7 @@ function renderDelivery(){
   var set=deliv.time>=0, need=dlNeed&&!set;
   var h='<button type="button" class="dlf'+(set?' set':'')+(need?' need':'')+'" data-dl="open" aria-haspopup="dialog">'+
     '<span class="ic">'+CAL_SVG+'</span><span class="tx">'+
-    (set?'<b>'+esc(cap(fDay(deliv.date),lang))+' · '+hmStr(deliv.time)+'</b><small>'+esc(T('tz'))+' · '+esc(T('dlChange'))+'</small>'
+    (set?'<b>'+esc(cap(fDay(deliv.date),lang))+' · '+slotLabel(deliv.time)+'</b><small>'+esc(T('tz'))+' · '+esc(T('dlChange'))+'</small>'
         :'<b class="dlph">'+esc(T('dlTap'))+'</b><small>'+esc(T('tz'))+'</small>')+
     '</span><span class="chev" aria-hidden="true">›</span></button>';
   if(need) h+='<p class="dl-err" role="alert">'+esc(T('needTime'))+'</p>';
@@ -1210,13 +1264,14 @@ function renderDlp(keepScroll){
   var oldDays=b.querySelector('.days'), oldX=oldDays?oldDays.scrollLeft:0;
   var h='<p class="dlp-lb">'+esc(T('pickDay'))+'</p><div class="days" role="group" aria-label="'+esc(T('pickDay'))+'">';
   for(var d=today;d<=k.last;d+=DAY){
-    if(!slotsFor(d,R,e,today).length) continue;
+    if(!freeSlots(d,R,e,today).length) continue;
     var wd=(new Date(d).getUTCDay()+6)%7;
     h+='<button type="button" data-dl="day" data-v="'+d+'" aria-pressed="'+(d===deliv.date)+'" aria-label="'+esc(fDay(d))+'">'+
       '<small>'+esc(fWd(wd))+'</small><b>'+new Date(d).getUTCDate()+'</b><i>'+esc(shortMon(d))+'</i></button>';
   }
   h+='</div><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
-  h+=slotsFor(deliv.date,R,e,today).map(function(v){return '<button type="button" data-dl="slot" data-v="'+v+'" aria-pressed="'+(v===deliv.time)+'">'+hmStr(v)+'</button>';}).join('');
+  h+=slotsFor(deliv.date,R,e,today).map(function(v){ var tk=isTaken(deliv.date,v);
+    return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(BSTR[lang].full)+'</small>':'')+'</button>';}).join('');
   h+='</div>';
   b.innerHTML=h;
   var days=b.querySelector('.days'), sd=days.querySelector('[aria-pressed="true"]');
@@ -1236,7 +1291,7 @@ function closeDlp(){
 function dlText(lg){
   if(deliv.date==null||deliv.time<0) return '';
   lg=lg||lang;
-  return cap(fDay(deliv.date,lg,true),lg)+', '+hmStr(deliv.time)+' ('+STR[lg].tz+')';
+  return cap(fDay(deliv.date,lg,true),lg)+', '+slotLabel(deliv.time)+' ('+STR[lg].tz+')';
 }
 
 function orderMsg(){
@@ -1245,7 +1300,8 @@ function orderMsg(){
   var m=[TM('msgHi'),''].concat(lines,['',TM('est')+': '+fmt(total(now))]);
   if(deliveryValid()) m.push(TM('dlMsg')+': '+dlText(ML()));
   var nm=$('#f-nm').value.trim().slice(0,80), nt=$('#f-note').value.trim().slice(0,500);
-  if(nm) m.push('',TM('msgName')+': '+nm); if(nt) m.push(TM('msgNote')+': '+nt);
+  var ph=$('#f-ph').value.trim().slice(0,20);
+  if(nm) m.push('',TM('msgName')+': '+nm); if(ph) m.push({tr:'Telefon',az:'Telefon',ru:'Телефон',en:'Phone'}[ML()]+': '+ph); if(nt) m.push(TM('msgNote')+': '+nt);
   var pt=curPay(), many=payList().length>1||pt!=='wa';
   if(many){ m.push('',PTM('msgCode')+': '+code(), PTM('msgPay')+': '+PSTR[ML()][pt]+(pt==='link'&&cfg.pay.link.provider?' ('+cfg.pay.link.provider+')':''));
     if(pt==='transfer') m.push(PTM('msgTr')); }
@@ -1273,6 +1329,7 @@ function lockScroll(on){locks=Math.max(0,locks+(on?1:-1)); document.body.style.o
 
 var lastFocus=null;
 function openSheet(){
+  watchSlots();
   if(!count()||!$('#sheet').hidden) return;
   lastFocus=document.activeElement; dlNeed=false;
   $('#ov').hidden=false; $('#sheet').hidden=false; lockScroll(true);
@@ -1378,6 +1435,97 @@ function scrollToY(y){
     if(p<1) anim=requestAnimationFrame(step); else {anim=0; spyLock=Date.now()+120;}
   })(t0);
 }
+/* =====================================================================
+   BOOKING (Firebase Firestore) – shared time-slot reservations
+   slots/{YYYY-MM-DD_HHMM}: {day,start,state:'hold'|'booked'|'blocked',orderId}   (public read, no personal data)
+   orders/{id}: customer order, readable/editable only by the owner account
+===================================================================== */
+var BSTR={tr:{full:"Dolu",nameReq:"Adınız soyadınız (zorunlu)",phone:"Telefon (isteğe bağlı)",needName:"Lütfen adınızı soyadınızı yazın.",
+   sending:"Gönderiliyor…",okT:"Saat aralığınız ayrıldı ✓",okP:"Siparişiniz alındı ve onay bekliyor. Son adım: siparişi WhatsApp'tan bize gönderin.",
+   waNow:"WhatsApp ile gönder",taken:"Seçtiğiniz saat aralığı az önce doldu. Lütfen başka bir aralık seçin.",net:"Bağlantı sorunu nedeniyle saat ayrılamadı. Yine de WhatsApp ile gönderebilirsiniz, biz size dönüş yapacağız.",
+   waAnyway:"Yine de WhatsApp ile gönder",status:"Durum: onay bekliyor",msgHold:"Rezervasyon: onay bekliyor"},
+ az:{full:"Dolu",nameReq:"Adınız və soyadınız (vacib)",phone:"Telefon (istəyə bağlı)",needName:"Zəhmət olmasa ad və soyadınızı yazın.",
+   sending:"Göndərilir…",okT:"Saat aralığınız ayrıldı ✓",okP:"Sifarişiniz qəbul edildi və təsdiq gözləyir. Son addım: sifarişi WhatsApp-da bizə göndərin.",
+   waNow:"WhatsApp ilə göndər",taken:"Seçdiyiniz saat aralığı indicə doldu. Zəhmət olmasa başqa aralıq seçin.",net:"Bağlantı problemi səbəbindən saat ayrıla bilmədi. Yenə də WhatsApp ilə göndərə bilərsiniz, sizə geri dönəcəyik.",
+   waAnyway:"Yenə də WhatsApp ilə göndər",status:"Status: təsdiq gözləyir",msgHold:"Rezervasiya: təsdiq gözləyir"},
+ ru:{full:"Занято",nameReq:"Имя и фамилия (обязательно)",phone:"Телефон (необязательно)",needName:"Пожалуйста, укажите имя и фамилию.",
+   sending:"Отправка…",okT:"Время забронировано ✓",okP:"Заказ получен и ждёт подтверждения. Последний шаг: отправьте заказ нам в WhatsApp.",
+   waNow:"Отправить в WhatsApp",taken:"Выбранный интервал только что заняли. Пожалуйста, выберите другое время.",net:"Из-за проблем со связью время не забронировано. Вы всё равно можете отправить заказ в WhatsApp — мы свяжемся с вами.",
+   waAnyway:"Всё равно отправить в WhatsApp",status:"Статус: ждёт подтверждения",msgHold:"Бронь: ждёт подтверждения"},
+ en:{full:"Taken",nameReq:"Full name (required)",phone:"Phone (optional)",needName:"Please enter your full name.",
+   sending:"Sending…",okT:"Your time slot is held ✓",okP:"Your order was received and is awaiting confirmation. Last step: send it to us on WhatsApp.",
+   waNow:"Send on WhatsApp",taken:"That time slot was just taken. Please choose another one.",net:"The slot couldn't be reserved due to a connection problem. You can still send your order on WhatsApp and we'll get back to you.",
+   waAnyway:"Send on WhatsApp anyway",status:"Status: awaiting confirmation",msgHold:"Booking: awaiting confirmation"}};
+var BK={mine:null, taken:{}, db:null, loading:null, unsub:null, sent:false, busy:false, slotsOk:false};
+function fbCfgOk(){var f=cfg.book&&cfg.book.fb; return !!(f&&f.apiKey&&f.projectId&&f.appId);}
+function fbReady(){return fbCfgOk()&&!ON_CLAUDE;}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=function(){rej(new Error('load'));}; document.head.appendChild(s);});}
+function fbLoad(withAuth){
+  if(!fbReady()) return Promise.reject(new Error('nocfg'));
+  if(!BK.loading){
+    BK.loading=(window.firebase&&window.firebase.firestore?Promise.resolve():loadScript('fb/firebase-app-compat.js').then(function(){return loadScript('fb/firebase-firestore-compat.js');}))
+    .then(function(){
+      var f=cfg.book.fb;
+      if(!firebase.apps.length) firebase.initializeApp({apiKey:f.apiKey,authDomain:f.authDomain||(f.projectId+'.firebaseapp.com'),projectId:f.projectId,appId:f.appId});
+      BK.db=firebase.firestore(); return BK.db;
+    });
+    BK.loading.catch(function(){BK.loading=null;});
+  }
+  if(!withAuth) return BK.loading;
+  return BK.loading.then(function(){ return (firebase.auth?Promise.resolve():loadScript('fb/firebase-auth-compat.js')).then(function(){return BK.db;}); });
+}
+function watchSlots(){
+  if(BK.unsub||!bookOn()||!fbReady()) return;
+  fbLoad(false).then(function(db){
+    if(BK.unsub) return;
+    BK.unsub=db.collection('slots').where('day','>=',dayKey(dayStart(wallNow()))).onSnapshot(function(snap){
+      var t={}; snap.forEach(function(d){var x=d.data(); if(x&&x.state) t[d.id]=x.state;});
+      BK.taken=t; BK.slotsOk=true; onSlotsChanged();
+    },function(){ BK.slotsOk=false; });
+  }).catch(function(){});
+}
+function onSlotsChanged(){
+  if(!$('#sheet').hidden){ renderDelivery(); syncLinks(); }
+  if(typeof adminSlotsChanged==='function') adminSlotsChanged();
+}
+function bookMsg(t,err,extra){
+  var box=$('#bkmsg'); if(!box){ box=document.createElement('div'); box.id='bkmsg'; var f=$('#send'); f.parentNode.insertBefore(box,f); }
+  box.className='bkmsg'+(err?' err':''); box.innerHTML=t?('<p>'+t+'</p>'+(extra||'')):''; box.hidden=!t;
+}
+function placeOrder(){
+  if(BK.busy) return;
+  var nm=$('#f-nm').value.trim();
+  if(nm.length<2){ $('#f-nm').classList.add('bad'); bookMsg(esc(BSTR[lang].needName),true); try{$('#f-nm').focus();}catch(x){} return; }
+  var now=wallNow(), day=deliv.date, m=deliv.time, sid=slotId(day,m), L=slotLen();
+  var items=cartItems().map(function(it){return {id:it.id,name:LM(it.name),qty:cart[it.id],unit:it.unit==='custom'?LM(it.unitText):it.unit,price:effPrice(it,now)};});
+  BK.busy=true; $('#send-t').textContent=BSTR[lang].sending; $('#send').setAttribute('aria-disabled','true'); bookMsg('');
+  fbLoad(false).then(function(db){
+    var oref=db.collection('orders').doc(), sref=db.collection('slots').doc(sid), b=db.batch();
+    b.set(oref,{code:code(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp(),day:dayKey(day),start:sid.split('_')[1],end:pad(Math.floor((m+L)/60))+pad((m+L)%60),slotId:sid,
+      name:nm.slice(0,80),phone:$('#f-ph').value.trim().slice(0,20),note:$('#f-note').value.trim().slice(0,500),lang:lang,items:items.slice(0,80),
+      total:Math.round(total(now)*100)/100,currency:String(cfg.brand.currency||'').slice(0,8),pay:String(curPay()).slice(0,12)});
+    b.set(sref,{day:dayKey(day),start:sid.split('_')[1],state:'hold',orderId:oref.id});
+    BK.mine=sid; // our own write shows up in the live listener before commit resolves
+    var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},12000);});
+    return Promise.race([b.commit(),to]);
+  }).then(function(){
+    BK.busy=false; BK.sent=true; BK.mine=sid;
+    track('order',{value:total(),method:'booking'});
+    var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); msg+='\n'+BSTR[ML()].msgHold;
+    bookMsg('<b>'+esc(BSTR[lang].okT)+'</b><br>'+esc(BSTR[lang].okP),false);
+    var s=$('#send'); s.href=waLink(msg); s.removeAttribute('aria-disabled'); $('#send-t').textContent=BSTR[lang].waNow; s.classList.add('pulse');
+  }).catch(function(err){
+    BK.busy=false; BK.mine=null; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
+    var denied=err&&(err.code==='permission-denied'||err.code==='already-exists'||err.code==='aborted');
+    if(denied){ BK.taken[sid]='hold'; deliv.time=-1; renderDelivery(); bookMsg(esc(BSTR[lang].taken),true); openDlp(); }
+    else { bookMsg(esc(BSTR[lang].net),true,'<a class="btn sec bkwa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(orderMsg()))+'" data-bkwa>'+esc(BSTR[lang].waAnyway)+'</a>'); }
+  });
+}
+document.addEventListener('click',function(e){
+  var s=e.target.closest('#send');
+  if(s&&BK.sent){ setTimeout(function(){ cart={}; saveCart(); resetCode(); BK.sent=false; BK.mine=null; deliv.time=-1; s.classList.remove('pulse'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); closeSheet(); },400); }
+});
+
 /* ---------------- search (all languages, typo-tolerant) ---------------- */
 var SSTR={tr:{ph:"Yemek ara… (ör. sarma, börek)",none:"Sonuç bulunamadı",close:"Kapat",open:"Menüde ara"},
  az:{ph:"Yemək axtar… (məs. dolma, börək)",none:"Heç nə tapılmadı",close:"Bağla",open:"Menyuda axtar"},
@@ -1501,6 +1649,7 @@ document.addEventListener('click',function(e){
       openDlp();
       return;
     }
+    if(bookOn()&&fbReady()&&!BK.sent){ e.preventDefault(); placeOrder(); return; }
     if(curPay()==='api'){ e.preventDefault(); startApiPay(); return; }
     send.href=waLink(orderMsg());
     track('order',{value:total(),method:curPay()});
@@ -1559,7 +1708,7 @@ document.addEventListener('keydown',function(e){
     else if(!e.shiftKey&&document.activeElement===z){e.preventDefault(); a.focus();}
   }
 });
-$('#f-nm').addEventListener('input',syncLinks); $('#f-note').addEventListener('input',syncLinks);
+$('#f-nm').addEventListener('input',function(){ $('#f-nm').classList.remove('bad'); syncLinks(); }); $('#f-ph').addEventListener('input',syncLinks); $('#f-note').addEventListener('input',syncLinks);
 
 /* =====================================================================
    ANALYTICS (Microsoft Clarity / Meta Pixel / Google Analytics 4)
@@ -1658,7 +1807,7 @@ function saveEdit(){
   ed=null; ps.view='list'; commit(true); renderPanel(); setStat('Kaydedildi ✓');
 }
 var saveTimer=null, saving=false, pending=false, menuTimer=null, armed=null;
-var TABS=[['items','Ürünler'],['cats','Kategoriler'],['promos','Kampanyalar'],['order','Sipariş'],['pay','Ödeme'],['look','Görünüm'],['info','Bilgiler'],['track','Takip'],['pub','Yayın']];
+var TABS=[['bookings','Siparişler'],['items','Ürünler'],['cats','Kategoriler'],['promos','Kampanyalar'],['order','Sipariş'],['pay','Ödeme'],['look','Görünüm'],['info','Bilgiler'],['track','Takip'],['pub','Yayın']];
 var LN={tr:'Türkçe',az:'Azərbaycanca',ru:'Русский',en:'English'};
 var WD=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 
@@ -1701,6 +1850,7 @@ function renderPanel(){
   else if(ps.tab==='promos') h=ps.view==='edit'?promoEditor():promoList();
   else if(ps.tab==='order') h=orderTab();
   else if(ps.tab==='pay') h=payTab();
+  else if(ps.tab==='bookings') h=bookingsTab();
   else if(ps.tab==='look') h=lookTab();
   else if(ps.tab==='info') h=infoTab();
   else if(ps.tab==='track') h=trackTab();
@@ -1844,7 +1994,15 @@ function orderTab(){
   var leads=[0,1,2,3,4,5,6,8,10,12,18,24,36,48,72];
   var R=rules(), e=earliestMs(R), today=dayStart(wallNow()), fd=firstDay(R,e,today);
   var ex=fd==null?'Şu an seçilebilir zaman yok.':'Şu an müşterinin seçebileceği en erken zaman: <b>'+esc(new Date(fd).toISOString().slice(0,10))+' '+hmStr(slotsFor(fd,R,e,today)[0])+'</b> (Bakü saati)';
-  return '<h3>Teslimat zamanı kuralları</h3>'+
+  var bk=cfg.book;
+  var bset='<h3>Saat aralığı ile sipariş</h3>'+
+   '<div class="box">'+chk('bkon','','book.on',bk.on,'<b>Müşteri saat aralığı seçsin (örn. 16:00–17:00)</b>')+
+   '<p class="note" style="margin:6px 0 8px">Açıkken aşağıdaki kurallar geçerlidir; altta kalan “saat sonra / akşam siparişi” kuralları kullanılmaz. Rezervasyon bağlantısı kuruluysa her aralığa tek sipariş alınır, dolu aralıklar müşteriye “Dolu” görünür.</p>'+
+   '<div class="row2"><div><label>En erken kaç gün sonrası</label><select data-key="book.minDays" data-type="num">'+[[0,'Aynı gün'],[1,'Ertesi gün'],[2,'2 gün sonra'],[3,'3 gün sonra']].map(function(x){return '<option value="'+x[0]+'"'+(bk.minDays===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'+
+   '<div><label>Aralık uzunluğu</label><select data-key="book.len" data-type="num">'+[30,60,90,120].map(function(v){return '<option value="'+v+'"'+(bk.len===v?' selected':'')+'>'+(v<60?v+' dk':(v/60).toString().replace('.',',')+' saat')+'</option>';}).join('')+'</select></div></div>'+
+   '<div class="row2"><div><label>İlk aralık başlangıcı</label><select data-key="book.start">'+timeOpts(bk.start)+'</select></div><div><label>Son aralık bitişi</label><select data-key="book.end">'+timeOpts(bk.end)+'</select></div></div>'+
+   '<p class="note" style="margin:6px 0 0">Aralıklar: <b>'+bookSlots().map(slotLabel).join(' · ')+'</b></p></div>';
+  return bset+'<h3 style="margin-top:16px">Teslimat zamanı kuralları'+(bk.on?' <small style="font-weight:600;color:#888">(aralık modu açıkken kullanılmaz)</small>':'')+'</h3>'+
    '<label>Siparişten en az kaç saat sonrası seçilebilsin</label><select data-key="order.lead" data-type="num">'+leads.map(function(v){return '<option value="'+v+'"'+(o.lead===v?' selected':'')+'>'+v+' saat</option>';}).join('')+'</select>'+
    '<div class="row2"><div><label>İlk teslimat saati</label><select data-key="order.open">'+timeOpts(o.open)+'</select></div><div><label>Son teslimat saati</label><select data-key="order.close">'+timeOpts(o.close)+'</select></div></div>'+
    '<div class="box" style="margin-top:12px">'+chk('late','','order.lateOn',o.lateOn,'<b>Akşam ve gece siparişleri</b>')+
@@ -1861,6 +2019,179 @@ function orderTab(){
    '<h3 style="margin-top:16px">WhatsApp mesaj dili</h3><p class="note">Müşteri sitede hangi dili seçtiyse WhatsApp\'a giden hazır mesaj (ürün adları dahil) hangi dilde yazılsın?</p>'+
    LANGS.map(function(l){return '<div class="row2" style="align-items:center;margin-bottom:6px"><span style="font-weight:800;font-size:14px">Site '+LN[l]+' ise →</span><select aria-label="Mesaj dili" data-key="msgLang.'+l+'">'+LANGS.map(function(m){return '<option value="'+m+'"'+(cfg.msgLang[l]===m?' selected':'')+'>'+LN[m]+'</option>';}).join('')+'</select></div>';}).join('')+
    '<h3 style="margin-top:16px">Sipariş şekli</h3>'+chk('cc','','layout.cart',cfg.layout.cart,'Sepet ile sipariş al (kapalıysa her ürün doğrudan WhatsApp\'a yönlendirir, teslimat saati sorulmaz)');
+}
+
+/* ---- bookings (owner) ---- */
+var ADM={user:null,orders:[],view:'pending',day:null,move:null,unsubO:null,authInit:false,err:'',busy:false,seen:null};
+function rulesText(){
+  var em=(cfg.book.admin||'SIZIN@EPOSTANIZ.com').replace(/'/g,'');
+  return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{db}/documents {\n"+
+  "    function isAdmin() { return request.auth != null && request.auth.token.email == '"+em+"'; }\n"+
+  "    function order(id) { return /databases/$(db)/documents/orders/$(id); }\n"+
+  "    function slot(id) { return /databases/$(db)/documents/slots/$(id); }\n\n"+
+  "    match /slots/{slotId} {\n      allow read: if true;\n      allow create: if isAdmin() || (\n"+
+  "        request.resource.data.keys().hasOnly(['day','start','state','orderId'])\n"+
+  "        && request.resource.data.state == 'hold'\n"+
+  "        && request.resource.data.orderId is string\n"+
+  "        && slotId == request.resource.data.day + '_' + request.resource.data.start\n"+
+  "        && !exists(order(request.resource.data.orderId))\n"+
+  "        && existsAfter(order(request.resource.data.orderId))\n"+
+  "        && getAfter(order(request.resource.data.orderId)).data.slotId == slotId);\n"+
+  "      allow update, delete: if isAdmin();\n    }\n\n"+
+  "    match /orders/{orderId} {\n      allow read, update, delete: if isAdmin();\n      allow create: if isAdmin() || (\n"+
+  "        request.resource.data.keys().hasOnly(['code','status','createdAt','day','start','end','slotId','name','phone','note','lang','items','total','currency','pay'])\n"+
+  "        && request.resource.data.status == 'pending'\n"+
+  "        && request.resource.data.createdAt == request.time\n"+
+  "        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80\n"+
+  "        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20\n"+
+  "        && request.resource.data.note is string && request.resource.data.note.size() <= 500\n"+
+  "        && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 80\n"+
+  "        && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total < 100000\n"+
+  "        && request.resource.data.slotId == request.resource.data.day + '_' + request.resource.data.start\n"+
+  "        && existsAfter(slot(request.resource.data.slotId))\n"+
+  "        && getAfter(slot(request.resource.data.slotId)).data.orderId == orderId);\n    }\n  }\n}\n";
+}
+function parseFbCfg(t){
+  var o={}; ['apiKey','authDomain','projectId','appId'].forEach(function(k){ var m=new RegExp(k+'\\s*["\']?\\s*:\\s*["\']([^"\']+)["\']').exec(t); if(m) o[k]=m[1].trim(); });
+  return o.apiKey&&o.projectId&&o.appId?o:null;
+}
+function admInit(){
+  if(ADM.authInit||!fbReady()) return;
+  ADM.authInit=true;
+  fbLoad(true).then(function(){
+    firebase.auth().onAuthStateChanged(function(u){
+      ADM.user=u&&cfg.book.admin&&u.email&&u.email.toLowerCase()===cfg.book.admin?u:(u?{bad:true,email:u.email}:null);
+      if(ADM.user&&!ADM.user.bad) admWatch(); else if(ADM.unsubO){ADM.unsubO(); ADM.unsubO=null; ADM.orders=[];}
+      admRefresh(); admBadge();
+    });
+    watchSlots();
+  }).catch(function(){ ADM.authInit=false; ADM.err='Bağlantı kurulamadı. İnterneti kontrol edip sayfayı yenileyin.'; admRefresh(); });
+}
+function admWatch(){
+  if(ADM.unsubO) return;
+  ADM.unsubO=BK.db.collection('orders').where('status','in',['pending','approved']).onSnapshot(function(snap){
+    var a=[]; snap.forEach(function(d){var x=d.data(); x.id=d.id; a.push(x);});
+    a.sort(function(x,y){return (x.slotId<y.slotId?-1:x.slotId>y.slotId?1:0);});
+    var newPend=a.filter(function(o){return o.status==='pending';}).map(function(o){return o.id;});
+    if(ADM.seen){ var fresh=newPend.filter(function(id){return ADM.seen.indexOf(id)<0;}); if(fresh.length){ try{navigator.vibrate&&navigator.vibrate(200);}catch(e){} setStat('Yeni sipariş geldi 🔔'); } }
+    ADM.seen=newPend; ADM.orders=a; ADM.err=''; admRefresh(); admBadge();
+  },function(err){ ADM.err=err&&err.code==='permission-denied'?'Bu hesabın siparişleri görme izni yok. Kurallardaki e-posta ile giriş yaptığınızdan emin olun.':'Siparişler yüklenemedi.'; admRefresh(); });
+}
+function admBadge(){ var n=ADM.orders.filter(function(o){return o.status==='pending';}).length, g=$('#gear'); if(g){ if(n) g.setAttribute('data-n',n); else g.removeAttribute('data-n'); } }
+function adminSlotsChanged(){ admRefresh(); }
+function admRefresh(){
+  if(!$('#panel').classList.contains('open')||ps.tab!=='bookings') return;
+  var a=document.activeElement; if(a&&$('#pbody').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; // don't disturb typing
+  renderPanel();
+}
+function kToMs(k){var p=k.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function sToMin(s){return (+s.slice(0,2))*60+(+s.slice(2,4));}
+function oWhen(o){var d=kToMs(o.day); return cap(fDay(d,'tr'),'tr')+' · '+hmStr(sToMin(o.start))+'–'+hmStr(sToMin(o.end));}
+function orderCard(o){
+  var st={pending:['Onay bekliyor','#b8860b'],approved:['Onaylandı','#2e7d4f']}[o.status]||[o.status,'#777'];
+  var its=(o.items||[]).map(function(i){var q=i.unit==='kg'?String(i.qty).replace('.',',')+' kg':i.unit==='pc'?i.qty+' adet':i.qty+' × '+(i.unit||''); return '<li>'+esc(i.name)+' — <b>'+esc(q)+'</b></li>';}).join('');
+  var ph=String(o.phone||'').replace(/\D/g,''), wa=ph.length>=9?'https://wa.me/'+(ph.length<=10?'994'+ph.replace(/^0/,''):ph):'';
+  var h='<div class="bko'+(o.status==='pending'?' pend':'')+'"><div class="bkh"><b>'+esc(oWhen(o))+'</b><span style="background:'+st[1]+'">'+st[0]+'</span></div>'+
+    '<p class="bkn">'+esc(o.name||'')+(o.phone?' · '+esc(o.phone):'')+' <small>#'+esc(o.code||'')+'</small></p><ul class="bki">'+its+'</ul>'+
+    '<p class="bkt">Toplam: <b>'+esc(fmt(+o.total||0))+'</b>'+(o.note?'<br>Not: '+esc(o.note):'')+'</p><div class="bkb">';
+  if(o.status==='pending') h+='<button class="pbtn ok" type="button" data-pa="bk-ok" data-id="'+esc(o.id)+'">✓ Onayla</button>';
+  h+='<button class="pbtn sec2" type="button" data-pa="bk-move" data-id="'+esc(o.id)+'">Tarih değiştir</button>';
+  if(wa) h+='<a class="pbtn sec2" target="_blank" rel="noopener noreferrer" href="'+esc(wa)+'">WhatsApp</a>';
+  h+='<button class="pbtn danger" type="button" data-pa="bk-no" data-id="'+esc(o.id)+'">'+(o.status==='pending'?'Reddet':'İptal et')+'</button></div>';
+  if(ADM.move&&ADM.move.id===o.id) h+=moveBox(o);
+  return h+'</div>';
+}
+function admDays(n){var t=dayStart(wallNow()), a=[]; for(var i=0;i<n;i++) a.push(t+i*DAY); return a;}
+function dayChip(d,sel,pa){var dt=new Date(d); return '<button type="button" data-pa="'+pa+'" data-v="'+d+'" aria-pressed="'+(d===sel)+'"><small>'+esc(fWd((dt.getUTCDay()+6)%7))+'</small><b>'+dt.getUTCDate()+'</b><i>'+esc(shortMon(d))+'</i></button>';}
+function moveBox(o){
+  var mv=ADM.move, d=mv.day;
+  var h='<div class="bkmv"><p class="note" style="margin:0 0 6px"><b>Yeni gün ve saat seçin</b></p><div class="days">'+admDays(35).map(function(x){return dayChip(x,d,'bk-mday');}).join('')+'</div><div class="bkslots">';
+  bookSlots().forEach(function(m){ var id=slotId(d,m), stt=BK.taken[id], mine=id===o.slotId;
+    h+='<button type="button" data-pa="bk-mslot" data-v="'+m+'" '+((stt&&!mine)?'disabled':'')+' aria-pressed="'+(mv.m===m)+'">'+slotLabel(m)+(stt&&!mine?'<small>'+(stt==='blocked'?'kapalı':'dolu')+'</small>':'')+(mine?'<small>şu anki</small>':'')+'</button>'; });
+  return h+'</div><div class="bkb"><button class="pbtn ok" type="button" data-pa="bk-mdo"'+(mv.m==null?' disabled':'')+'>Kaydet</button><button class="pbtn sec2" type="button" data-pa="bk-mx">Vazgeç</button></div></div>';
+}
+function calView(){
+  var d=ADM.day||dayStart(wallNow()); ADM.day=d;
+  var byS={}; ADM.orders.forEach(function(o){byS[o.slotId]=o;});
+  var h='<p class="note">Bir aralığı kapatırsanız müşteriler onu seçemez. Dolu aralıklar siparişle birlikte gösterilir.</p><div class="days">'+admDays(45).map(function(x){return dayChip(x,d,'bk-day');}).join('')+'</div><div class="bkcal">';
+  var free=0;
+  bookSlots().forEach(function(m){ var id=slotId(d,m), stt=BK.taken[id], o=byS[id];
+    if(!stt) free++;
+    h+='<div class="bkrow '+(stt||'free')+'"><b>'+slotLabel(m)+'</b><span>'+
+      (stt==='blocked'?'Kapalı':stt==='booked'?'Onaylı'+(o?' — '+esc(o.name):''):stt==='hold'?'Onay bekliyor'+(o?' — '+esc(o.name):''):'Boş')+'</span>'+
+      (!stt?'<button class="pbtn sec2" type="button" data-pa="bk-block" data-v="'+m+'">Kapat</button>':stt==='blocked'?'<button class="pbtn sec2" type="button" data-pa="bk-unblock" data-v="'+m+'">Aç</button>':!o?'<button class="pbtn sec2" type="button" data-pa="bk-unblock" data-v="'+m+'">Boşalt</button>':'')+'</div>'; });
+  h+='</div><div class="bkb" style="margin-top:8px">'+(free?'<button class="pbtn sec2" type="button" data-pa="bk-blockday">Bu günün boş aralıklarını kapat</button>':'')+
+     (bookSlots().some(function(m){return BK.taken[slotId(d,m)]==='blocked';})?'<button class="pbtn sec2" type="button" data-pa="bk-unblockday">Kapalı aralıkları aç</button>':'')+'</div>';
+  return h;
+}
+function bookingsTab(){
+  if(ON_CLAUDE) return '<p class="note">Sipariş yönetimi yalnızca <b>sedoscatering.github.io</b> üzerinde çalışır.</p>';
+  var h='';
+  if(!bookOn()) h+='<div class="box warn"><p class="note" style="margin:0">Saat aralığı modu kapalı. <b>Sipariş</b> sekmesinden açabilirsiniz.</p></div>';
+  if(!fbCfgOk()){
+    return h+'<h3>Rezervasyon sistemini bağlayın (bir kez)</h3><p class="note">Siparişlerin burada toplanması ve dolu saatlerin herkese kapanması için ücretsiz bir Firebase veritabanı gerekir. Kurulum adımları Claude\'un mesajında. Firebase\'in verdiği <b>firebaseConfig</b> kodunu aşağıya olduğu gibi yapıştırın.</p>'+
+      '<label>firebaseConfig</label><textarea id="fbpaste" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... };"></textarea>'+
+      '<label>Yönetici e-postası (Firebase\'de oluşturduğunuz kullanıcı)</label><input type="text" inputmode="email" autocapitalize="off" data-key="book.admin" value="'+esc(cfg.book.admin)+'" placeholder="ornek@gmail.com">'+
+      '<div style="height:10px"></div><button class="pbtn ok full" type="button" data-pa="fbsave">Bağlantıyı kaydet</button>'+(ADM.err?'<p class="note" style="color:#b3261e;font-weight:700">'+esc(ADM.err)+'</p>':'');
+  }
+  admInit();
+  if(ADM.err) h+='<div class="box err"><p class="note" style="margin:0">'+esc(ADM.err)+'</p></div>';
+  if(!ADM.user||ADM.user.bad){
+    return h+'<h3>Sipariş paneli girişi</h3>'+(ADM.user&&ADM.user.bad?'<p class="note" style="color:#b3261e">Bu hesap ('+esc(ADM.user.email||'')+') yönetici değil.</p>':'')+
+      '<label>E-posta</label><input type="text" id="fbem" inputmode="email" autocapitalize="off" autocomplete="username" value="'+esc(cfg.book.admin)+'">'+
+      '<label>Şifre</label><input type="password" id="fbpw" autocomplete="current-password">'+
+      '<div style="height:10px"></div><button class="pbtn ok full" type="button" data-pa="fblogin">Giriş</button>'+
+      '<p class="note" style="margin-top:10px">Bu cihazda bir kez giriş yapmanız yeterli.</p>'+
+      '<details style="margin-top:14px"><summary>Güvenlik kuralları (Firebase\'e yapıştırılacak)</summary><pre class="rules">'+esc(rulesText())+'</pre><button class="pbtn sec2" type="button" data-pa="bk-copyrules">Kuralları kopyala</button></details>';
+  }
+  var pend=ADM.orders.filter(function(o){return o.status==='pending';}), today=dayKey(dayStart(wallNow()));
+  var appr=ADM.orders.filter(function(o){return o.status==='approved'&&o.day>=today;});
+  h+='<div class="bkv">'+[['pending','Bekleyen ('+pend.length+')'],['approved','Onaylı ('+appr.length+')'],['cal','Takvim']].map(function(v){return '<button type="button" data-pa="bk-view" data-v="'+v[0]+'" aria-pressed="'+(ADM.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
+  if(ADM.view==='cal') h+=calView();
+  else { var list=ADM.view==='pending'?pend:appr;
+    h+=list.length?list.map(orderCard).join(''):'<p class="note" style="text-align:center;padding:20px 0">'+(ADM.view==='pending'?'Bekleyen sipariş yok.':'Yaklaşan onaylı sipariş yok.')+'</p>'; }
+  h+='<div class="bkb" style="margin-top:16px;justify-content:space-between"><span class="note">Giriş: '+esc(ADM.user.email)+'</span><button class="pbtn sec2" type="button" data-pa="bk-logout">Çıkış</button></div>'+
+     '<details style="margin-top:10px"><summary>Güvenlik kuralları</summary><pre class="rules">'+esc(rulesText())+'</pre><button class="pbtn sec2" type="button" data-pa="bk-copyrules">Kuralları kopyala</button></details>';
+  return h;
+}
+function admDo(fn,okMsg){
+  if(ADM.busy) return; ADM.busy=true; setStat('Kaydediliyor…');
+  Promise.resolve().then(fn).then(function(){ ADM.busy=false; setStat(okMsg||'Kaydedildi ✓'); admRefresh(); })
+  .catch(function(e){ ADM.busy=false; setStat('Hata: işlem yapılamadı'); ADM.err=e&&e.code==='permission-denied'?'İzin yok — kuralların Firebase\'e eklendiğinden emin olun.':'İşlem yapılamadı, tekrar deneyin.'; admRefresh(); });
+}
+function admOrder(id){return ADM.orders.filter(function(o){return o.id===id;})[0];}
+function admAction(a,t){
+  var db=BK.db, id=t.getAttribute('data-id'), v=t.getAttribute('data-v'), o=id?admOrder(id):null;
+  if(a==='fbsave'){ var c=parseFbCfg($('#fbpaste').value||''); if(!c){ADM.err='Kod okunamadı. firebaseConfig içindeki apiKey, projectId ve appId olmalı.'; renderPanel(); return;}
+    cfg.book.fb={apiKey:c.apiKey,authDomain:c.authDomain||'',projectId:c.projectId,appId:c.appId}; cfg.book=fixBook(cfg.book); ADM.err=''; commit(true); renderPanel(); setStat('Kaydedildi — şimdi Yayınla'); return true; }
+  if(a==='fblogin'){ var em=$('#fbem').value.trim(), pw=$('#fbpw').value; if(!em||!pw){setStat('E-posta ve şifre gerekli'); return true;}
+    setStat('Giriş yapılıyor…'); fbLoad(true).then(function(){return firebase.auth().signInWithEmailAndPassword(em,pw);}).then(function(){setStat('Giriş yapıldı ✓');})
+    .catch(function(e){ setStat(''); ADM.err=/wrong-password|invalid-credential|user-not-found|invalid-login/.test(e&&e.code||'')?'E-posta veya şifre hatalı.':'Giriş yapılamadı: '+((e&&e.code)||'bağlantı'); renderPanel(); ADM.err=''; }); return true; }
+  if(a==='bk-logout'){ firebase.auth().signOut(); return true; }
+  if(a==='bk-copyrules'){ try{navigator.clipboard.writeText(rulesText()); setStat('Kurallar kopyalandı ✓');}catch(e){} return true; }
+  if(a==='bk-view'){ ADM.view=v; ADM.move=null; renderPanel(); return true; }
+  if(a==='bk-day'){ ADM.day=+v; renderPanel(); return true; }
+  if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved'}); b.set(db.collection('slots').doc(o.slotId),{day:o.day,start:o.start,state:'booked',orderId:o.id}); return b.commit(); },'Onaylandı ✓'); return true; }
+  if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled'}); if(BK.taken[o.slotId]) b.delete(db.collection('slots').doc(o.slotId)); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
+  if(a==='bk-move'&&o){ ADM.move=ADM.move&&ADM.move.id===o.id?null:{id:o.id,day:kToMs(o.day),m:null}; renderPanel(); return true; }
+  if(a==='bk-mday'){ if(ADM.move){ADM.move.day=+v; ADM.move.m=null;} renderPanel(); return true; }
+  if(a==='bk-mslot'){ if(ADM.move) ADM.move.m=+v; renderPanel(); return true; }
+  if(a==='bk-mx'){ ADM.move=null; renderPanel(); return true; }
+  if(a==='bk-mdo'&&ADM.move){ var mo=admOrder(ADM.move.id), mv=ADM.move; if(!mo||mv.m==null) return true;
+    var nid=slotId(mv.day,mv.m); if(nid===mo.slotId){ADM.move=null; renderPanel(); return true;}
+    if(BK.taken[nid]){ setStat('Bu aralık dolu'); return true; }
+    var L=slotLen(), e=mv.m+L;
+    admDo(function(){ var b=db.batch(); if(BK.taken[mo.slotId]) b.delete(db.collection('slots').doc(mo.slotId));
+      b.set(db.collection('slots').doc(nid),{day:dayKey(mv.day),start:nid.split('_')[1],state:mo.status==='approved'?'booked':'hold',orderId:mo.id});
+      b.update(db.collection('orders').doc(mo.id),{day:dayKey(mv.day),start:nid.split('_')[1],end:pad(Math.floor(e/60))+pad(e%60),slotId:nid});
+      return b.commit().then(function(){ADM.move=null;}); },'Tarih değiştirildi ✓'); return true; }
+  if(a==='bk-block'||a==='bk-unblock'){ var d=ADM.day, sid=slotId(d,+v);
+    admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',orderId:''}):db.collection('slots').doc(sid).delete(); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
+  if(a==='bk-blockday'||a==='bk-unblockday'){ var d2=ADM.day;
+    admDo(function(){ var b=db.batch(); bookSlots().forEach(function(m){ var sid=slotId(d2,m), st=BK.taken[sid];
+      if(a==='bk-blockday'&&!st) b.set(db.collection('slots').doc(sid),{day:dayKey(d2),start:sid.split('_')[1],state:'blocked',orderId:''});
+      if(a==='bk-unblockday'&&st==='blocked') b.delete(db.collection('slots').doc(sid)); }); return b.commit(); },'Kaydedildi ✓'); return true; }
+  return false;
 }
 
 /* ---- payments ---- */
@@ -1970,7 +2301,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
@@ -2214,6 +2545,7 @@ document.addEventListener('click',function(e){
   else if(a==='import'){
     try{var o=JSON.parse($('#pimport').value); if(!o||!Array.isArray(o.items)||!Array.isArray(o.cats)) throw 0; cfg=normalize(o); commit(true); renderPanel(); setStat('Yüklendi ✓');}catch(x){setStat('Geçersiz yedek');}
   }
+  else if(/^(fb|bk-)/.test(a)) admAction(a,t);
   else if(a==='ghpub') ghPublish(false);
   else if(a==='olddraft') arm(t,'Emin misiniz? Tekrar dokunun',function(){ var d=null; try{d=JSON.parse(localStorage.getItem('sedos-draft-old')||'null'); localStorage.removeItem('sedos-draft-old');}catch(x){} if(d){ cfg=normalize(d); cfg.rev=Date.now(); commit(true); renderAll(); } renderPanel(); setStat('Eski taslak yüklendi'); });
   else if(a==='olddraftx') arm(t,'Silinsin mi? Tekrar dokunun',function(){ try{localStorage.removeItem('sedos-draft-old');}catch(x){} renderPanel(); });
@@ -2307,7 +2639,7 @@ function ghErrText(err){
 }
 function ghStart(tok){
   GH={tok:tok, remoteSha:null};
-  isAdmin=true; $('#gear').hidden=false;
+  isAdmin=true; $('#gear').hidden=false; setTimeout(function(){ if(fbReady()&&bookOn()) admInit(); },1500);
   docRef={set:function(d){ try{localStorage.setItem('sedos-draft',JSON.stringify(d)); return Promise.resolve();}catch(e){var x=new Error('q'); x.code='quota_exceeded'; return Promise.reject(x);} }};
   assets={upload:function(blob){
     var name='img/u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+(blob.type==='image/png'?'.png':blob.type==='image/webp'?'.webp':'.jpg');
@@ -2426,6 +2758,7 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
     sync();
   })();
   try{payReturn();}catch(e){}
+  setTimeout(function(){ if(bookOn()&&fbReady()&&Object.keys(cart).length) watchSlots(); },1200);
   if(!ON_CLAUDE){ var tk=ghTok(); if(tk) ghStart(tk); else if(/^#yonetim$/i.test(location.hash)) openLogin(); }
   else initCaps();
   setTimeout(maybePopup,900);
