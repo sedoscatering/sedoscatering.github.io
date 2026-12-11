@@ -2120,7 +2120,7 @@ function admInit(){
 }
 function admWatch(){
   if(ADM.unsubO) return;
-  ADM.unsubO=BK.db.collection('orders').where('status','in',['pending','approved']).onSnapshot(function(snap){
+  ADM.unsubO=BK.db.collection('orders').where('status','in',['pending','approved','done']).onSnapshot(function(snap){
     var a=[]; snap.forEach(function(d){var x=d.data(); x.id=d.id; a.push(x);});
     a.sort(function(x,y){return (x.slotId<y.slotId?-1:x.slotId>y.slotId?1:0);});
     var newPend=a.filter(function(o){return o.status==='pending';}).map(function(o){return o.id;});
@@ -2147,7 +2147,7 @@ function kToMs(k){var p=k.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]);}
 function sToMin(s){return (+s.slice(0,2))*60+(+s.slice(2,4));}
 function oWhen(o){var d=kToMs(o.day); return cap(fDay(d,'tr'),'tr')+' · '+hmStr(sToMin(o.start));}
 function orderCard(o){
-  var st={pending:['Onay bekliyor','#b8860b'],approved:['Onaylandı','#2e7d4f']}[o.status]||[o.status,'#777'];
+  var st={pending:['Onay bekliyor','#b8860b'],approved:['Onaylandı','#2e7d4f'],done:['Tabloya kaydedildi','#1f5f8b']}[o.status]||[o.status,'#777'];
   var its=(o.items||[]).map(function(i){var q=i.unit==='kg'?String(i.qty).replace('.',',')+' kg':i.unit==='pc'?i.qty+' adet':i.qty+' × '+(i.unit||''); return '<li>'+esc(i.name)+' — <b>'+esc(q)+'</b></li>';}).join('');
   var ph=String(o.phone||'').replace(/\D/g,''), wa=ph.length>=9?'https://wa.me/'+(ph.length<=10?'994'+ph.replace(/^0/,''):ph):'';
   var h='<div class="bko'+(o.status==='pending'?' pend':'')+'"><div class="bkh"><b>'+esc(oWhen(o))+'</b><span style="background:'+st[1]+'">'+st[0]+'</span></div>'+
@@ -2208,7 +2208,7 @@ function bookingsTab(){
       '<details style="margin-top:14px"><summary>Güvenlik kuralları (Firebase\'e yapıştırılacak)</summary><pre class="rules">'+esc(rulesText())+'</pre><button class="pbtn sec2" type="button" data-pa="bk-copyrules">Kuralları kopyala</button></details>';
   }
   var pend=ADM.orders.filter(function(o){return o.status==='pending';}), today=dayKey(dayStart(wallNow()));
-  var appr=ADM.orders.filter(function(o){return o.status==='approved'&&o.day>=today;});
+  var appr=ADM.orders.filter(function(o){return (o.status==='approved'||o.status==='done')&&o.day>=today;});
   h+='<div class="bkv">'+[['pending','Bekleyen ('+pend.length+')'],['approved','Onaylı ('+appr.length+')'],['cal','Takvim']].map(function(v){return '<button type="button" data-pa="bk-view" data-v="'+v[0]+'" aria-pressed="'+(ADM.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
   if(ADM.view==='cal') h+=calView();
   else { var list=ADM.view==='pending'?pend:appr;
