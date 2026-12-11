@@ -838,7 +838,8 @@ function normalize(c){
   if(!(+c.mig>=7)){ c.items.forEach(function(i){ if(i.id==='peynir-topu'||i.id==='kanepe'){ i.price=i.id==='kanepe'?35:25; i.unit='custom'; i.unitText={tr:'16 adet',az:'16 ədəd',ru:'16 шт',en:'16 pcs'}; } }); }
   if(!(+c.mig>=8)){ c.items.forEach(function(i){ if(i.id==='mercimek') i.price=30; }); }
   if(!(+c.mig>=9)){ c.items.forEach(function(i){ if(i.id==='yeni-il-seti') i.hidden=true; }); c.cats.forEach(function(k){ if(k.id==='yeniil') k.hidden=true; }); c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.active=false; }); }
-  c.mig=9;
+  if(!(+c.mig>=10)){ if(!c.book.fb.apiKey){ c.book.fb={"apiKey": "AIzaSyBah_cK0pQshQmFxjJL2RPw4z3ZKgn9szg", "authDomain": "sedos-catering.firebaseapp.com", "projectId": "sedos-catering", "appId": "1:210187614609:web:2d8c564d439edf4a51c230"}; } if(!c.book.admin) c.book.admin='sedoscatering@gmail.com'; }
+  c.mig=10;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
