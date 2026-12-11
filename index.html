@@ -2137,7 +2137,7 @@ function admInit(){
 }
 function admWatch(){
   if(ADM.unsubO) return;
-  ADM.unsubO=BK.db.collection('orders').where('status','in',['pending','approved','done']).onSnapshot(function(snap){
+  ADM.unsubO=BK.db.collection('orders').where('status','in',['pending','approved','done','delivered']).onSnapshot(function(snap){
     var a=[]; snap.forEach(function(d){var x=d.data(); x.id=d.id; a.push(x);});
     a.sort(function(x,y){return (x.slotId<y.slotId?-1:x.slotId>y.slotId?1:0);});
     var newPend=a.filter(function(o){return o.status==='pending';}).map(function(o){return o.id;});
@@ -2164,16 +2164,19 @@ function kToMs(k){var p=k.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]);}
 function sToMin(s){return (+s.slice(0,2))*60+(+s.slice(2,4));}
 function oWhen(o){var d=kToMs(o.day); return cap(fDay(d,'tr'),'tr')+' · '+hmStr(sToMin(o.start));}
 function orderCard(o){
-  var st={pending:['Onay bekliyor','#b8860b'],approved:[o.sheetId?'Onaylandı · tabloda':'Onaylandı','#2e7d4f'],done:['Onaylandı · tabloda','#2e7d4f']}[o.status]||[o.status,'#777'];
-  var its=(o.items||[]).map(function(i){var q=i.unit==='kg'?String(i.qty).replace('.',',')+' kg':i.unit==='pc'?i.qty+' adet':i.qty+' × '+(i.unit||''); return '<li>'+esc(i.name)+' — <b>'+esc(q)+'</b></li>';}).join('');
+  var st={pending:['Yeni sipariş','#b8860b'],approved:['Kabul edildi','#2e7d4f'],done:['Kabul edildi','#2e7d4f'],delivered:['Teslim edildi','#1f5f8b']}[o.status]||[o.status,'#777'];
+  var its=o.itemsText?String(o.itemsText).split('\n').filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>';}).join(''):(o.items||[]).map(function(i){var q=i.unit==='kg'?String(i.qty).replace('.',',')+' kg':i.unit==='pc'?i.qty+' adet':i.qty+' × '+(i.unit||''); return '<li>'+esc(i.name)+' — <b>'+esc(q)+'</b></li>';}).join('');
   var ph=String(o.phone||'').replace(/\D/g,''), wa=ph.length>=9?'https://wa.me/'+(ph.length<=10?'994'+ph.replace(/^0/,''):ph):'';
   var h='<div class="bko'+(o.status==='pending'?' pend':'')+'"><div class="bkh"><b>'+esc(oWhen(o))+'</b><span style="background:'+st[1]+'">'+st[0]+'</span></div>'+
     '<p class="bkn">'+esc(o.name||'')+(o.phone?' · '+esc(o.phone):'')+' <small>#'+esc(o.code||'')+'</small></p><ul class="bki">'+its+'</ul>'+
     '<p class="bkt">Toplam: <b>'+esc(fmt(+o.total||0))+'</b>'+(o.note?'<br>Not: '+esc(o.note):'')+'</p><div class="bkb">';
-  if(o.status==='pending') h+='<button class="pbtn ok" type="button" data-pa="bk-ok" data-id="'+esc(o.id)+'">✓ Onayla</button>';
-  h+='<button class="pbtn sec2" type="button" data-pa="bk-move" data-id="'+esc(o.id)+'">Tarih değiştir</button>';
+  var dl=o.status==='delivered';
+  if(o.status==='pending') h+='<button class="pbtn ok" type="button" data-pa="bk-ok" data-id="'+esc(o.id)+'">✓ Kabul et</button>';
+  else h+='<button class="pbtn '+(dl?'sec2':'ok')+'" type="button" data-pa="bk-dl" data-id="'+esc(o.id)+'">'+(dl?'Teslimi geri al':'✓ Teslim edildi')+'</button>';
+  if(!dl) h+='<button class="pbtn sec2" type="button" data-pa="bk-move" data-id="'+esc(o.id)+'">Tarih / saat değiştir</button>';
   if(wa) h+='<a class="pbtn sec2" target="_blank" rel="noopener noreferrer" href="'+esc(wa)+'">WhatsApp</a>';
-  h+='<button class="pbtn danger" type="button" data-pa="bk-no" data-id="'+esc(o.id)+'">'+(o.status==='pending'?'Reddet':'İptal et')+'</button></div>';
+  if(!dl) h+='<button class="pbtn danger" type="button" data-pa="bk-no" data-id="'+esc(o.id)+'">'+(o.status==='pending'?'Reddet':'İptal et')+'</button>';
+  h+='</div>';
   if(ADM.move&&ADM.move.id===o.id) h+=moveBox(o);
   return h+'</div>';
 }
@@ -2225,11 +2228,11 @@ function bookingsTab(){
       '<details style="margin-top:14px"><summary>Güvenlik kuralları (Firebase\'e yapıştırılacak)</summary><pre class="rules">'+esc(rulesText())+'</pre><button class="pbtn sec2" type="button" data-pa="bk-copyrules">Kuralları kopyala</button></details>';
   }
   var pend=ADM.orders.filter(function(o){return o.status==='pending';}), today=dayKey(dayStart(wallNow()));
-  var appr=ADM.orders.filter(function(o){return (o.status==='approved'||o.status==='done')&&o.day>=today;});
-  h+='<div class="bkv">'+[['pending','Bekleyen ('+pend.length+')'],['approved','Onaylı ('+appr.length+')'],['cal','Takvim']].map(function(v){return '<button type="button" data-pa="bk-view" data-v="'+v[0]+'" aria-pressed="'+(ADM.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
+  var appr=ADM.orders.filter(function(o){return (o.status==='approved'||o.status==='done'||o.status==='delivered')&&o.day>=today;});
+  h+='<div class="bkv">'+[['pending','Yeni ('+pend.length+')'],['approved','Teslimat ('+appr.length+')'],['cal','Takvim']].map(function(v){return '<button type="button" data-pa="bk-view" data-v="'+v[0]+'" aria-pressed="'+(ADM.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
   if(ADM.view==='cal') h+=calView();
   else { var list=ADM.view==='pending'?pend:appr;
-    h+=list.length?list.map(orderCard).join(''):'<p class="note" style="text-align:center;padding:20px 0">'+(ADM.view==='pending'?'Bekleyen sipariş yok.':'Yaklaşan onaylı sipariş yok.')+'</p>'; }
+    h+=list.length?list.map(orderCard).join(''):'<p class="note" style="text-align:center;padding:20px 0">'+(ADM.view==='pending'?'Yeni sipariş yok.':'Yaklaşan teslimat yok.')+'</p>'; }
   h+='<div class="bkb" style="margin-top:16px;justify-content:space-between"><span class="note">Giriş: '+esc(ADM.user.email)+'</span><button class="pbtn sec2" type="button" data-pa="bk-logout">Çıkış</button></div>'+
      '<details style="margin-top:10px"><summary>Güvenlik kuralları</summary><pre class="rules">'+esc(rulesText())+'</pre><button class="pbtn sec2" type="button" data-pa="bk-copyrules">Kuralları kopyala</button></details>';
   return h;
@@ -2251,8 +2254,9 @@ function admAction(a,t){
   if(a==='bk-copyrules'){ try{navigator.clipboard.writeText(rulesText()); setStat('Kurallar kopyalandı ✓');}catch(e){} return true; }
   if(a==='bk-view'){ ADM.view=v; ADM.move=null; renderPanel(); return true; }
   if(a==='bk-day'){ ADM.day=+v; renderPanel(); return true; }
-  if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved'}); return b.commit(); },'Onaylandı ✓'); return true; }
-  if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled'}); slotAdj(b,o.slotId,o.day,o.start,-1); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
+  if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved',sync:true}); return b.commit(); },'Kabul edildi ✓'); return true; }
+  if(a==='bk-dl'&&o){ admDo(function(){ return db.collection('orders').doc(o.id).update({status:o.status==='delivered'?'approved':'delivered',sync:true}); },o.status==='delivered'?'Teslim geri alındı':'Teslim edildi ✓'); return true; }
+  if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled',sync:true}); slotAdj(b,o.slotId,o.day,o.start,-1); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
   if(a==='bk-move'&&o){ ADM.move=ADM.move&&ADM.move.id===o.id?null:{id:o.id,day:kToMs(o.day),m:null}; renderPanel(); return true; }
   if(a==='bk-mday'){ if(ADM.move){ADM.move.day=+v; ADM.move.m=null;} renderPanel(); return true; }
   if(a==='bk-mslot'){ if(ADM.move) ADM.move.m=+v; renderPanel(); return true; }
@@ -2260,7 +2264,7 @@ function admAction(a,t){
   if(a==='bk-mdo'&&ADM.move){ var mo=admOrder(ADM.move.id), mv=ADM.move; if(!mo||mv.m==null) return true;
     var nid=slotId(mv.day,mv.m); if(nid===mo.slotId){ADM.move=null; renderPanel(); return true;}
     admDo(function(){ var b=db.batch(); slotAdj(b,mo.slotId,mo.day,mo.start,-1); slotAdj(b,nid,dayKey(mv.day),nid.split('_')[1],+1);
-      var upd={day:dayKey(mv.day),start:nid.split('_')[1],end:nid.split('_')[1],slotId:nid}; if(mo.sheetId) upd.msync=true; b.update(db.collection('orders').doc(mo.id),upd);
+      var upd={day:dayKey(mv.day),start:nid.split('_')[1],end:nid.split('_')[1],slotId:nid,sync:true}; b.update(db.collection('orders').doc(mo.id),upd);
       return b.commit().then(function(){ADM.move=null;}); },'Tarih değiştirildi ✓'); return true; }
   if(a==='bk-block'||a==='bk-unblock'){ var d=ADM.day, sid=slotId(d,+v);
     admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''}):(slotN(sid)>0?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'open',n:slotN(sid),last:''}):db.collection('slots').doc(sid).delete()); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
