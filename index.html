@@ -402,7 +402,7 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .pbody .days button[aria-pressed="true"]{background:#232311;color:#fff;border-color:#232311}.pbody .days button[aria-pressed="true"] small,.pbody .days button[aria-pressed="true"] i{color:#ddd}
 .bkslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:8px}.bkslots button{min-height:44px;border-radius:10px;border:1.5px solid #d4d2c4;background:#fff;font-weight:800}
 .bkslots button[aria-pressed="true"]{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.bkslots button:disabled{opacity:.45}.bkslots small{display:block;font-size:10.5px;font-weight:700}
-.bkcal .bkrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;margin-bottom:6px;background:#fff;border:1.5px solid #e2e0d4}.bkrow b{flex:0 0 58px}.bkrow span{flex:1;font-size:13.5px}
+.bkcal .bkrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;margin-bottom:6px;background:#fff;border:1.5px solid #e2e0d4}.bkrow b{flex:0 0 58px}.bkn{font-style:normal;font-weight:800;margin-right:4px}.bkrow span{flex:1;font-size:13.5px}
 .bkrow.blocked{background:#f3f1ec;color:#777}.bkrow.hold{border-color:#e0b64a}.bkrow.booked{border-color:#2e7d4f}.bkrow .pbtn{min-height:36px;padding:0 12px}
 pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px solid #e2e0d4;border-radius:10px;padding:10px;max-height:260px;overflow:auto}
 .gear[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font:800 12px/22px var(--sans);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
@@ -754,6 +754,7 @@ function fixBook(b){
   var o={on:b.on!==false&&b.on!=='false', start:t(b.start,'16:00'), end:t(b.end,'22:00'),
     len:[15,30,60].indexOf(+b.len)>-1?+b.len:30, minDays:[0,1,2,3].indexOf(+b.minDays)>-1?+b.minDays:1,
     fb:{apiKey:str(f.apiKey,60),authDomain:str(f.authDomain,80),projectId:str(f.projectId,60),appId:str(f.appId,80)},
+    cap:Math.min(10,Math.max(1,parseInt(b.cap,10)||2)),
     admin:String(b.admin||'').trim().toLowerCase().slice(0,80)};
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(o.admin)) o.admin='';
   if(hm(o.end)<hm(o.start)){o.start='16:00'; o.end='22:00';}
@@ -1226,7 +1227,10 @@ function slotLabel(m){return hmStr(m);}
 function dayKey(ms){var d=new Date(ms); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
 function slotId(day,m){return dayKey(day)+'_'+pad(Math.floor(m/60))+pad(m%60);}
 function bookSlots(){var a=[], st=hm(cfg.book.start), en=hm(cfg.book.end), L=slotLen(); for(var m=st;m<=en;m+=L) a.push(m); return a;}
-function isTaken(day,m){return BK.taken[slotId(day,m)]==='blocked';}
+function slotCap(){return cfg.book.cap||2;}
+function slotN(id){return (BK.cnt&&BK.cnt[id])||0;}
+function isBlocked(day,m){return BK.taken[slotId(day,m)]==='blocked';}
+function isTaken(day,m){var id=slotId(day,m); return BK.taken[id]==='blocked'||slotN(id)>=slotCap();}
 function freeSlots(day,R,e,today){return slotsFor(day,R,e,today).filter(function(m){return !isTaken(day,m);});}
 function slotsFor(day,R,earliest,today){
   var W=cartWin();
@@ -1291,7 +1295,7 @@ function renderDlp(keepScroll){
   }
   h+='</div><p class="dnote dnp">🛵 '+esc(DNOTE[lang])+'</p><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
   h+=slotsFor(deliv.date,R,e,today).map(function(v){ var tk=isTaken(deliv.date,v);
-    return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(BSTR[lang].full)+'</small>':'')+'</button>';}).join('');
+    return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(isBlocked(deliv.date,v)?BSTR[lang].full:BSTR[lang].fullN)+'</small>':'')+'</button>';}).join('');
   h+='</div>';
   b.innerHTML=h;
   var days=b.querySelector('.days'), sd=days.querySelector('[aria-pressed="true"]');
@@ -1471,21 +1475,21 @@ var DNOTE={tr:'Seçtiğiniz saatte siparişiniz mutfağımızda hazır olur ve B
  az:'Seçdiyiniz saatda sifarişiniz mətbəximizdə hazır olur və Bolt ilə yola düşür. Bolt səbəbindən 30–60 dəq gecikmə ola bilər; sifarişinizi buna uyğun planlayın.',
  ru:'В выбранное время заказ будет готов на нашей кухне и отправлен через Bolt. Из-за Bolt возможна задержка 30–60 минут — учитывайте это при заказе.',
  en:'At the time you choose, your order will be ready in our kitchen and sent out with Bolt. Bolt may add a 30–60 min delay, so please plan accordingly.'};
-var BSTR={tr:{full:"Kapalı",nameReq:"Adınız soyadınız (zorunlu)",phone:"Telefon (isteğe bağlı)",needName:"Lütfen adınızı soyadınızı yazın.",
+var BSTR={tr:{fullN:"Dolu",full:"Kapalı",nameReq:"Adınız soyadınız (zorunlu)",phone:"Telefon (isteğe bağlı)",needName:"Lütfen adınızı soyadınızı yazın.",
    sending:"Gönderiliyor…",okT:"Siparişiniz alındı ✓",okP:"Onayımızı bekliyor. Son adım: siparişi WhatsApp'tan bize gönderin.",
-   waNow:"WhatsApp ile gönder",taken:"Seçtiğiniz saat aralığı az önce doldu. Lütfen başka bir aralık seçin.",net:"Bağlantı sorunu nedeniyle saat ayrılamadı. Yine de WhatsApp ile gönderebilirsiniz, biz size dönüş yapacağız.",
+   waNow:"WhatsApp ile gönder",taken:"Seçtiğiniz saat az önce doldu. Lütfen başka bir saat seçin.",net:"Bağlantı sorunu nedeniyle saat ayrılamadı. Yine de WhatsApp ile gönderebilirsiniz, biz size dönüş yapacağız.",
    waAnyway:"Yine de WhatsApp ile gönder",status:"Durum: onay bekliyor",msgHold:"Rezervasyon: onay bekliyor"},
- az:{full:"Bağlı",nameReq:"Adınız və soyadınız (vacib)",phone:"Telefon (istəyə bağlı)",needName:"Zəhmət olmasa ad və soyadınızı yazın.",
+ az:{fullN:"Dolu",full:"Bağlı",nameReq:"Adınız və soyadınız (vacib)",phone:"Telefon (istəyə bağlı)",needName:"Zəhmət olmasa ad və soyadınızı yazın.",
    sending:"Göndərilir…",okT:"Siparişiniz alındı ✓",okP:"Təsdiqimizi gözləyir. Son addım: sifarişi WhatsApp-da bizə göndərin.",
-   waNow:"WhatsApp ilə göndər",taken:"Seçdiyiniz saat aralığı indicə doldu. Zəhmət olmasa başqa aralıq seçin.",net:"Bağlantı problemi səbəbindən saat ayrıla bilmədi. Yenə də WhatsApp ilə göndərə bilərsiniz, sizə geri dönəcəyik.",
+   waNow:"WhatsApp ilə göndər",taken:"Seçdiyiniz saat indicə doldu. Zəhmət olmasa başqa saat seçin.",net:"Bağlantı problemi səbəbindən saat ayrıla bilmədi. Yenə də WhatsApp ilə göndərə bilərsiniz, sizə geri dönəcəyik.",
    waAnyway:"Yenə də WhatsApp ilə göndər",status:"Status: təsdiq gözləyir",msgHold:"Rezervasiya: təsdiq gözləyir"},
- ru:{full:"Закрыто",nameReq:"Имя и фамилия (обязательно)",phone:"Телефон (необязательно)",needName:"Пожалуйста, укажите имя и фамилию.",
+ ru:{fullN:"Занято",full:"Закрыто",nameReq:"Имя и фамилия (обязательно)",phone:"Телефон (необязательно)",needName:"Пожалуйста, укажите имя и фамилию.",
    sending:"Отправка…",okT:"Заказ получен ✓",okP:"Ожидает нашего подтверждения. Последний шаг: отправьте заказ нам в WhatsApp.",
-   waNow:"Отправить в WhatsApp",taken:"Выбранный интервал только что заняли. Пожалуйста, выберите другое время.",net:"Из-за проблем со связью время не забронировано. Вы всё равно можете отправить заказ в WhatsApp — мы свяжемся с вами.",
+   waNow:"Отправить в WhatsApp",taken:"Выбранное время только что заняли. Пожалуйста, выберите другое.",net:"Из-за проблем со связью время не забронировано. Вы всё равно можете отправить заказ в WhatsApp — мы свяжемся с вами.",
    waAnyway:"Всё равно отправить в WhatsApp",status:"Статус: ждёт подтверждения",msgHold:"Бронь: ждёт подтверждения"},
- en:{full:"Closed",nameReq:"Full name (required)",phone:"Phone (optional)",needName:"Please enter your full name.",
+ en:{fullN:"Full",full:"Closed",nameReq:"Full name (required)",phone:"Phone (optional)",needName:"Please enter your full name.",
    sending:"Sending…",okT:"Order received ✓",okP:"Awaiting our confirmation. Last step: send it to us on WhatsApp.",
-   waNow:"Send on WhatsApp",taken:"That time slot was just taken. Please choose another one.",net:"The slot couldn't be reserved due to a connection problem. You can still send your order on WhatsApp and we'll get back to you.",
+   waNow:"Send on WhatsApp",taken:"That time just filled up. Please choose another time.",net:"The slot couldn't be reserved due to a connection problem. You can still send your order on WhatsApp and we'll get back to you.",
    waAnyway:"Send on WhatsApp anyway",status:"Status: awaiting confirmation",msgHold:"Booking: awaiting confirmation"}};
 var BK={mine:null, taken:{}, db:null, loading:null, unsub:null, sent:false, busy:false, slotsOk:false};
 function fbCfgOk(){var f=cfg.book&&cfg.book.fb; return !!(f&&f.apiKey&&f.projectId&&f.appId);}
@@ -1510,8 +1514,8 @@ function watchSlots(){
   fbLoad(false).then(function(db){
     if(BK.unsub) return;
     BK.unsub=db.collection('slots').where('day','>=',dayKey(dayStart(wallNow()))).onSnapshot(function(snap){
-      var t={}; snap.forEach(function(d){var x=d.data(); if(x&&x.state) t[d.id]=x.state;});
-      BK.taken=t; BK.slotsOk=true; onSlotsChanged();
+      var t={}, c={}; snap.forEach(function(d){var x=d.data(); if(!x) return; if(x.state) t[d.id]=x.state; c[d.id]=Math.max(0,+x.n||0);});
+      BK.taken=t; BK.cnt=c; BK.slotsOk=true; onSlotsChanged();
     },function(){ BK.slotsOk=false; });
   }).catch(function(){});
 }
@@ -1529,20 +1533,29 @@ function placeOrder(){
   var items=cartItems().map(function(it){return {id:it.id,name:LM(it.name),qty:cart[it.id],unit:it.unit==='custom'?LM(it.unitText):it.unit,price:effPrice(it,now)};});
   BK.busy=true; $('#send-t').textContent=BSTR[lang].sending; $('#send').setAttribute('aria-disabled','true'); bookMsg('');
   fbLoad(false).then(function(db){
-    var oref=db.collection('orders').doc();
-    var w=oref.set({code:code(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp(),day:dayKey(day),start:sid.split('_')[1],end:sid.split('_')[1],slotId:sid,
+    var oref=db.collection('orders').doc(), b=db.batch(), n0=slotN(sid);
+    if(isTaken(day,m)) throw {code:'full'};
+    b.set(db.collection('slots').doc(sid),{day:dayKey(day),start:sid.split('_')[1],state:'open',n:n0+1,last:oref.id});
+    b.set(oref,{code:code(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp(),day:dayKey(day),start:sid.split('_')[1],end:sid.split('_')[1],slotId:sid,
       name:custName(),phone:custPhone(),note:$('#f-note').value.trim().slice(0,500),lang:lang,items:items.slice(0,80),
       total:Math.round(total(now)*100)/100,currency:String(cfg.brand.currency||'').slice(0,8),pay:String(curPay()).slice(0,12)});
+    var w=b.commit();
     var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},12000);});
     return Promise.race([w,to]);
   }).then(function(){
-    BK.busy=false; BK.sent=true;
+    BK.busy=false; BK.sent=true; BK.retried=false;
     track('order',{value:total(),method:'booking'});
     var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); msg+='\n'+BSTR[ML()].msgHold;
     bookMsg('<b>'+esc(BSTR[lang].okT)+'</b><br>'+esc(BSTR[lang].okP),false);
     var s=$('#send'); s.href=waLink(msg); s.removeAttribute('aria-disabled'); $('#send-t').textContent=BSTR[lang].waNow; s.classList.add('pulse');
   }).catch(function(err){
     BK.busy=false; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
+    if(err&&(err.code==='full'||err.code==='permission-denied')){ var again=BK.retried;
+      setTimeout(function(){ if(isTaken(day,m)||err.code==='full'){ deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(BSTR[lang].taken),true); openDlp(); }
+        else if(!BK.retried){ BK.retried=true; placeOrder(); }
+        else bookMsg(esc(BSTR[lang].net),true,'<a class="btn sec bkwa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(orderMsg()))+'" data-bkwa>'+esc(BSTR[lang].waAnyway)+'</a>'); },700);
+      return;
+    }
     bookMsg(esc(BSTR[lang].net),true,'<a class="btn sec bkwa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(orderMsg()))+'" data-bkwa>'+esc(BSTR[lang].waAnyway)+'</a>');
   });
 }
@@ -2030,10 +2043,11 @@ function orderTab(){
   var R=rules(), e=earliestMs(R), today=dayStart(wallNow()), fd=firstDay(R,e,today);
   var ex=fd==null?'Şu an seçilebilir zaman yok.':'Şu an müşterinin seçebileceği en erken zaman: <b>'+esc(new Date(fd).toISOString().slice(0,10))+' '+hmStr(slotsFor(fd,R,e,today)[0])+'</b> (Bakü saati)';
   var bk=cfg.book;
-  var bset='<h3>Saat aralığı ile sipariş</h3>'+
+  var bset='<h3>Gönderim saati ile sipariş</h3>'+
    '<div class="box">'+chk('bkon','','book.on',bk.on,'<b>Gönderim saati seçimi (ör. 16:00 · 16:30 · 17:00)</b>')+
-   '<p class="note" style="margin:6px 0 8px">Açıkken aşağıdaki kurallar geçerlidir; altta kalan “saat sonra / akşam siparişi” kuralları kullanılmaz. Aynı saati birden fazla müşteri seçebilir. Kapatmak istediğiniz saatleri Siparişler → Takvim’den kapatın.</p>'+
+   '<p class="note" style="margin:6px 0 8px">Açıkken aşağıdaki kurallar geçerlidir; altta kalan “saat sonra / akşam siparişi” kuralları kullanılmaz. Bir saat, seçtiğiniz sipariş sayısına ulaşınca müşterilere “Dolu” görünür. Kapatmak istediğiniz saatleri Siparişler → Takvim’den kapatın.</p>'+
    '<div class="row2"><div><label>En erken kaç gün sonrası</label><select data-key="book.minDays" data-type="num">'+[[0,'Aynı gün'],[1,'Ertesi gün'],[2,'2 gün sonra'],[3,'3 gün sonra']].map(function(x){return '<option value="'+x[0]+'"'+(bk.minDays===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'+
+   '<div><label>Bir saate en fazla</label><select data-key="book.cap" data-type="num">'+[1,2,3,4,5].map(function(v){return '<option value="'+v+'"'+(bk.cap===v?' selected':'')+'>'+v+' sipariş</option>';}).join('')+'</select></div>'+
    '<div><label>Saat aralığı</label><select data-key="book.len" data-type="num">'+[15,30,60].map(function(v){return '<option value="'+v+'"'+(bk.len===v?' selected':'')+'>'+v+' dakikada bir</option>';}).join('')+'</select></div></div>'+
    '<div class="row2"><div><label>İlk saat</label><select data-key="book.start">'+timeOpts(bk.start)+'</select></div><div><label>Son saat</label><select data-key="book.end">'+timeOpts(bk.end)+'</select></div></div>'+
    '<p class="note" style="margin:6px 0 0">Saatler: <b>'+bookSlots().map(slotLabel).join(' · ')+'</b></p></div>';
@@ -2062,7 +2076,17 @@ function rulesText(){
   var em=(cfg.book.admin||'SIZIN@EPOSTANIZ.com').replace(/'/g,'');
   return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{db}/documents {\n"+
   "    function isAdmin() { return request.auth != null && request.auth.token.email == '"+em+"'; }\n\n"+
-  "    match /slots/{slotId} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n\n"+
+  "    match /slots/{slotId} {\n      allow read: if true;\n      allow write: if isAdmin();\n"+
+  "      allow create: if request.resource.data.keys().hasOnly(['day','start','state','n','last'])\n"+
+  "        && request.resource.data.state == 'open' && request.resource.data.n == 1\n"+
+  "        && slotId == request.resource.data.day + '_' + request.resource.data.start\n"+
+  "        && !exists(/databases/$(db)/documents/orders/$(request.resource.data.last))\n"+
+  "        && existsAfter(/databases/$(db)/documents/orders/$(request.resource.data.last));\n"+
+  "      allow update: if resource.data.state == 'open'\n"+
+  "        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n','last'])\n"+
+  "        && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= "+slotCap()+"\n"+
+  "        && !exists(/databases/$(db)/documents/orders/$(request.resource.data.last))\n"+
+  "        && existsAfter(/databases/$(db)/documents/orders/$(request.resource.data.last));\n    }\n\n"+
   "    match /orders/{orderId} {\n      allow read, update, delete: if isAdmin();\n      allow create: if isAdmin() || (\n"+
   "        request.resource.data.keys().hasOnly(['code','status','createdAt','day','start','end','slotId','name','phone','note','lang','items','total','currency','pay'])\n"+
   "        && request.resource.data.status == 'pending'\n"+
@@ -2072,7 +2096,8 @@ function rulesText(){
   "        && request.resource.data.note is string && request.resource.data.note.size() <= 500\n"+
   "        && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 80\n"+
   "        && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total < 100000\n"+
-  "        && request.resource.data.slotId == request.resource.data.day + '_' + request.resource.data.start);\n    }\n  }\n}\n";
+  "        && request.resource.data.slotId == request.resource.data.day + '_' + request.resource.data.start\n"+
+  "        && getAfter(/databases/$(db)/documents/slots/$(request.resource.data.slotId)).data.last == orderId);\n    }\n  }\n}\n";
 }
 function parseFbCfg(t){
   var o={}; ['apiKey','authDomain','projectId','appId'].forEach(function(k){ var m=new RegExp(k+'\\s*["\']?\\s*:\\s*["\']([^"\']+)["\']').exec(t); if(m) o[k]=m[1].trim(); });
@@ -2097,8 +2122,16 @@ function admWatch(){
     a.sort(function(x,y){return (x.slotId<y.slotId?-1:x.slotId>y.slotId?1:0);});
     var newPend=a.filter(function(o){return o.status==='pending';}).map(function(o){return o.id;});
     if(ADM.seen){ var fresh=newPend.filter(function(id){return ADM.seen.indexOf(id)<0;}); if(fresh.length){ try{navigator.vibrate&&navigator.vibrate(200);}catch(e){} setStat('Yeni sipariş geldi 🔔'); } }
-    ADM.seen=newPend; ADM.orders=a; ADM.err=''; admRefresh(); admBadge();
+    ADM.seen=newPend; ADM.orders=a; ADM.err=''; admRefresh(); admBadge(); legacySlots();
   },function(err){ ADM.err=err&&err.code==='permission-denied'?'Bu hesabın siparişleri görme izni yok. Kurallardaki e-posta ile giriş yaptığınızdan emin olun.':'Siparişler yüklenemedi.'; admRefresh(); });
+}
+function legacySlots(){ // eski sürümden kalan 'hold/booked' kayıtlarını yeni sayaç biçimine çevirir
+  if(ADM.legacyDone||!BK.slotsOk||!BK.db) return; ADM.legacyDone=true;
+  var db=BK.db, b=db.batch(), k=0;
+  Object.keys(BK.taken).forEach(function(id){ var st=BK.taken[id]; if(st==='open'||st==='blocked') return;
+    var n=ADM.orders.filter(function(o){return o.slotId===id;}).length, p=id.split('_'), ref=db.collection('slots').doc(id); k++;
+    if(n) b.set(ref,{day:p[0],start:p[1],state:'open',n:n,last:''}); else b.delete(ref); });
+  if(k) b.commit().catch(function(){ ADM.legacyDone=false; });
 }
 function admBadge(){ var n=ADM.orders.filter(function(o){return o.status==='pending';}).length, g=$('#gear'); if(g){ if(n) g.setAttribute('data-n',n); else g.removeAttribute('data-n'); } }
 function adminSlotsChanged(){ admRefresh(); }
@@ -2131,16 +2164,22 @@ function moveBox(o){
   var h='<div class="bkmv"><p class="note" style="margin:0 0 6px"><b>Yeni gün ve saat seçin</b></p><div class="days">'+admDays(35).map(function(x){return dayChip(x,d,'bk-mday');}).join('')+'</div><div class="bkslots">';
   bookSlots().forEach(function(m){ var id=slotId(d,m), stt=BK.taken[id], mine=id===o.slotId;
     var blk=stt==='blocked', cnt=ADM.orders.filter(function(x){return x.slotId===id&&x.id!==o.id;}).length;
-    h+='<button type="button" data-pa="bk-mslot" data-v="'+m+'" '+(blk?'disabled':'')+' aria-pressed="'+(mv.m===m)+'">'+slotLabel(m)+(blk?'<small>kapalı</small>':mine?'<small>şu anki</small>':cnt?'<small>'+cnt+' sipariş</small>':'')+'</button>'; });
+    h+='<button type="button" data-pa="bk-mslot" data-v="'+m+'" '+(blk?'disabled':'')+' aria-pressed="'+(mv.m===m)+'">'+slotLabel(m)+(blk?'<small>kapalı</small>':mine?'<small>şu anki</small>':slotN(id)>=slotCap()?'<small>dolu ('+slotN(id)+')</small>':slotN(id)?'<small>'+slotN(id)+' sipariş</small>':'')+'</button>'; });
   return h+'</div><div class="bkb"><button class="pbtn ok" type="button" data-pa="bk-mdo"'+(mv.m==null?' disabled':'')+'>Kaydet</button><button class="pbtn sec2" type="button" data-pa="bk-mx">Vazgeç</button></div></div>';
+}
+function slotAdj(b,id,day,start,delta){
+  var ref=BK.db.collection('slots').doc(id), st=BK.taken[id], n=Math.max(0,slotN(id)+delta);
+  if(n===0&&st!=='blocked'){ if(st) b.delete(ref); }
+  else b.set(ref,{day:day,start:start,state:st==='blocked'?'blocked':'open',n:n,last:''});
+  BK.cnt[id]=n;
 }
 function calView(){
   var d=ADM.day||dayStart(wallNow()); ADM.day=d;
-  var h='<p class="note">Kapattığınız saatleri müşteriler seçemez. Her saatin yanında o saate verilmiş sipariş sayısı görünür.</p><div class="days">'+admDays(45).map(function(x){return dayChip(x,d,'bk-day');}).join('')+'</div><div class="bkcal">';
+  var h='<p class="note">Kapattığınız saatleri müşteriler seçemez. Her saatin yanında doluluk (ör. 1/2) ve siparişler görünür. Dolan saat müşteriye “Dolu” görünür.</p><div class="days">'+admDays(45).map(function(x){return dayChip(x,d,'bk-day');}).join('')+'</div><div class="bkcal">';
   var free=0, anyBlk=false;
   bookSlots().forEach(function(m){ var id=slotId(d,m), blk=BK.taken[id]==='blocked', os=ADM.orders.filter(function(o){return o.slotId===id;});
     if(blk) anyBlk=true; else free++;
-    h+='<div class="bkrow '+(blk?'blocked':os.length?'booked':'free')+'"><b>'+slotLabel(m)+'</b><span>'+(blk?'Kapalı':os.length?os.map(function(o){return esc(o.name)+(o.status==='pending'?' (bekliyor)':'');}).join(', '):'—')+'</span>'+
+    h+='<div class="bkrow '+(blk?'blocked':os.length?'booked':'free')+'"><b>'+slotLabel(m)+'</b><span>'+(blk?'Kapalı':slotN(id)?'<em class="bkn">'+slotN(id)+'/'+slotCap()+'</em> ':'')+(blk?'':os.length?os.map(function(o){return esc(o.name)+(o.status==='pending'?' (bekliyor)':'');}).join(', '):'—')+'</span>'+
       '<button class="pbtn sec2" type="button" data-pa="'+(blk?'bk-unblock':'bk-block')+'" data-v="'+m+'">'+(blk?'Aç':'Kapat')+'</button></div>'; });
   h+='</div><div class="bkb" style="margin-top:8px">'+(free?'<button class="pbtn sec2" type="button" data-pa="bk-blockday">Bu günün tüm saatlerini kapat</button>':'')+(anyBlk?'<button class="pbtn sec2" type="button" data-pa="bk-unblockday">Kapalı saatleri aç</button>':'')+'</div>';
   return h;
@@ -2192,23 +2231,23 @@ function admAction(a,t){
   if(a==='bk-copyrules'){ try{navigator.clipboard.writeText(rulesText()); setStat('Kurallar kopyalandı ✓');}catch(e){} return true; }
   if(a==='bk-view'){ ADM.view=v; ADM.move=null; renderPanel(); return true; }
   if(a==='bk-day'){ ADM.day=+v; renderPanel(); return true; }
-  if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved'}); if(BK.taken[o.slotId]&&BK.taken[o.slotId]!=='blocked') b.delete(db.collection('slots').doc(o.slotId)); return b.commit(); },'Onaylandı ✓'); return true; }
-  if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled'}); if(BK.taken[o.slotId]&&BK.taken[o.slotId]!=='blocked') b.delete(db.collection('slots').doc(o.slotId)); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
+  if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved'}); return b.commit(); },'Onaylandı ✓'); return true; }
+  if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled'}); slotAdj(b,o.slotId,o.day,o.start,-1); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
   if(a==='bk-move'&&o){ ADM.move=ADM.move&&ADM.move.id===o.id?null:{id:o.id,day:kToMs(o.day),m:null}; renderPanel(); return true; }
   if(a==='bk-mday'){ if(ADM.move){ADM.move.day=+v; ADM.move.m=null;} renderPanel(); return true; }
   if(a==='bk-mslot'){ if(ADM.move) ADM.move.m=+v; renderPanel(); return true; }
   if(a==='bk-mx'){ ADM.move=null; renderPanel(); return true; }
   if(a==='bk-mdo'&&ADM.move){ var mo=admOrder(ADM.move.id), mv=ADM.move; if(!mo||mv.m==null) return true;
     var nid=slotId(mv.day,mv.m); if(nid===mo.slotId){ADM.move=null; renderPanel(); return true;}
-    admDo(function(){ var b=db.batch(); if(BK.taken[mo.slotId]&&BK.taken[mo.slotId]!=='blocked') b.delete(db.collection('slots').doc(mo.slotId));
+    admDo(function(){ var b=db.batch(); slotAdj(b,mo.slotId,mo.day,mo.start,-1); slotAdj(b,nid,dayKey(mv.day),nid.split('_')[1],+1);
       b.update(db.collection('orders').doc(mo.id),{day:dayKey(mv.day),start:nid.split('_')[1],end:nid.split('_')[1],slotId:nid});
       return b.commit().then(function(){ADM.move=null;}); },'Tarih değiştirildi ✓'); return true; }
   if(a==='bk-block'||a==='bk-unblock'){ var d=ADM.day, sid=slotId(d,+v);
-    admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',orderId:''}):db.collection('slots').doc(sid).delete(); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
+    admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''}):(slotN(sid)>0?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'open',n:slotN(sid),last:''}):db.collection('slots').doc(sid).delete()); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
   if(a==='bk-blockday'||a==='bk-unblockday'){ var d2=ADM.day;
     admDo(function(){ var b=db.batch(); bookSlots().forEach(function(m){ var sid=slotId(d2,m), st=BK.taken[sid];
-      if(a==='bk-blockday'&&st!=='blocked') b.set(db.collection('slots').doc(sid),{day:dayKey(d2),start:sid.split('_')[1],state:'blocked',orderId:''});
-      if(a==='bk-unblockday'&&st==='blocked') b.delete(db.collection('slots').doc(sid)); }); return b.commit(); },'Kaydedildi ✓'); return true; }
+      if(a==='bk-blockday'&&st!=='blocked') b.set(db.collection('slots').doc(sid),{day:dayKey(d2),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''});
+      if(a==='bk-unblockday'&&st==='blocked'){ if(slotN(sid)>0) b.set(db.collection('slots').doc(sid),{day:dayKey(d2),start:sid.split('_')[1],state:'open',n:slotN(sid),last:''}); else b.delete(db.collection('slots').doc(sid)); } }); return b.commit(); },'Kaydedildi ✓'); return true; }
   return false;
 }
 
@@ -2319,7 +2358,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin|cap)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
