@@ -1362,6 +1362,7 @@ function openSheet(){
 }
 function closeSheet(){
   if($('#sheet').hidden) return;
+  if(BK.sent&&!BK.busy) finishOrder();
   if(dlpOpen) closeDlp();
   $('#ov').hidden=true; $('#sheet').hidden=true; lockScroll(false);
   if(lastFocus&&lastFocus.focus){try{lastFocus.focus();}catch(e){}}
@@ -1471,6 +1472,12 @@ var FSTR={tr:{first:'Adınız *',last:'Soyadınız *',phone:'Telefon numaranız 
 function custName(){return ($('#f-nm').value.trim()+' '+$('#f-sn').value.trim()).trim().slice(0,80);}
 function custPhone(){var d=$('#f-ph').value.replace(/\D/g,'').replace(/^0+/,''); return d.length>=6?'+'+$('#f-cc').value.replace(/\D/g,'').replace(/^77$/,'7')+' '+d:'';}
 function custValid(){var ok=true; if($('#f-nm').value.trim().length<2){$('#f-nm').classList.add('bad'); ok=false;} if($('#f-sn').value.trim().length<2){$('#f-sn').classList.add('bad'); ok=false;} if(!custPhone()){$('#f-ph').classList.add('bad'); ok=false;} return ok;}
+var W2={tr:{okP:"Onayımızı bekliyor. WhatsApp'ta açılan mesajı göndermeyi unutmayın.",again:"WhatsApp'ı tekrar aç",taken:"Seçtiğiniz saat siz gönderirken doldu, sipariş kaydedilemedi. Lütfen başka bir saat seçip tekrar gönderin.",net:"Sipariş sistemimize kaydedilemedi. WhatsApp mesajınız bize ulaştıysa sorun yok, size dönüş yapacağız.",retry:"Tekrar dene"},
+ az:{okP:"Təsdiqimizi gözləyir. WhatsApp-da açılan mesajı göndərməyi unutmayın.",again:"WhatsApp-ı yenidən aç",taken:"Seçdiyiniz saat siz göndərərkən doldu, sifariş qeydə alınmadı. Zəhmət olmasa başqa saat seçib yenidən göndərin.",net:"Sifariş sistemimizə yazıla bilmədi. WhatsApp mesajınız bizə çatıbsa problem yoxdur, sizə geri dönəcəyik.",retry:"Yenidən cəhd et"},
+ ru:{okP:"Ожидает нашего подтверждения. Не забудьте отправить сообщение, открывшееся в WhatsApp.",again:"Открыть WhatsApp снова",taken:"Пока вы отправляли, это время заняли — заказ не сохранён. Выберите другое время и отправьте снова.",net:"Заказ не удалось сохранить в нашей системе. Если сообщение в WhatsApp дошло — всё в порядке, мы с вами свяжемся.",retry:"Повторить"},
+ en:{okP:"Awaiting our confirmation. Don't forget to send the message that opened in WhatsApp.",again:"Open WhatsApp again",taken:"That time filled up while you were sending, so the order wasn't saved. Please pick another time and send again.",net:"We couldn't save the order in our system. If your WhatsApp message reached us, that's fine — we'll get back to you.",retry:"Try again"}};
+function bookedMsg(){var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); return msg+'\n'+BSTR[ML()].msgHold;}
+function finishOrder(){ cart={}; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
 var DNOTE={tr:'Seçtiğiniz saatte siparişiniz mutfağımızda hazır olur ve Bolt ile yola çıkar. Bolt kaynaklı 30–60 dk gecikme olabilir; siparişinizi buna göre planlayın.',
  az:'Seçdiyiniz saatda sifarişiniz mətbəximizdə hazır olur və Bolt ilə yola düşür. Bolt səbəbindən 30–60 dəq gecikmə ola bilər; sifarişinizi buna uyğun planlayın.',
  ru:'В выбранное время заказ будет готов на нашей кухне и отправлен через Bolt. Из-за Bolt возможна задержка 30–60 минут — учитывайте это при заказе.',
@@ -1546,25 +1553,25 @@ function placeOrder(){
   }).then(function(){
     BK.busy=false; BK.sent=true; BK.retried=false;
     track('order',{value:total(),method:'booking'});
-    BK.sentMsg=null; var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); msg+='\n'+BSTR[ML()].msgHold; BK.sentMsg=msg;
-    bookMsg('<b>'+esc(BSTR[lang].okT)+'</b><br>'+esc(BSTR[lang].okP),false);
-    var s=$('#send'); s.href=waLink(msg); s.removeAttribute('aria-disabled'); $('#send-t').textContent=BSTR[lang].waNow; s.classList.add('pulse');
+    var msg=BK.sentMsg||bookedMsg(); BK.sentMsg=msg;
+    bookMsg('<b>'+esc(BSTR[lang].okT)+'</b><br>'+esc(W2[lang].okP),false);
+    var s=$('#send'); s.href=waLink(msg); s.removeAttribute('aria-disabled'); $('#send-t').textContent=W2[lang].again;
   }).catch(function(err){
-    BK.busy=false; BK.mine=null; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
+    BK.busy=false; BK.mine=null; BK.sentMsg=null; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
     if(err&&(err.code==='full'||err.code==='permission-denied')){ var again=BK.retried;
-      setTimeout(function(){ if(isTaken(day,m)||err.code==='full'){ deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(BSTR[lang].taken),true); openDlp(); }
+      setTimeout(function(){ if(isTaken(day,m)||err.code==='full'){ deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(W2[lang].taken),true); openDlp(); }
         else if(!BK.retried){ BK.retried=true; placeOrder(); }
-        else bookMsg(esc(BSTR[lang].net),true,'<a class="btn sec bkwa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(orderMsg()))+'" data-bkwa>'+esc(BSTR[lang].waAnyway)+'</a>'); },700);
+        else bookMsg(esc(W2[lang].net),true,'<button class="btn sec bkwa" type="button" data-bkretry>'+esc(W2[lang].retry)+'</button>'); },700);
       return;
     }
-    bookMsg(esc(BSTR[lang].net),true,'<a class="btn sec bkwa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(orderMsg()))+'" data-bkwa>'+esc(BSTR[lang].waAnyway)+'</a>');
+    bookMsg(esc(W2[lang].net),true,'<button class="btn sec bkwa" type="button" data-bkretry>'+esc(W2[lang].retry)+'</button>');
   });
 }
 document.addEventListener('click',function(e){
   var s=e.target.closest('#send');
   if(s&&BK.sent&&BK.sentMsg) s.href=waLink(BK.sentMsg);
   if(s&&s.getAttribute('href')==='#'){ e.preventDefault(); return; }
-  if(s&&BK.sent){ setTimeout(function(){ cart={}; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; s.classList.remove('pulse'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); closeSheet(); },400); }
+  if(e.target.closest('[data-bkretry]')&&!BK.sent){ BK.retried=false; placeOrder(); }
 });
 
 /* ---------------- search (all languages, typo-tolerant) ---------------- */
@@ -1691,8 +1698,14 @@ document.addEventListener('click',function(e){
       return;
     }
     if(!BK.sent&&!custValid()){ e.preventDefault(); bookMsg(esc(FSTR[lang].need),true); var fb=$('#f-nm').classList.contains('bad')?'#f-nm':$('#f-sn').classList.contains('bad')?'#f-sn':'#f-ph'; try{$(fb).focus();}catch(x){} return; }
+    if(BK.sent&&BK.sentMsg){ send.href=waLink(BK.sentMsg); return; }
     bookMsg('');
-    if(bookOn()&&fbReady()&&!BK.sent){ e.preventDefault(); placeOrder(); return; }
+    if(bookOn()&&fbReady()&&!BK.sent){
+      if(isTaken(deliv.date,deliv.time)){ e.preventDefault(); deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(BSTR[lang].taken),true); openDlp(); return; }
+      if(BK.busy&&BK.sentMsg){ send.href=waLink(BK.sentMsg); return; }
+      var bm=bookedMsg(); BK.sentMsg=bm; send.href=waLink(bm);   // WhatsApp aynı dokunuşta açılır, kayıt arkada yapılır
+      placeOrder(); return;
+    }
     if(curPay()==='api'){ e.preventDefault(); startApiPay(); return; }
     send.href=waLink(orderMsg());
     track('order',{value:total(),method:curPay()});
