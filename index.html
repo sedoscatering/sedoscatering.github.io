@@ -1534,7 +1534,8 @@ function bookMsg(t,err,extra){
   var box=$('#bkmsg'); if(!box){ box=document.createElement('div'); box.id='bkmsg'; var f=$('#send'); f.parentNode.insertBefore(box,f); }
   box.className='bkmsg'+(err?' err':''); box.innerHTML=t?('<p>'+t+'</p>'+(extra||'')):''; box.hidden=!t;
 }
-function placeOrder(){
+function goWa(msg){ var url=waLink(msg); finishOrder(); closeSheet(); setTimeout(function(){ location.href=url; },30); }
+function placeOrder(go){
   if(BK.busy) return;
   var now=wallNow(), day=deliv.date, m=deliv.time, sid=slotId(day,m);
   var items=cartItems().map(function(it){return {id:it.id,name:LM(it.name),qty:cart[it.id],unit:it.unit==='custom'?LM(it.unitText):it.unit,price:effPrice(it,now)};});
@@ -1548,22 +1549,25 @@ function placeOrder(){
       name:custName(),phone:custPhone(),note:$('#f-note').value.trim().slice(0,500),lang:lang,items:items.slice(0,80),
       total:Math.round(total(now)*100)/100,currency:String(cfg.brand.currency||'').slice(0,8),pay:String(curPay()).slice(0,12)});
     var w=b.commit();
-    var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},12000);});
+    var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},go?7000:12000);});
     return Promise.race([w,to]);
   }).then(function(){
     BK.busy=false; BK.sent=true; BK.retried=false;
     track('order',{value:total(),method:'booking'});
     var msg=BK.sentMsg||bookedMsg(); BK.sentMsg=msg;
+    if(go){ goWa(msg); return; }
     bookMsg('<b>'+esc(BSTR[lang].okT)+'</b><br>'+esc(W2[lang].okP),false);
     var s=$('#send'); s.href=waLink(msg); s.removeAttribute('aria-disabled'); $('#send-t').textContent=W2[lang].again;
   }).catch(function(err){
-    BK.busy=false; BK.mine=null; BK.sentMsg=null; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
+    var lastMsg=BK.sentMsg; BK.busy=false; BK.mine=null; BK.sentMsg=null; $('#send').removeAttribute('aria-disabled'); $('#send-t').textContent=T('send');
     if(err&&(err.code==='full'||err.code==='permission-denied')){ var again=BK.retried;
       setTimeout(function(){ if(isTaken(day,m)||err.code==='full'){ deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(W2[lang].taken),true); openDlp(); }
-        else if(!BK.retried){ BK.retried=true; placeOrder(); }
+        else if(!BK.retried){ BK.retried=true; BK.sentMsg=lastMsg; placeOrder(go); }
+        else if(go){ goWa(lastMsg||bookedMsg()); }
         else bookMsg(esc(W2[lang].net),true,'<button class="btn sec bkwa" type="button" data-bkretry>'+esc(W2[lang].retry)+'</button>'); },700);
       return;
     }
+    if(go){ goWa(lastMsg||bookedMsg()); return; }   // kayıt olmasa da sipariş WhatsApp ile bize ulaşır
     bookMsg(esc(W2[lang].net),true,'<button class="btn sec bkwa" type="button" data-bkretry>'+esc(W2[lang].retry)+'</button>');
   });
 }
@@ -1702,9 +1706,9 @@ document.addEventListener('click',function(e){
     bookMsg('');
     if(bookOn()&&fbReady()&&!BK.sent){
       if(isTaken(deliv.date,deliv.time)){ e.preventDefault(); deliv.time=-1; renderDelivery(); syncLinks(); bookMsg(esc(BSTR[lang].taken),true); openDlp(); return; }
-      if(BK.busy&&BK.sentMsg){ send.href=waLink(BK.sentMsg); return; }
-      var bm=bookedMsg(); BK.sentMsg=bm; send.href=waLink(bm);   // WhatsApp aynı dokunuşta açılır, kayıt arkada yapılır
-      placeOrder(); return;
+      e.preventDefault(); if(BK.busy) return;
+      BK.sentMsg=bookedMsg(); placeOrder(true);   // kaydedilir, ardından aynı sekmede doğrudan WhatsApp açılır
+      return;
     }
     if(curPay()==='api'){ e.preventDefault(); startApiPay(); return; }
     send.href=waLink(orderMsg());
@@ -2160,7 +2164,7 @@ function kToMs(k){var p=k.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]);}
 function sToMin(s){return (+s.slice(0,2))*60+(+s.slice(2,4));}
 function oWhen(o){var d=kToMs(o.day); return cap(fDay(d,'tr'),'tr')+' · '+hmStr(sToMin(o.start));}
 function orderCard(o){
-  var st={pending:['Onay bekliyor','#b8860b'],approved:['Onaylandı','#2e7d4f'],done:['Tabloya kaydedildi','#1f5f8b']}[o.status]||[o.status,'#777'];
+  var st={pending:['Onay bekliyor','#b8860b'],approved:[o.sheetId?'Onaylandı · tabloda':'Onaylandı','#2e7d4f'],done:['Onaylandı · tabloda','#2e7d4f']}[o.status]||[o.status,'#777'];
   var its=(o.items||[]).map(function(i){var q=i.unit==='kg'?String(i.qty).replace('.',',')+' kg':i.unit==='pc'?i.qty+' adet':i.qty+' × '+(i.unit||''); return '<li>'+esc(i.name)+' — <b>'+esc(q)+'</b></li>';}).join('');
   var ph=String(o.phone||'').replace(/\D/g,''), wa=ph.length>=9?'https://wa.me/'+(ph.length<=10?'994'+ph.replace(/^0/,''):ph):'';
   var h='<div class="bko'+(o.status==='pending'?' pend':'')+'"><div class="bkh"><b>'+esc(oWhen(o))+'</b><span style="background:'+st[1]+'">'+st[0]+'</span></div>'+
@@ -2256,7 +2260,7 @@ function admAction(a,t){
   if(a==='bk-mdo'&&ADM.move){ var mo=admOrder(ADM.move.id), mv=ADM.move; if(!mo||mv.m==null) return true;
     var nid=slotId(mv.day,mv.m); if(nid===mo.slotId){ADM.move=null; renderPanel(); return true;}
     admDo(function(){ var b=db.batch(); slotAdj(b,mo.slotId,mo.day,mo.start,-1); slotAdj(b,nid,dayKey(mv.day),nid.split('_')[1],+1);
-      b.update(db.collection('orders').doc(mo.id),{day:dayKey(mv.day),start:nid.split('_')[1],end:nid.split('_')[1],slotId:nid});
+      var upd={day:dayKey(mv.day),start:nid.split('_')[1],end:nid.split('_')[1],slotId:nid}; if(mo.sheetId) upd.msync=true; b.update(db.collection('orders').doc(mo.id),upd);
       return b.commit().then(function(){ADM.move=null;}); },'Tarih değiştirildi ✓'); return true; }
   if(a==='bk-block'||a==='bk-unblock'){ var d=ADM.day, sid=slotId(d,+v);
     admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''}):(slotN(sid)>0?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'open',n:slotN(sid),last:''}):db.collection('slots').doc(sid).delete()); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
