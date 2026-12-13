@@ -435,6 +435,42 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .ctx button:hover,.ctx button:focus{background:#f1f1f1;outline:none}
 .ctx button.bad{color:#b3261e}
 .qa .qed{font-weight:800}
+.logobtn{display:block;margin:14px auto 6px;padding:0;border:0;background:none;border-radius:50%;cursor:default;-webkit-tap-highlight-color:transparent}
+.logobtn .logo{display:block;margin:0}
+.logobtn.on{cursor:pointer;padding:4px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.logobtn.on .logo{border:4px solid var(--bg,#f4f1ea);box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.logobtn.on.seen{background:#c9c9c9}
+.logobtn.on:active{transform:scale(.97)}
+.logobtn.on:focus-visible{outline:3px solid var(--primary,#1f5135);outline-offset:3px}
+.sty{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.sty[hidden]{display:none}
+.sty-in{position:relative;width:100%;height:100%;max-width:480px;background:#111;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:560px){.sty-in{height:min(92vh,860px);border-radius:16px}}
+#sty-media{order:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
+#sty-media .ph{width:100%;max-height:100%;max-width:calc((100dvh - 290px)*640/579)}
+#sty-media .ph{border-radius:14px;background:#fff}
+
+.sty-top{order:0;position:relative;padding:calc(10px + env(safe-area-inset-top)) 10px 8px;z-index:3;pointer-events:none}
+.sty-top .sty-x{pointer-events:auto}
+.sty-bars{display:flex;gap:4px}
+.sty-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sty-bars i b{display:block;height:100%;width:0;background:#fff}
+.sty-hd{display:flex;align-items:center;gap:9px;margin-top:10px;color:#fff;line-height:1.2}
+.sty-hd img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.sty-hd b{font-size:14.5px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sty-hd small{font-size:13px;opacity:.85;font-weight:600}
+.sty-x{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:32px;line-height:1;cursor:pointer}
+.sty-bot{order:2;position:relative;padding:14px 18px calc(18px + env(safe-area-inset-bottom));color:#fff;z-index:3}
+.sty-bdg{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800}
+.sty-nm{font-family:var(--serif,Georgia,serif);font-size:30px;line-height:1.1;margin:0 0 4px;color:#fff}
+.sty-ds{font-size:14px;opacity:.9;margin:0 0 6px;max-height:3.9em;overflow:hidden}
+.sty-pr{font-size:19px;font-weight:800;margin:0 0 12px}
+.sty-pr span{font-weight:600;opacity:.8;font-size:14px}
+.sty-pr s{opacity:.6;font-weight:600;margin-left:6px;font-size:14px}
+.sty-bot .act .add{width:100%;min-height:52px;font-size:16.5px}
+.sty-bot .act .step{width:100%;background:#fff;border-radius:999px}
+.sty-nav{position:absolute;top:0;bottom:0;z-index:2;background:none;border:0;padding:0;cursor:pointer}
+.sty-nav.l{left:0;width:33%}.sty-nav.r{right:0;width:67%}
 </style>
 </head>
 <body>
@@ -447,7 +483,7 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
       <span class="eyebrow" id="h-eyebrow"></span>
       <div class="lang" role="group" aria-label="Dil / Language / Язык" id="langs"></div>
     </div>
-    <img class="logo" id="h-logo" src="img/logo.jpg" width="128" height="128" alt="">
+    <button type="button" class="logobtn" id="h-story" aria-label="Çok satanlar"><img class="logo" id="h-logo" src="img/logo.jpg" width="128" height="128" alt=""></button>
     <h1><span class="h1a" id="h-name1"></span><span class="h1b" id="h-name2"></span></h1>
     <p class="tag" id="h-tag"></p>
     <div class="cta">
@@ -585,6 +621,16 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
   <div class="pfoot" id="pfoot" hidden><button class="pbtn sec2" type="button" data-pa="cancel">Vazgeç</button><button class="pbtn ok" type="button" data-pa="save">Kaydet</button></div>
 </aside>
 
+<div class="sty" id="sty" hidden role="dialog" aria-modal="true" aria-label="Çok satanlar">
+  <div class="sty-in" id="sty-in">
+    <div id="sty-media"></div>
+    <button class="sty-nav l" type="button" data-st="prev" aria-label="Önceki"></button>
+    <button class="sty-nav r" type="button" data-st="next" aria-label="Sonraki"></button>
+    <div class="sty-top"><div class="sty-bars" id="sty-bars"></div>
+      <div class="sty-hd"><img id="sty-logo" src="img/logo.jpg" alt=""><div><b id="sty-brand"></b><br><small id="sty-cat"></small></div><button class="sty-x" type="button" data-st="close" aria-label="Kapat">×</button></div></div>
+    <div class="sty-bot" id="sty-bot"></div>
+  </div>
+</div>
 <script>
 (function(){
 'use strict';
@@ -646,7 +692,7 @@ var STR={
 };
 var PILL=['#e6d6c3','#efd3c2','#e0d5df','#d6dfd0','#e9e1c9'];
 var DEF_THEME={primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',wa:'#1d8a52',ink:'#23251a'};
-var DEF_LAYOUT={cardMin:210,mobileCols:2,textScale:100,tagScale:100,tagText:100,radius:16,cart:true};
+var DEF_LAYOUT={cardMin:210,mobileCols:2,textScale:100,tagScale:100,tagText:100,radius:16,cart:true,stories:true};
 var DEF_ORDER={kgStep:0.5,kgMin:1,lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[],lateOn:true,lateAfter:'17:00',lateNext:'17:00'};
 var PRESETS=[
  {id:'sedos',name:'Sedoş (zeytin & kiremit)',t:{primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',ink:'#23251a'}},
@@ -801,7 +847,7 @@ function normalize(c){
   c.brand={name:String(b.name||'Sedoş Catering').slice(0,80),wa:String(b.wa||'').replace(/\D/g,'').slice(0,15),ig:handle(b.ig),tt:handle(b.tt),
     currency:String(b.currency||'AZN').slice(0,8),logo:safeImg(b.logo)||'img/logo.jpg',eyebrow:lobj(b.eyebrow),tagline:lobj(b.tagline),bolt:lobj(b.bolt)};
   var th=Object.assign({},DEF_THEME,c.theme||{}); Object.keys(DEF_THEME).forEach(function(k){th[k]=hex(th[k],DEF_THEME[k]);}); c.theme=th;
-  c.layout=Object.assign({},DEF_LAYOUT,c.layout||{}); c.layout.cart=c.layout.cart!==false;
+  c.layout=Object.assign({},DEF_LAYOUT,c.layout||{}); c.layout.cart=c.layout.cart!==false; c.layout.stories=c.layout.stories!==false;
   c.order=fixOrder(c.order);
   c.book=fixBook(c.book);
   c.pay=fixPay(c.pay);
@@ -1186,7 +1232,7 @@ function renderStatic(){
   $('#h-tag').textContent=L(b.tagline); $('#f-tag').textContent=L(b.tagline);
   $('#h-bolt').textContent=L(b.bolt); $('#f-bolt').textContent=L(b.bolt); $('#h-bolt').hidden=!L(b.bolt);
   $('#f-name').textContent=b.name;
-  $('#h-logo').src=IMS(b.logo); $('#f-logo').src=IMS(b.logo); $('#h-logo').alt=b.name;
+  $('#h-logo').src=IMS(b.logo); $('#f-logo').src=IMS(b.logo); $('#h-logo').alt=b.name; storyRing();
   if($('#h-wa')) $('#h-wa').textContent=T('waBtn');
   var ig=b.ig, tt=b.tt;
   $('#h-ig').href=ig?'https://www.instagram.com/'+ig+'/':'#'; $('#f-ig').href=$('#h-ig').href; $('#h-ig').hidden=$('#f-ig').hidden=!ig;
@@ -2121,6 +2167,7 @@ function orderTab(){
    '<p class="note">Saatler 30 dakikalık aralıklarla gösterilir. Erken saatler listede hiç çıkmaz. Müşteri gün ve saat seçmeden siparişi gönderemez.</p>'+
    '<h3 style="margin-top:16px">WhatsApp mesaj dili</h3><p class="note">Müşteri sitede hangi dili seçtiyse WhatsApp\'a giden hazır mesaj (ürün adları dahil) hangi dilde yazılsın?</p>'+
    LANGS.map(function(l){return '<div class="row2" style="align-items:center;margin-bottom:6px"><span style="font-weight:800;font-size:14px">Site '+LN[l]+' ise →</span><select aria-label="Mesaj dili" data-key="msgLang.'+l+'">'+LANGS.map(function(m){return '<option value="'+m+'"'+(cfg.msgLang[l]===m?' selected':'')+'>'+LN[m]+'</option>';}).join('')+'</select></div>';}).join('')+
+   '<h3 style="margin-top:16px">Logo hikâyesi</h3>'+chk('cstory','','layout.stories',cfg.layout.stories,'Logoya dokununca Çok Satanlar hikâye gibi açılsın (Instagram hikâyesi gibi)')+
    '<h3 style="margin-top:16px">Sipariş şekli</h3>'+chk('cc','','layout.cart',cfg.layout.cart,'Sepet ile sipariş al (kapalıysa her ürün doğrudan WhatsApp\'a yönlendirir, teslimat saati sorulmaz)');
 }
 
@@ -2425,7 +2472,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin|cap)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart|stories)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin|cap)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }
@@ -2892,6 +2939,72 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
   else initCaps();
   setTimeout(maybePopup,900);
 }).catch(function(){ $('#menu').innerHTML='<p class="loading">Menü yüklenemedi. Sayfayı yenileyin.</p>'; });
+/* ---- logo hikâyesi: Çok Satanlar, Instagram hikâyesi gibi (Yönetim > Görünüm'den kapatılabilir) ---- */
+var STY={list:[],i:0,t0:0,left:0,dur:5500,raf:0,paused:false};
+function storyCat(){ if(!cfg||!cfg.cats) return null; return cfg.cats.filter(function(c){return c.special==='popular';})[0]; }
+function storyItems(){ if(!cfg||!cfg.layout||!cfg.layout.stories) return []; var pc=storyCat(); if(!pc||pc.hidden) return []; return catItems(pc).filter(function(i){return !i.sold;}); }
+function storyKey(){ return storyItems().map(function(i){return i.id;}).join(','); }
+function storyRing(){
+  var b=$('#h-story'); if(!b) return; var on=storyItems().length>0;
+  b.classList.toggle('on',on); b.tabIndex=on?0:-1;
+  var seen=''; try{seen=localStorage.getItem('sedos-story-seen')||'';}catch(e){} b.classList.toggle('seen',on&&seen===storyKey());
+  var pc=storyCat(); if(pc) b.setAttribute('aria-label',L(pc.name));
+}
+function storyOpen(){
+  STY.list=storyItems(); if(!STY.list.length) return;
+  var pc=storyCat();
+  $('#sty-brand').textContent=cfg.brand.name; $('#sty-cat').textContent=pc?L(pc.name):''; $('#sty-logo').src=IMS(cfg.brand.logo);
+  $('#sty-bars').innerHTML=STY.list.map(function(){return '<i><b></b></i>';}).join('');
+  $('#sty').hidden=false; lockScroll(true); storyShow(0);
+  try{ $('#sty .sty-x').focus({preventScroll:true}); }catch(e){}
+  STY.list.forEach(function(it){ if(it.img){ var im=new Image(); im.src=IMS(it.img); } });
+}
+function storyClose(){
+  var s=$('#sty'); if(s.hidden) return; s.hidden=true; cancelAnimationFrame(STY.raf); lockScroll(false);
+  storyRing(); var b=$('#h-story'); if(b) try{b.focus({preventScroll:true});}catch(e){}
+}
+function storyBot(it){
+  var now=wallNow(), p=effPrice(it,now), bg=it.badge, bt=bg?L(bg.text).trim():'', bc=bg?hex(bg.color,'#c0392b'):'';
+  var d=descLines(it).join(' · ');
+  return '<h2 class="sty-nm">'+esc(L(it.name))+'</h2>'+(d?'<p class="sty-ds">'+esc(d)+'</p>':'')+
+    '<p class="sty-pr">'+esc(p>0?fmt(p):'—')+' <span>/ '+esc(unitLabel(it))+'</span>'+(p<it.price?'<s>'+esc(fmt(it.price))+'</s>':'')+'</p>'+
+    '<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div>';
+}
+function storyShow(n){
+  if(n<0) n=0; if(n>=STY.list.length){ storyClose(); return; }
+  STY.i=n; var it=STY.list[n];
+  $('#sty-media').innerHTML=photoHTML(it,wallNow());
+  $('#sty-bot').innerHTML=storyBot(it);
+  $$('#sty-bars i').forEach(function(x,k){ x.firstChild.style.width=k<n?'100%':'0'; });
+  STY.left=STY.dur; STY.paused=false; STY.t0=performance.now(); cancelAnimationFrame(STY.raf); STY.raf=requestAnimationFrame(storyTick);
+  if(n===STY.list.length-1){ try{localStorage.setItem('sedos-story-seen',storyKey());}catch(e){} }
+}
+function storyTick(t){
+  if($('#sty').hidden) return;
+  if(!STY.paused){ var el=t-STY.t0, f=Math.max(0,Math.min(1,1-(STY.left-el)/STY.dur)); var bar=$$('#sty-bars i')[STY.i]; if(bar) bar.firstChild.style.width=(f*100)+'%';
+    if(el>=STY.left){ storyShow(STY.i+1); return; } }
+  STY.raf=requestAnimationFrame(storyTick);
+}
+function storyPause(on){ if(on&&!STY.paused){ STY.left-=performance.now()-STY.t0; STY.paused=true; } else if(!on&&STY.paused){ STY.t0=performance.now(); STY.paused=false; } }
+(function(){
+  var s=$('#sty'), down=0, y0=0, x0=0, moved=false, hold=0;
+  document.addEventListener('click',function(e){ var b=e.target.closest('#h-story'); if(b&&b.classList.contains('on')) storyOpen(); });
+  s.addEventListener('pointerdown',function(e){ if(e.target.closest('.act,.sty-x')) return; down=Date.now(); y0=e.clientY; x0=e.clientX; moved=false; hold=setTimeout(function(){ storyPause(true); },200); });
+  s.addEventListener('pointermove',function(e){ if(down&&(Math.abs(e.clientY-y0)>12||Math.abs(e.clientX-x0)>12)) moved=true; });
+  s.addEventListener('pointerup',function(e){ if(!down) return; clearTimeout(hold); var held=Date.now()-down, dy=e.clientY-y0, dx=e.clientX-x0; down=0; storyPause(false);
+    if(dy>90&&Math.abs(dy)>Math.abs(dx)){ storyClose(); return; }
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){ storyShow(STY.i+(dx<0?1:-1)); return; }
+    if(held>350||moved) return;
+    var nav=e.target.closest('[data-st]'); if(!nav||nav.getAttribute('data-st')==='close') return;
+    storyShow(STY.i+(nav.getAttribute('data-st')==='next'?1:-1)); });
+  s.addEventListener('pointercancel',function(){ down=0; clearTimeout(hold); storyPause(false); });
+  s.addEventListener('click',function(e){ if(e.target.closest('[data-st="close"]')) storyClose(); });
+  document.addEventListener('keydown',function(e){ if(s.hidden) return;
+    if(e.key==='Escape') storyClose(); else if(e.key==='ArrowRight') storyShow(STY.i+1); else if(e.key==='ArrowLeft') storyShow(STY.i-1); });
+  document.addEventListener('click',function(e){ if(!s.hidden&&e.target.closest('#sty .act [data-act]')){ storyPause(true); setTimeout(function(){ storyPause(false); },1500); } });
+  document.addEventListener('visibilitychange',function(){ if(!s.hidden) storyPause(document.hidden); });
+})();
+storyRing();
 })();
 </script>
 <div id="ctx" class="ctx" hidden role="menu"></div>
