@@ -437,9 +437,12 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .qa .qed{font-weight:800}
 .logobtn{display:block;margin:14px auto 6px;padding:0;border:0;background:none;border-radius:50%;cursor:default;-webkit-tap-highlight-color:transparent}
 .logobtn .logo{display:block;margin:0}
-.logobtn.on{cursor:pointer;padding:4px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
-.logobtn.on .logo{border:4px solid var(--bg,#f4f1ea);box-shadow:0 10px 30px rgba(0,0,0,.16)}
-.logobtn.on.seen{background:#c9c9c9}
+.logobtn{position:relative}
+.logobtn .logo{position:relative;z-index:1;background:var(--bg,#f4f1ea)}
+.logobtn::before{content:'';position:absolute;inset:-8px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .25s}
+.logobtn.on{cursor:pointer}
+.logobtn.on::before{opacity:1}
+.logobtn.on.seen::before{background:#c9c9c9}
 .logobtn.on:active{transform:scale(.97)}
 .logobtn.on:focus-visible{outline:3px solid var(--primary,#1f5135);outline-offset:3px}
 .sty{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -469,7 +472,9 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .sty-pr s{opacity:.6;font-weight:600;margin-left:6px;font-size:14px}
 .sty-bot .act .add{width:100%;min-height:52px;font-size:16.5px}
 .sty-bot .act .step{width:100%;background:#fff;border-radius:999px}
-.sty-nav{position:absolute;top:0;bottom:0;z-index:2;background:none;border:0;padding:0;cursor:pointer}
+.sty-nav{position:absolute;top:0;bottom:0;z-index:2;background:transparent!important;border:0;padding:0;cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;box-shadow:none!important}
+.sty,.sty *{-webkit-tap-highlight-color:transparent}
+.sty-nav:focus,.sty-nav:active{background:transparent!important;outline:none!important}
 .sty-nav.l{left:0;width:33%}.sty-nav.r{right:0;width:67%}
 </style>
 </head>
@@ -483,7 +488,7 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
       <span class="eyebrow" id="h-eyebrow"></span>
       <div class="lang" role="group" aria-label="Dil / Language / Язык" id="langs"></div>
     </div>
-    <button type="button" class="logobtn" id="h-story" aria-label="Çok satanlar"><img class="logo" id="h-logo" src="img/logo.jpg" width="128" height="128" alt=""></button>
+    <button type="button" class="logobtn" id="h-story" aria-label="Çok satanlar"><img class="logo" id="h-logo" src="img/logo.jpg" width="128" height="128" alt="" fetchpriority="high" decoding="async"></button>
     <h1><span class="h1a" id="h-name1"></span><span class="h1b" id="h-name2"></span></h1>
     <p class="tag" id="h-tag"></p>
     <div class="cta">
@@ -624,8 +629,8 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 <div class="sty" id="sty" hidden role="dialog" aria-modal="true" aria-label="Çok satanlar">
   <div class="sty-in" id="sty-in">
     <div id="sty-media"></div>
-    <button class="sty-nav l" type="button" data-st="prev" aria-label="Önceki"></button>
-    <button class="sty-nav r" type="button" data-st="next" aria-label="Sonraki"></button>
+    <button class="sty-nav l" type="button" tabindex="-1" data-st="prev" aria-label="Önceki"></button>
+    <button class="sty-nav r" type="button" tabindex="-1" data-st="next" aria-label="Sonraki"></button>
     <div class="sty-top"><div class="sty-bars" id="sty-bars"></div>
       <div class="sty-hd"><img id="sty-logo" src="img/logo.jpg" alt=""><div><b id="sty-brand"></b><br><small id="sty-cat"></small></div><button class="sty-x" type="button" data-st="close" aria-label="Kapat">×</button></div></div>
     <div class="sty-bot" id="sty-bot"></div>
@@ -907,7 +912,9 @@ function normalize(c){
   if(!(+c.mig>=10)){ if(!c.book.fb.apiKey){ c.book.fb={"apiKey": "AIzaSyBah_cK0pQshQmFxjJL2RPw4z3ZKgn9szg", "authDomain": "sedos-catering.firebaseapp.com", "projectId": "sedos-catering", "appId": "1:210187614609:web:2d8c564d439edf4a51c230"}; } if(!c.book.admin) c.book.admin='sedoscatering@gmail.com'; }
   if(!(+c.mig>=11)){ c.book.len=30; }
   if(!(+c.mig>=12)){ c.items.forEach(function(i){ if(i.id==='cig-kofte'&&!L0(i.badge&&i.badge.text)) i.badge={text:{tr:'🌶️ Acılı',az:'🌶️ Acılı',ru:'🌶️ Острое',en:'🌶️ Spicy'},color:'#c0392b',pos:'tl'}; }); }
-  c.mig=12;
+  c.story=(Array.isArray(c.story)?c.story:[]).filter(function(x,k,a){return typeof x==='string'&&idOk(x)&&a.indexOf(x)===k;}).slice(0,30);
+  if(!(+c.mig>=13)&&!c.story.length){ c.story=c.items.filter(function(i){return i.pop;}).map(function(i){return i.id;}); }
+  c.mig=13;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1962,6 +1969,19 @@ function doSave(){
   .catch(function(err){setStat(err&&err.code==='quota_exceeded'?'Depolama dolu':'Kaydedilemedi');})
   .then(function(){saving=false; if(pending){pending=false; scheduleSave();}});
 }
+function storyAdmin(){
+  var st=cfg.story||[], rows=st.map(function(id,k){ var i=byIdCfg(id); if(!i) return '';
+    var th=i.img?'<img class="pt" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
+    var warn=i.hidden?' · gizli, gösterilmez':i.sold?' · tükendi, gösterilmez':'';
+    return '<div class="prow">'+th+'<div class="pi" style="cursor:default"><b>'+(k+1)+'. '+esc(trName(i.name))+'</b><small>'+esc(fmtNum(i.price))+' '+esc(cfg.brand.currency)+warn+'</small></div>'+
+      '<div class="mv"><button type="button" data-pa="sty-up" data-id="'+esc(id)+'" aria-label="Yukarı"'+(k?'':' disabled')+'>▲</button><button type="button" data-pa="sty-dn" data-id="'+esc(id)+'" aria-label="Aşağı"'+(k<st.length-1?'':' disabled')+'>▼</button>'+
+      '<button type="button" data-pa="sty-rm" data-id="'+esc(id)+'" aria-label="Hikâyeden çıkar" style="color:#b3261e">✕</button></div></div>'; }).join('');
+  var opts=cfg.items.filter(function(i){return st.indexOf(i.id)<0;}).map(function(i){return '<option value="'+esc(i.id)+'">'+esc(trName(i.name))+'</option>';}).join('');
+  return '<p class="note" style="margin-top:8px">Hikâyede görünen yemekler (sırasıyla). Her gün Bakü saatiyle gece yarısı müşteriler için halka yeniden renklenir.</p>'+
+    (rows||'<p class="note">Hikâye boş. Aşağıdan yemek ekle; boşken logoda halka görünmez.</p>')+
+    '<div class="row2" style="align-items:end;margin-top:8px"><div><label>Hikâyeye yemek ekle</label><select id="sty-addsel"><option value="">Yemek seç…</option>'+opts+'</select></div>'+
+    '<div><button class="pbtn ok" type="button" data-pa="sty-add" style="width:100%">+ Ekle</button></div></div>';
+}
 function commit(structural){
   cfg.order=fixOrder(cfg.order);
   cfg.rev=Date.now(); scheduleSave();
@@ -2167,7 +2187,7 @@ function orderTab(){
    '<p class="note">Saatler 30 dakikalık aralıklarla gösterilir. Erken saatler listede hiç çıkmaz. Müşteri gün ve saat seçmeden siparişi gönderemez.</p>'+
    '<h3 style="margin-top:16px">WhatsApp mesaj dili</h3><p class="note">Müşteri sitede hangi dili seçtiyse WhatsApp\'a giden hazır mesaj (ürün adları dahil) hangi dilde yazılsın?</p>'+
    LANGS.map(function(l){return '<div class="row2" style="align-items:center;margin-bottom:6px"><span style="font-weight:800;font-size:14px">Site '+LN[l]+' ise →</span><select aria-label="Mesaj dili" data-key="msgLang.'+l+'">'+LANGS.map(function(m){return '<option value="'+m+'"'+(cfg.msgLang[l]===m?' selected':'')+'>'+LN[m]+'</option>';}).join('')+'</select></div>';}).join('')+
-   '<h3 style="margin-top:16px">Logo hikâyesi</h3>'+chk('cstory','','layout.stories',cfg.layout.stories,'Logoya dokununca Çok Satanlar hikâye gibi açılsın (Instagram hikâyesi gibi)')+
+   '<h3 style="margin-top:16px">Logo hikâyesi</h3>'+chk('cstory','','layout.stories',cfg.layout.stories,'Logoya dokununca hikâye açılsın (Instagram hikâyesi gibi)')+storyAdmin()+
    '<h3 style="margin-top:16px">Sipariş şekli</h3>'+chk('cc','','layout.cart',cfg.layout.cart,'Sepet ile sipariş al (kapalıysa her ürün doğrudan WhatsApp\'a yönlendirir, teslimat saati sorulmaz)');
 }
 
@@ -2680,6 +2700,9 @@ document.addEventListener('click',function(e){
     startEdit('item',{id:uid('i'),cat:(ps.fcat&&ps.fcat!=='pop'&&catById(ps.fcat))?ps.fcat:'',name:{},desc:{},price:0,unit:'kg',unitText:{},badge:{text:{},color:'#c0392b',pos:'tl'},win:{from:'',to:'',until:''},img:'',type:'std',pop:ps.fcat==='pop',sold:false,hidden:false,promoPrice:null,promoId:''},true);
     renderPanel();
   }
+  else if(a==='sty-up'||a==='sty-dn'){ var sk=cfg.story.indexOf(id), sj=sk+(a==='sty-up'?-1:1); if(sk>-1&&sj>=0&&sj<cfg.story.length){ var stt=cfg.story[sk]; cfg.story[sk]=cfg.story[sj]; cfg.story[sj]=stt; commit(true); renderPanel(); } }
+  else if(a==='sty-rm'){ cfg.story=cfg.story.filter(function(x){return x!==id;}); commit(true); renderPanel(); setStat('Hikâyeden çıkarıldı'); }
+  else if(a==='sty-add'){ var sv=$('#sty-addsel')&&$('#sty-addsel').value; if(sv&&cfg.story.indexOf(sv)<0&&cfg.story.length<30){ cfg.story.push(sv); commit(true); renderPanel(); setStat('Hikâyeye eklendi'); } }
   else if(a==='qhide'||a==='qsold'){ var qi=byIdCfg(id); if(qi){ if(a==='qhide') qi.hidden=!qi.hidden; else qi.sold=!qi.sold; commit(true); renderPanel(); setStat(a==='qhide'?(qi.hidden?'Gizlendi':'Gösteriliyor'):(qi.sold?'Tükendi olarak işaretlendi':'Satışa açıldı')); } }
   else if(a==='qstock'){ ps.qst=ps.qst===id?null:id; renderPanel(); setTimeout(function(){var x=$('#qstv'); if(x) x.focus();},30); }
   else if(a==='qstok'||a==='qstclr'){ var si=byIdCfg(id); if(si){ if(a==='qstclr') si.stock=null; else { var sv=parseFloat(String($('#qstv').value).replace(',','.')); if(isNaN(sv)||sv<0){ setStat('Geçerli bir miktar girin'); return; } si.stock=Math.min(9999,Math.round(sv*100)/100); }
@@ -2942,13 +2965,15 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
 /* ---- logo hikâyesi: Çok Satanlar, Instagram hikâyesi gibi (Yönetim > Görünüm'den kapatılabilir) ---- */
 var STY={list:[],i:0,t0:0,left:0,dur:5500,raf:0,paused:false};
 function storyCat(){ if(!cfg||!cfg.cats) return null; return cfg.cats.filter(function(c){return c.special==='popular';})[0]; }
-function storyItems(){ if(!cfg||!cfg.layout||!cfg.layout.stories) return []; var pc=storyCat(); if(!pc||pc.hidden) return []; return catItems(pc).filter(function(i){return !i.sold;}); }
-function storyKey(){ return storyItems().map(function(i){return i.id;}).join(','); }
+function storyItems(){ if(!cfg||!cfg.layout||!cfg.layout.stories||!cfg.story) return []; return cfg.story.map(function(id){return byId[id];}).filter(function(i){return i&&showable(i)&&!i.sold;}); }
+function storyKey(){ return dayKey(dayStart(wallNow()))+'|'+storyItems().map(function(i){return i.id;}).join(','); }
 function storyRing(){
   var b=$('#h-story'); if(!b) return; var on=storyItems().length>0;
   b.classList.toggle('on',on); b.tabIndex=on?0:-1;
   var seen=''; try{seen=localStorage.getItem('sedos-story-seen')||'';}catch(e){} b.classList.toggle('seen',on&&seen===storyKey());
   var pc=storyCat(); if(pc) b.setAttribute('aria-label',L(pc.name));
+  if(on&&!STY.pre){ STY.pre=true; var go=function(){ storyItems().forEach(function(it){ if(it.img){ var im=new Image(); im.decoding='async'; im.src=IMS(it.img); } }); };
+    if(window.requestIdleCallback) requestIdleCallback(go,{timeout:2500}); else setTimeout(go,1200); }
 }
 function storyOpen(){
   STY.list=storyItems(); if(!STY.list.length) return;
@@ -2989,7 +3014,7 @@ function storyPause(on){ if(on&&!STY.paused){ STY.left-=performance.now()-STY.t0
 (function(){
   var s=$('#sty'), down=0, y0=0, x0=0, moved=false, hold=0;
   document.addEventListener('click',function(e){ var b=e.target.closest('#h-story'); if(b&&b.classList.contains('on')) storyOpen(); });
-  s.addEventListener('pointerdown',function(e){ if(e.target.closest('.act,.sty-x')) return; down=Date.now(); y0=e.clientY; x0=e.clientX; moved=false; hold=setTimeout(function(){ storyPause(true); },200); });
+  s.addEventListener('pointerdown',function(e){ if(e.target.closest('.act,.sty-x')) return; if(e.target.closest('.sty-nav')) e.preventDefault(); down=Date.now(); y0=e.clientY; x0=e.clientX; moved=false; hold=setTimeout(function(){ storyPause(true); },200); });
   s.addEventListener('pointermove',function(e){ if(down&&(Math.abs(e.clientY-y0)>12||Math.abs(e.clientX-x0)>12)) moved=true; });
   s.addEventListener('pointerup',function(e){ if(!down) return; clearTimeout(hold); var held=Date.now()-down, dy=e.clientY-y0, dx=e.clientX-x0; down=0; storyPause(false);
     if(dy>90&&Math.abs(dy)>Math.abs(dx)){ storyClose(); return; }

@@ -2412,7 +2412,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 12,
+ "mig": 13,
  "pay": {
   "wa": {
    "on": true
@@ -2460,5 +2460,12 @@
   },
   "cap": 2,
   "admin": "sedoscatering@gmail.com"
- }
+ },
+ "story": [
+  "sarma",
+  "kuru-patlican",
+  "icli-kofte",
+  "girik",
+  "kiymali-gul"
+ ]
 }
