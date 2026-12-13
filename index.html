@@ -429,6 +429,12 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .back{margin-bottom:10px;font-weight:800;color:#232311;text-decoration:underline;padding:6px 0}
 .vok{color:#14532d;font-weight:800;font-size:12.5px}.vbad{color:#b3261e;font-weight:800;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.panel{transition:none}.pm{animation:none}}
+.ctx{position:fixed;z-index:9999;min-width:200px;max-width:300px;background:#fff;border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
+.ctx[hidden]{display:none}
+.ctx button{background:none;border:0;text-align:left;padding:10px 12px;border-radius:8px;font:inherit;font-size:14.5px;font-weight:600;color:#222;cursor:pointer}
+.ctx button:hover,.ctx button:focus{background:#f1f1f1;outline:none}
+.ctx button.bad{color:#b3261e}
+.qa .qed{font-weight:800}
 </style>
 </head>
 <body>
@@ -932,7 +938,7 @@ var PSTR={
    trInfo:"Ödemeyi aşağıdaki hesaba yapın ve açıklamaya sipariş kodunu yazın. Dekontu WhatsApp'tan gönderebilirsiniz.",
    linkInfo:"Önce siparişi WhatsApp ile gönderin, ardından burada çıkan “Şimdi öde” düğmesiyle ödemeyi yapın.",
    payNow:"Şimdi öde",payBtn:"Kartla öde",payWait:"Ödeme sayfası açılıyor…",payErr:"Ödeme sayfası şu an açılamadı. WhatsApp ile sipariş verebilirsiniz.",
-   msgPay:"Ödeme",msgCode:"Sipariş kodu",msgTr:"Havale/transfer yapacağım, dekontu göndereceğim.",
+   msgPay:"Ödeme",msgCode:"Sipariş no",msgTr:"Havale/transfer yapacağım, dekontu göndereceğim.",
    okT:"Ödemeniz alındı ✓",okP:"Teşekkürler! Siparişiniz hazırlanmak üzere kayda alındı. İsterseniz WhatsApp'tan da bize haber verin.",failT:"Ödeme tamamlanmadı",failP:"Kartınızdan çekim yapılmadı. Tekrar deneyebilir ya da WhatsApp ile sipariş verebilirsiniz.",
    waConfirm:"WhatsApp'tan bildir",ok:"Tamam",paidMsg:"Merhaba! Web sitesinden online ödemeli sipariş verdim."},
  az:{payT:"Ödəniş üsulu",wa:"Sifariş təsdiqindən sonra",waS:"Ödəniş məlumatı WhatsApp-da göndəriləcək",cod:"Çatdırılmada ödəniş",codS:"Nağd və ya kart",transfer:"Kartdan karta / bank köçürməsi",transferS:"Hesab məlumatları aşağıdadır",link:"Onlayn kartla ödəniş",linkS:"Ödəniş linki ilə",api:"Kartla dərhal ödə",apiS:"Təhlükəsiz ödəniş səhifəsi",
@@ -940,7 +946,7 @@ var PSTR={
    trInfo:"Ödənişi aşağıdakı hesaba edin və təyinatda sifariş kodunu yazın. Qəbzi WhatsApp-da göndərə bilərsiniz.",
    linkInfo:"Əvvəlcə sifarişi WhatsApp ilə göndərin, sonra burada çıxan “İndi ödə” düyməsi ilə ödəniş edin.",
    payNow:"İndi ödə",payBtn:"Kartla ödə",payWait:"Ödəniş səhifəsi açılır…",payErr:"Ödəniş səhifəsi hazırda açılmadı. WhatsApp ilə sifariş verə bilərsiniz.",
-   msgPay:"Ödəniş",msgCode:"Sifariş kodu",msgTr:"Köçürmə edəcəyəm, qəbzi göndərəcəyəm.",
+   msgPay:"Ödəniş",msgCode:"Sifariş №",msgTr:"Köçürmə edəcəyəm, qəbzi göndərəcəyəm.",
    okT:"Ödənişiniz qəbul edildi ✓",okP:"Təşəkkürlər! Sifarişiniz qeydə alındı. İstəsəniz WhatsApp-da da bizə xəbər verin.",failT:"Ödəniş tamamlanmadı",failP:"Kartınızdan vəsait çıxılmadı. Yenidən cəhd edə və ya WhatsApp ilə sifariş verə bilərsiniz.",
    waConfirm:"WhatsApp-da bildir",ok:"Oldu",paidMsg:"Salam! Saytdan onlayn ödənişli sifariş verdim."},
  ru:{payT:"Способ оплаты",wa:"После подтверждения заказа",waS:"Реквизиты пришлём в WhatsApp",cod:"Оплата при получении",codS:"Наличные или карта",transfer:"Перевод на карту / счёт",transferS:"Реквизиты ниже",link:"Онлайн-оплата картой",linkS:"По ссылке на оплату",api:"Оплатить картой сейчас",apiS:"Защищённая страница оплаты",
@@ -948,7 +954,7 @@ var PSTR={
    trInfo:"Переведите оплату на счёт ниже и укажите код заказа в назначении. Чек можно отправить в WhatsApp.",
    linkInfo:"Сначала отправьте заказ в WhatsApp, затем оплатите кнопкой «Оплатить», которая появится здесь.",
    payNow:"Оплатить",payBtn:"Оплатить картой",payWait:"Открываем страницу оплаты…",payErr:"Страница оплаты сейчас недоступна. Вы можете оформить заказ через WhatsApp.",
-   msgPay:"Оплата",msgCode:"Код заказа",msgTr:"Сделаю перевод и отправлю чек.",
+   msgPay:"Оплата",msgCode:"Заказ №",msgTr:"Сделаю перевод и отправлю чек.",
    okT:"Оплата получена ✓",okP:"Спасибо! Ваш заказ принят. При желании напишите нам и в WhatsApp.",failT:"Оплата не завершена",failP:"Деньги не списаны. Попробуйте ещё раз или оформите заказ через WhatsApp.",
    waConfirm:"Написать в WhatsApp",ok:"Хорошо",paidMsg:"Здравствуйте! Я оформил(а) заказ на сайте с онлайн-оплатой."},
  en:{payT:"Payment method",wa:"After order confirmation",waS:"We'll send payment details on WhatsApp",cod:"Pay on delivery",codS:"Cash or card",transfer:"Bank / card transfer",transferS:"Account details below",link:"Pay online by card",linkS:"Via payment link",api:"Pay by card now",apiS:"Secure payment page",
@@ -956,7 +962,7 @@ var PSTR={
    trInfo:"Transfer the payment to the account below and write the order code in the description. You can send the receipt on WhatsApp.",
    linkInfo:"First send your order on WhatsApp, then pay with the “Pay now” button that appears here.",
    payNow:"Pay now",payBtn:"Pay by card",payWait:"Opening payment page…",payErr:"The payment page can't be opened right now. You can still order on WhatsApp.",
-   msgPay:"Payment",msgCode:"Order code",msgTr:"I'll make a transfer and send the receipt.",
+   msgPay:"Payment",msgCode:"Order no",msgTr:"I'll make a transfer and send the receipt.",
    okT:"Payment received ✓",okP:"Thank you! Your order has been recorded. You can also let us know on WhatsApp.",failT:"Payment not completed",failP:"Your card was not charged. You can try again or order on WhatsApp.",
    waConfirm:"Tell us on WhatsApp",ok:"OK",paidMsg:"Hello! I placed an order with online payment on your website."}
 };
@@ -1336,7 +1342,7 @@ function dlShort(lg){ if(deliv.date==null||deliv.time<0) return ''; lg=lg||lang;
 function orderMsg(){
   var now=wallNow();
   var lines=cartItems().map(function(it){var p=effPrice(it,now); return '• '+LM(it.name)+' — '+qtyLabelM(it,cart[it.id])+' ('+fmt(p*cart[it.id])+')';});
-  var m=[TM('msgHi'),''].concat(lines,['',TM('est')+': '+fmt(total(now))]);
+  var m=[TM('msgHi'),''].concat(lines,['',{tr:'Toplam',az:'Cəmi',ru:'Итого',en:'Total'}[ML()]+': '+fmt(total(now))]);
   if(deliveryValid()) m.push(TM('dlMsg')+': '+dlShort(ML()));
   var nm=custName(), nt=$('#f-note').value.trim().slice(0,500);
   var ph=custPhone();
@@ -1964,7 +1970,7 @@ function itemList(){
     var th=i.img?'<img class="pt" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
     return '<div class="prow" data-s="'+esc(fold(trName(i.name)+' '+L(i.name)+' '+(i.name&&typeof i.name==='object'?Object.keys(i.name).map(function(k){return i.name[k];}).join(' '):'')))+'">'+th+
       '<button class="pi" type="button" data-pa="edititem" data-id="'+esc(i.id)+'"><b>'+esc(trName(i.name))+'</b><small>'+esc(c?trName(c.name):'Kategorisiz')+' · '+esc(fmtNum(ep))+' '+esc(cfg.brand.currency)+(fl.length?' · '+esc(fl.join(', ')):'')+'</small></button>'+
-      '<div class="qa"><button type="button" data-pa="qhide" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.hidden+'">'+(i.hidden?'👁 Göster':'🙈 Gizle')+'</button>'+
+      '<div class="qa"><button type="button" class="qed" data-pa="edititem" data-id="'+esc(i.id)+'">✏️ Düzenle</button><button type="button" data-pa="qhide" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.hidden+'">'+(i.hidden?'👁 Göster':'🙈 Gizle')+'</button>'+
         '<button type="button" data-pa="qsold" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.sold+'">'+(i.sold?'✓ Satışa aç':'⛔ Tükendi')+'</button>'+
         '<button type="button" data-pa="qstock" data-id="'+esc(i.id)+'" aria-pressed="'+(i.stock!=null)+'">📦 '+(i.stock!=null?'Kalan: '+esc(String(i.stock).replace('.',','))+(i.unit==='kg'?' kg':i.unit==='pc'?' adet':''):'Kalan miktar')+'</button></div>'+
         (ps.qst===i.id?'<div class="qst"><input type="text" inputmode="decimal" id="qstv" value="'+(i.stock!=null?esc(String(i.stock).replace('.',',')):'')+'" placeholder="örn. 3"><span>'+(i.unit==='kg'?'kg':i.unit==='pc'?'adet':'paket')+'</span><button class="pbtn ok" type="button" data-pa="qstok" data-id="'+esc(i.id)+'">Kaydet</button><button class="pbtn sec2" type="button" data-pa="qstclr" data-id="'+esc(i.id)+'">Sınırı kaldır</button></div>':'')+
@@ -2179,7 +2185,7 @@ function admWatch(){
 function orderDue(o){ var t=String(o.start||'0000'); var ms=Date.parse(String(o.day||'')+'T'+t.slice(0,2)+':'+t.slice(2,4)+':00+04:00'); return isNaN(ms)?Infinity:ms; }
 function purgeOld(old){ // gönderim zamanından 24 saat sonra sipariş siteden silinir (tablodaki kayıt kalır)
   if(!BK.db) return; var db=BK.db, b=db.batch(), k=0;
-  old.forEach(function(o){ if(o.sync===true) return; b.delete(db.collection('orders').doc(o.id)); k++; });
+  old.forEach(function(o){ if(o.sync===true||((o.status==='approved'||o.status==='done'||o.status==='delivered')&&!o.sheetId)) return; b.delete(db.collection('orders').doc(o.id)); k++; });
   if(!ADM.slotPurged){ ADM.slotPurged=true; var cut=dayKey(dayStart(wallNow())-DAY);
     db.collection('slots').where('day','<',cut).get().then(function(q){ if(q.empty) return; var b2=db.batch(); q.forEach(function(d){b2.delete(d.ref);}); return b2.commit(); }).catch(function(){}); }
   if(k) b.commit().catch(function(){});
@@ -2888,6 +2894,31 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
   else initCaps();
   setTimeout(maybePopup,900);
 }).catch(function(){ $('#menu').innerHTML='<p class="loading">Menü yüklenemedi. Sayfayı yenileyin.</p>'; });
+})();
+</script>
+<div id="ctx" class="ctx" hidden role="menu"></div>
+<script>
+(function(){
+  var m=document.getElementById('ctx'), src=null;
+  function hide(){ m.hidden=true; m.innerHTML=''; src=null; }
+  function label(b){ var t=(b.textContent||'').replace(/\s+/g,' ').trim(); if(b.classList.contains('pi')){ t='✏️ Düzenle'; } return t; }
+  document.addEventListener('contextmenu',function(e){
+    var row=e.target.closest('#panel .prow, #panel .bko'); if(!row||e.target.closest('input,textarea,select')) return;
+    var acts=[].slice.call(row.querySelectorAll('button[data-pa]:not([disabled]), a.pbtn[href]')).filter(function(b){ return b.offsetParent!==null&&!b.closest('.bkmv,.qst'); });
+    var seen={}; acts=acts.filter(function(b){ var k=(b.getAttribute('data-pa')||'')+'|'+(b.getAttribute('data-id')||'')+'|'+(b.getAttribute('data-v')||''); if(!b.getAttribute('data-pa')) k=label(b); if(!label(b)||seen[k]) return false; seen[k]=1; return true; });
+    if(!acts.length) return;
+    e.preventDefault(); src=row; m.innerHTML='';
+    acts.forEach(function(b){ var it=document.createElement('button'); it.type='button'; it.setAttribute('role','menuitem'); it.textContent=label(b);
+      if(/danger/.test(b.className)) it.className='bad';
+      it.addEventListener('click',function(){ hide(); b.click(); }); m.appendChild(it); });
+    m.hidden=false;
+    var w=m.offsetWidth, h=m.offsetHeight, x=Math.min(e.clientX, innerWidth-w-8), y=Math.min(e.clientY, innerHeight-h-8);
+    m.style.left=Math.max(8,x)+'px'; m.style.top=Math.max(8,y)+'px'; try{ m.firstChild.focus(); }catch(x2){}
+  });
+  document.addEventListener('mousedown',function(e){ if(!m.hidden&&!m.contains(e.target)) hide(); },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) hide(); });
+  window.addEventListener('scroll',function(){ if(!m.hidden) hide(); },true);
+  window.addEventListener('resize',hide);
 })();
 </script>
 </body>
