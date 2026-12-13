@@ -914,7 +914,8 @@ function normalize(c){
   if(!(+c.mig>=12)){ c.items.forEach(function(i){ if(i.id==='cig-kofte'&&!L0(i.badge&&i.badge.text)) i.badge={text:{tr:'🌶️ Acılı',az:'🌶️ Acılı',ru:'🌶️ Острое',en:'🌶️ Spicy'},color:'#c0392b',pos:'tl'}; }); }
   c.story=(Array.isArray(c.story)?c.story:[]).filter(function(x,k,a){return typeof x==='string'&&idOk(x)&&a.indexOf(x)===k;}).slice(0,30);
   if(!(+c.mig>=13)&&!c.story.length){ c.story=c.items.filter(function(i){return i.pop;}).map(function(i){return i.id;}); }
-  c.mig=13;
+  if(!(+c.mig>=14)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi.jpg') i.img='img/maras-tepsi-2.jpg'; }); }
+  c.mig=14;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

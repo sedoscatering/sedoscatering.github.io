@@ -257,7 +257,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "img/maras-tepsi.jpg",
+   "img": "img/maras-tepsi-2.jpg",
    "type": "m",
    "pop": false,
    "sold": false,
@@ -2412,7 +2412,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 13,
+ "mig": 14,
  "pay": {
   "wa": {
    "on": true
