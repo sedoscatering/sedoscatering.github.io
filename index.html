@@ -69,6 +69,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes nysw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @media(max-width:520px){.pbi.ny{padding:14px 40px 20px}.nyb:nth-of-type(n+2):not(:nth-last-of-type(1)){}}
 @media(prefers-reduced-motion:reduce){.nysnow,.nyl,.nyb{animation:none}}
+.pm.offer.ny .ofh{position:relative;overflow:hidden;padding-bottom:20px;background:radial-gradient(120% 160% at 30% 0%,#c62832 0%,#9b1621 60%,#7a111a 100%)}
+.pm.offer.ny .ofh>.pbadge,.pm.offer.ny .ofh>h2{position:relative;z-index:2}
+.pm.offer.ny .ofh .pbadge{background:#f3d27a;color:#5a0c12}
+.pm.offer.ny .ofh h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pm.offer.ny .ofh h2::before{content:"🎄 "}
+.pm.offer.ny .ofh .nysnow{opacity:.75}
+.pm.offer.ny .ofh .nysnow.s2{display:none}
+.pm.offer.ny .ofcd .cd span{background:#9b1621}
 .pcta{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--tag);color:var(--on-tag);font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 
 /* ---------- hero ---------- */
@@ -1563,7 +1571,7 @@ function offerCard(it,now){
 }
 function offerBody(p){
   var its=offerItems(p), now=wallNow(), cd=cdHTML(p);
-  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(ptitle(p))+'</h2></div>'+
+  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(ptitle(p))+'</h2>'+(p.ny?'<span class="nysnow" aria-hidden="true"></span><span class="nyl" aria-hidden="true"></span>':'')+'</div>'+
     (p.img?'<div class="ofimg"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'')+
     '<div class="ofo">'+its.map(function(i){return offerCard(i,now);}).join('')+'</div>'+
     '<div class="ofb">'+(cd?'<div class="ofcd"><span>'+esc(T('endsIn'))+'</span>'+cd+'</div>':'')+
@@ -1578,7 +1586,7 @@ function offerGo(id){
 function openPopup(p,preview){
   if(popupOpen) closePopup(true);
   if(offerItems(p).length){
-    $('#pov').innerHTML='<div class="pm offer" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button><div id="ofwrap">'+offerBody(p)+'</div></div>';
+    $('#pov').innerHTML='<div class="pm offer'+(p.ny?' ny':'')+'" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button><div id="ofwrap">'+offerBody(p)+'</div></div>';
     popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement; $('#pov').hidden=false; lockScroll(true);
     var x0=$('#pov .px'); if(x0) x0.focus(); if(!preview) track('view_promo',{id:p.id,name:L(p.title)});
     return;
