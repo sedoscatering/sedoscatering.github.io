@@ -978,7 +978,8 @@ function normalize(c){
   if(!(+c.mig>=17)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.layout='grid'; }); c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.type='std'; }); }
   if(!(+c.mig>=18)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10'){ i.desc=i.id==='yeni-il-5'?{"tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze", "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze", "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок", "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"}:{"tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze", "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze", "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок", "en": "Double portion: 2 Maraş platters + 6 kinds of meze"}; if(i.badge) i.badge.text={"tr": "🎄 Erken fiyat", "az": "🎄 Erkən qiymət", "ru": "🎄 Ранняя цена", "en": "🎄 Early price"}; } }); }
   if(!(+c.mig>=19)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027'&&p.img==='img/kampanya-yeniil-tepsi.jpg') p.img='img/yeniil-vitrin.jpg'; }); }
-  c.mig=19;
+  if(!(+c.mig>=20)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.hidden=true; }); }
+  c.mig=20;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1291,7 +1292,7 @@ function renderPromos(){
   var bar=$('#promobar');
   bar.innerHTML=ps.map(function(p){
     var of=offerItems(p).length>0;
-    return '<div class="pbi"'+(of?' data-popen="'+esc(p.id)+'" role="button" tabindex="0"':'')+'><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(L(p.title))+'</span>'+cdHTML(p)+
+    return '<div class="pbi"'+(of?' data-popen="'+esc(p.id)+'" role="button" tabindex="0"':'')+'><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(ptitle(p))+'</span>'+cdHTML(p)+
       (of?'<span class="pcta">'+esc(L(p.ctaLabel)||T('ctaDef'))+'</span>':ctaHTML(p,'pcta'))+'</div>';
   }).join('');
   bar.hidden=!ps.length;
@@ -1512,9 +1513,10 @@ var popupOpen=null, popFocus=null;
 function dismissed(id){try{return localStorage.getItem('sedos-promo-'+id)==='1';}catch(e){return sessionSeen[id];}}
 var sessionSeen={};
 function markDismissed(id){sessionSeen[id]=true; try{localStorage.setItem('sedos-promo-'+id,'1');}catch(e){}}
+function ptitle(p){ var t=L(p.title); return t.replace(/ ([—–]) ([^—–]{1,22})$/,function(m,d,r){return ' '+d+'\u00a0'+r.replace(/ /g,'\u00a0');}); }
 function offerItems(p){
   if(!p||p.cta!=='cat'||!p.ctaCat) return [];
-  var c=cfg.cats.filter(function(x){return x.id===p.ctaCat&&!x.hidden;})[0]; if(!c) return [];
+  var c=cfg.cats.filter(function(x){return x.id===p.ctaCat;})[0]; if(!c) return [];
   return catItems(c).filter(function(i){return i.full;});
 }
 function refreshOffer(){ if(!popupOpen||!$('#ofwrap')) return; var p=cfg.promos.filter(function(x){return x.id===popupOpen.id;})[0]; if(p) $('#ofwrap').innerHTML=offerBody(p); }
@@ -1533,7 +1535,7 @@ function offerCard(it,now){
 }
 function offerBody(p){
   var its=offerItems(p), now=wallNow(), cd=cdHTML(p);
-  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(L(p.title))+'</h2></div>'+
+  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(ptitle(p))+'</h2></div>'+
     (p.img?'<div class="ofimg"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'')+
     '<div class="ofo">'+its.map(function(i){return offerCard(i,now);}).join('')+'</div>'+
     '<div class="ofb">'+(cd?'<div class="ofcd"><span>'+esc(T('endsIn'))+'</span>'+cd+'</div>':'')+
@@ -1559,7 +1561,7 @@ function openPopup(p,preview){
   var cta=ctaHTML(p,'btn tagbtn');
   $('#pov').innerHTML='<div class="pm'+(img?'':' nohero')+'" role="dialog" aria-modal="true" aria-labelledby="pm-t">'+
     '<button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button>'+img+
-    '<div class="pmb"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(L(p.title))+'</h2>'+(txt?'<div class="ptx">'+txt+'</div>':'')+
+    '<div class="pmb"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(ptitle(p))+'</h2>'+(txt?'<div class="ptx">'+txt+'</div>':'')+
     (cd?'<div class="cdw"><p class="cdl">'+esc(T('endsIn'))+'</p>'+cd+'</div>':'')+
     '<div class="pmc">'+cta+'<button type="button" class="lnk" data-pclose>'+esc(T('browse'))+'</button></div></div></div>';
   popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement;
@@ -1878,7 +1880,7 @@ function goItem(id){
   var it=cfg.items.filter(function(i){return i.id===id;})[0]; if(!it) return;
   closeSearch(); try{$('#sq').blur();}catch(e){}
   var el=document.querySelector('#cat-'+CSS.escape(it.cat)+' [data-item="'+CSS.escape(id)+'"]')||document.querySelector('[data-item="'+CSS.escape(id)+'"]');
-  if(!el) return;
+  if(!el){ var op=livePromos(wallNow()).filter(function(p){return offerItems(p).some(function(i){return i.id===id;});})[0]; if(op) openPopup(op,false); return; }
   var sec=el.closest('[data-cat]'); if(sec) setActive(sec.getAttribute('data-cat'),true);
   var se=document.scrollingElement||document.documentElement, r=el.getBoundingClientRect();
   var y=r.top+se.scrollTop-navH()-Math.max(12,(window.innerHeight-navH()-r.height)/2);

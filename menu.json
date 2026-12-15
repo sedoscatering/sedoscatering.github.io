@@ -50,7 +50,7 @@
   {
    "id": "yeniil",
    "layout": "grid",
-   "hidden": false,
+   "hidden": true,
    "name": {
     "tr": "Yeni Yıl Tepsisi 🎄",
     "az": "Yeni İl Tepsisi 🎄",
@@ -2514,7 +2514,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 19,
+ "mig": 20,
  "pay": {
   "wa": {
    "on": true
