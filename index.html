@@ -38,7 +38,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* ---------- campaign strip ---------- */
 .promobar{background:var(--primary);color:var(--on-primary)}
 @supports (color:color-mix(in srgb,red,blue)){.promobar{background:linear-gradient(100deg,var(--primary),color-mix(in srgb,var(--primary) 70%,var(--tag)))}}
-.pbi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 16px;max-width:1080px;margin:0 auto;text-align:center}
+.pbi{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 16px;max-width:1080px;margin:0 auto;text-align:center}
 .pbi+.pbi{border-top:1px solid rgba(255,255,255,.15)}
 .pbadge{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
 .pbt{font-weight:800;font-size:15.5px;line-height:1.25}
@@ -489,6 +489,16 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .sty,.sty *{-webkit-tap-highlight-color:transparent}
 .sty-nav:focus,.sty-nav:active{background:transparent!important;outline:none!important}
 .sty-nav.l{left:0;width:33%}.sty-nav.r{right:0;width:67%}
+.fullbtn{align-self:flex-start;width:auto;display:inline-flex;align-items:center;gap:4px;margin:2px 0 6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--primary);font:700 13px var(--sans);cursor:pointer}
+.fullbtn:hover{background:color-mix(in srgb,var(--primary) 6%,#fff)}
+.lbx{position:fixed;inset:0;z-index:320;background:rgba(10,10,10,.92);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lbx[hidden]{display:none}
+.lbx-in{max-width:560px;margin:0 auto;padding:56px 10px calc(16px + env(safe-area-inset-bottom))}
+.lbx-in img{display:block;width:100%;height:auto;border-radius:12px}
+.lbx-a{position:sticky;bottom:0;padding:12px 4px 4px;background:linear-gradient(transparent,rgba(10,10,10,.92) 30%)}
+.lbx-a .act .add{width:100%;min-height:52px;font-size:16.5px}
+.lbx-a .act .step{background:#fff;border-radius:999px}
+.lbx-x{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -874,10 +884,18 @@ function normalize(c){
   var tr=(c.track&&typeof c.track==='object')?c.track:{}; c.track={clarity:String(tr.clarity||'').trim(),meta:String(tr.meta||'').trim(),ga:String(tr.ga||'').trim()};
   c.cats=(Array.isArray(c.cats)?c.cats:[]).filter(function(k){return k&&idOk(k.id);}).map(function(k){
     return {id:k.id,special:k.special==='popular'?'popular':undefined,layout:k.layout==='feature'?'feature':'grid',hidden:!!k.hidden,name:lobj(k.name)};});
+  if(!(+c.mig>=16)&&Array.isArray(c.items)){ (function(){   /* Yeni Yıl Tepsisi 2027 kampanyası (taslaklara da eklenir) */
+    var N5={"id": "yeni-il-5", "cat": "yeniil", "name": {"tr": "Yeni Yıl Tepsisi · 5 Kişilik", "az": "Yeni İl Tepsisi · 5 nəfərlik", "ru": "Новогодний поднос · на 5 персон", "en": "New Year Platter · for 5"}, "desc": {"tr": "Maraş Tepsisi\nSarma — 500 g\nKuru patlıcan ve biber dolması — 500 g\nÇiğ köfte — 500 g\nPeynirli sigara böreği — 500 g\nİçli köfte — 10 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nMor lahana turşusu — 500 g\nRenkli peynir topları — 15 adet\nKanepe — 15 adet", "az": "Maraş tepsisi\nSarma — 500 q\nQuru badımcan və bibər dolması — 500 q\nÇiy köftə — 500 q\nPendirli siqara böreyi — 500 q\nİçli köftə — 10 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 500 q\nŞakşuka — 500 q\nMor kələm turşusu — 500 q\nRəngli pendir topları — 15 ədəd\nKanapelər — 15 ədəd", "ru": "Поднос «Мараш»\nСарма — 500 г\nДолма из сушёных баклажанов и перцев — 500 г\nЧиг кёфте — 500 г\nСигара-бёрек с сыром — 500 г\nИчли кёфте — 10 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 500 г\nШакшука — 500 г\nМаринованная красная капуста — 500 г\nЦветные сырные шарики — 15 шт\nКанапе — 15 шт", "en": "Maraş platter\nSarma — 500 g\nDried eggplant & pepper dolma — 500 g\nÇiğ köfte — 500 g\nCheese cigar börek — 500 g\nİçli köfte — 10 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nPickled red cabbage — 500 g\nColorful cheese balls — 15 pcs\nCanapés — 15 pcs"}, "price": 200, "unit": "custom", "unitText": {"tr": "5 kişilik · tepsi + 6 meze", "az": "5 nəfərlik · tepsi + 6 meze", "ru": "на 5 персон · поднос + 6 закусок", "en": "for 5 · platter + 6 meze"}, "badge": {"text": {"tr": "🎄 Erken sipariş fiyatı", "az": "🎄 Erkən sifariş qiyməti", "ru": "🎄 Цена раннего заказа", "en": "🎄 Early-order price"}, "color": "#a8141f", "pos": "tl"}, "win": {"from": "2026-12-30", "to": "2026-12-31", "until": "2026-12-28"}, "stock": null, "img": "img/yeniil-tepsi-5.jpg", "full": "img/yeniil-menu-5.jpg", "type": "m", "pop": false, "sold": false, "hidden": false, "promoPrice": null, "promoId": "", "qMin": 1, "qStep": 1}, N10={"id": "yeni-il-10", "cat": "yeniil", "name": {"tr": "Yeni Yıl Tepsisi · 10 Kişilik", "az": "Yeni İl Tepsisi · 10 nəfərlik", "ru": "Новогодний поднос · на 10 персон", "en": "New Year Platter · for 10"}, "desc": {"tr": "2 kat porsiyon · 2 Maraş Tepsisi\nSarma — 1 kg\nKuru patlıcan ve biber dolması — 1 kg\nÇiğ köfte — 1 kg\nPeynirli sigara böreği — 1 kg\nİçli köfte — 20 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor lahana turşusu — 1 kg\nRenkli peynir topları — 30 adet\nKanepe — 30 adet", "az": "2 qat porsiya · 2 Maraş tepsisi\nSarma — 1 kq\nQuru badımcan və bibər dolması — 1 kq\nÇiy köftə — 1 kq\nPendirli siqara böreyi — 1 kq\nİçli köftə — 20 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 1 kq\nŞakşuka — 1 kq\nMor kələm turşusu — 1 kq\nRəngli pendir topları — 30 ədəd\nKanapelər — 30 ədəd", "ru": "Двойная порция · 2 подноса «Мараш»\nСарма — 1 кг\nДолма из сушёных баклажанов и перцев — 1 кг\nЧиг кёфте — 1 кг\nСигара-бёрек с сыром — 1 кг\nИчли кёфте — 20 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 1 кг\nШакшука — 1 кг\nМаринованная красная капуста — 1 кг\nЦветные сырные шарики — 30 шт\nКанапе — 30 шт", "en": "Double portion · 2 Maraş platters\nSarma — 1 kg\nDried eggplant & pepper dolma — 1 kg\nÇiğ köfte — 1 kg\nCheese cigar börek — 1 kg\nİçli köfte — 20 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nPickled red cabbage — 1 kg\nColorful cheese balls — 30 pcs\nCanapés — 30 pcs"}, "price": 400, "unit": "custom", "unitText": {"tr": "10 kişilik · 2 kat porsiyon", "az": "10 nəfərlik · 2 qat porsiya", "ru": "на 10 персон · двойная порция", "en": "for 10 · double portion"}, "badge": {"text": {"tr": "🎄 Erken sipariş fiyatı", "az": "🎄 Erkən sifariş qiyməti", "ru": "🎄 Цена раннего заказа", "en": "🎄 Early-order price"}, "color": "#a8141f", "pos": "tl"}, "win": {"from": "2026-12-30", "to": "2026-12-31", "until": "2026-12-28"}, "stock": null, "img": "img/yeniil-tepsi-10.jpg", "full": "img/yeniil-menu-10.jpg", "type": "m", "pop": false, "sold": false, "hidden": false, "promoPrice": 350, "promoId": "pyeniil2027", "qMin": 1, "qStep": 1}, P={"id": "pyeniil2027", "active": true, "title": {"tr": "Yeni Yıl Tepsisi 2027 — 200 AZN’den", "az": "Yeni İl Tepsisi 2027 — 200 AZN-dən", "ru": "Новогодний поднос 2027 — от 200 AZN", "en": "New Year Platter 2027 — from 200 AZN"}, "text": {"tr": "Maraş Tepsisi + 6 çeşit meze.\n5 kişilik: 200 AZN · 10 kişilik (2 kat porsiyon): 400 yerine 350 AZN.\nSon sipariş: 28 Aralık · Teslimat: 30–31 Aralık.\nBelli bir tutara kadar Bolt ile teslimat (Bolt ücreti müşteriye ait), üstünü gelip kendiniz alırsınız.", "az": "Maraş tepsisi + 6 çeşid meze.\n5 nəfərlik: 200 AZN · 10 nəfərlik (2 qat porsiya): 400 əvəzinə 350 AZN.\nSon sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.\nMüəyyən həddə qədər Bolt ilə çatdırılma (Bolt ödənişi müştəriyə aiddir), yuxarısı özünüz götürürsünüz.", "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 28 декабря · Доставка 30–31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.", "en": "Maraş platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."}, "img": "img/kampanya-yeniil-tepsi.jpg", "start": "", "end": "2026-12-28T23:59", "banner": true, "popup": true, "cta": "cat", "ctaCat": "yeniil", "ctaLabel": {"tr": "Tepsileri incele", "az": "Tepsilərə bax", "ru": "Смотреть подносы", "en": "See the platters"}};
+    var ix=-1; c.items.forEach(function(i,k){ if(i&&i.id==='yeni-il-seti'){ i.hidden=true; ix=k; } });
+    [N10,N5].forEach(function(n){ if(!c.items.some(function(i){return i&&i.id===n.id;})){ if(ix>-1) c.items.splice(ix+1,0,n); else c.items.unshift(n); } });
+    c.promos=Array.isArray(c.promos)?c.promos:[]; var pi=-1; c.promos.forEach(function(p,k){ if(p&&p.id==='pyeniil2027') pi=k; });
+    if(pi>-1) c.promos[pi]=P; else c.promos.unshift(P);
+    (Array.isArray(c.cats)?c.cats:[]).forEach(function(x){ if(x&&x.id==='yeniil'){ x.name={"tr": "Yeni Yıl Tepsisi 🎄", "az": "Yeni İl Tepsisi 🎄", "ru": "Новогодний поднос 🎄", "en": "New Year Platter 🎄"}; x.hidden=false; } });
+  })(); }
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -931,7 +949,7 @@ function normalize(c){
   if(!(+c.mig>=13)&&!c.story.length){ c.story=c.items.filter(function(i){return i.pop;}).map(function(i){return i.id;}); }
   if(!(+c.mig>=14)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi.jpg') i.img='img/maras-tepsi-2.jpg'; }); }
   if(!(+c.mig>=15)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='pc'&&i.qMin===1&&i.qStep===1){ i.qMin=10; i.qStep=5; } }); }
-  c.mig=15;
+  c.mig=16;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1207,6 +1225,7 @@ function descLines(it){return L(it.desc).split(/\r?\n/).map(function(s){return s
 function cardHTML(it,now){
   var d=descLines(it).join(' · ');
   return '<article class="card'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="cb"><h3>'+esc(L(it.name))+'</h3>'+
+    (it.full?'<button type="button" class="fullbtn" data-full="'+esc(it.id)+'">'+esc({tr:'📋 Tüm içeriği gör',az:'📋 Tam tərkibə bax',ru:'📋 Полный состав',en:'📋 See full menu'}[lang])+'</button>':'')+
     (d?'<p class="dsc">'+esc(d)+'</p>':'')+unitHTML(it,now)+winLine(it)+'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function featureHTML(it,now){
@@ -1215,6 +1234,7 @@ function featureHTML(it,now){
     return '<li style="--c:'+PILL[i%PILL.length]+'">'+esc(nm)+(q?' <b>'+esc(q)+'</b>':'')+'</li>';}).join('');
   return '<article class="feature'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="fb"><h3>'+esc(L(it.name))+'</h3>'+
     unitHTML(it,now)+winLine(it)+(pills?'<p class="inc-h">'+esc(T('inside'))+'</p><ul class="pills">'+pills+'</ul>':'')+
+    (it.full?'<button type="button" class="fullbtn" data-full="'+esc(it.id)+'">'+esc({tr:'📋 Menü görselini büyüt',az:'📋 Menyu şəklini böyüt',ru:'📋 Открыть меню',en:'📋 Open menu image'}[lang])+'</button>':'')+
     '<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function showable(i){return !i.hidden&&i.price>0&&!!L(i.name).trim()&&!(i.win&&i.win.to&&dayStart(wallNow())>dMs(i.win.to));}
@@ -1235,7 +1255,7 @@ function renderMenu(){
 }
 function ctaHTML(p,cls){
   var lbl=L(p.ctaLabel)||T('ctaDef');
-  if(p.cta==='cat'&&p.ctaCat&&$('#cat-'+p.ctaCat)) return '<button type="button" class="'+cls+'" data-pgo="'+esc(p.ctaCat)+'" data-pid="'+esc(p.id)+'">'+esc(lbl)+'</button>';
+  if(p.cta==='cat'&&p.ctaCat&&cfg.cats.some(function(c){return c.id===p.ctaCat&&!c.hidden&&catItems(c).length;})) return '<button type="button" class="'+cls+'" data-pgo="'+esc(p.ctaCat)+'" data-pid="'+esc(p.id)+'">'+esc(lbl)+'</button>';
   if(p.cta==='wa') return '<a class="'+cls+'" data-pid="'+esc(p.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(TM('promoAsk')+LM(p.title)))+'">'+esc(lbl)+'</a>';
   return '';
 }
@@ -1490,6 +1510,21 @@ function maybePopup(){
   var p=livePromos(wallNow()).filter(function(p){return p.popup&&L(p.title)&&!dismissed(p.id);})[0];
   if(p) openPopup(p,false);
 }
+
+/* ---- ürünün tam menü görseli + kampanya şeridinin tamamı tıklanabilir ---- */
+function openFull(it){
+  if(!it||!it.full) return;
+  $('#lbx-in').innerHTML='<img src="'+esc(IMS(it.full))+'" alt="'+esc(L(it.name))+'"><div class="lbx-a"><div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div>';
+  $('#lbx').hidden=false; $('#lbx').scrollTop=0; lockScroll(true); try{$('#lbx .lbx-x').focus({preventScroll:true});}catch(e){}
+}
+function closeFull(){ if($('#lbx').hidden) return; $('#lbx').hidden=true; $('#lbx-in').innerHTML=''; lockScroll(false); }
+document.addEventListener('click',function(e){
+  var f=e.target.closest('[data-full]'); if(f){ openFull(byId[f.getAttribute('data-full')]); return; }
+  if(e.target.closest('[data-lbx-x]')||e.target.id==='lbx'){ closeFull(); return; }
+  var pb=e.target.closest('#promobar .pbi');
+  if(pb&&!e.target.closest('button,a')){ var go=pb.querySelector('[data-pgo],a.pcta'); if(go) go.click(); }
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('#lbx').hidden) closeFull(); });
 
 /* ---- one clock for countdowns, campaign start/end and delivery slots ---- */
 var liveSig='';
@@ -3104,5 +3139,6 @@ storyRing();
   window.addEventListener('resize',hide);
 })();
 </script>
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true"><button type="button" class="lbx-x" data-lbx-x aria-label="Kapat">×</button><div class="lbx-in" id="lbx-in"></div></div>
 </body>
 </html>

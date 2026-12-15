@@ -52,10 +52,10 @@
    "layout": "feature",
    "hidden": false,
    "name": {
-    "tr": "Yılbaşı Seti 🎄",
-    "az": "Yeni İl Seti 🎄",
-    "ru": "Новогодний сет 🎄",
-    "en": "New Year Set 🎄"
+    "tr": "Yeni Yıl Tepsisi 🎄",
+    "az": "Yeni İl Tepsisi 🎄",
+    "ru": "Новогодний поднос 🎄",
+    "en": "New Year Platter 🎄"
    }
   },
   {
@@ -217,6 +217,106 @@
    "hidden": true,
    "promoPrice": null,
    "promoId": ""
+  },
+  {
+   "id": "yeni-il-5",
+   "cat": "yeniil",
+   "name": {
+    "tr": "Yeni Yıl Tepsisi · 5 Kişilik",
+    "az": "Yeni İl Tepsisi · 5 nəfərlik",
+    "ru": "Новогодний поднос · на 5 персон",
+    "en": "New Year Platter · for 5"
+   },
+   "desc": {
+    "tr": "Maraş Tepsisi\nSarma — 500 g\nKuru patlıcan ve biber dolması — 500 g\nÇiğ köfte — 500 g\nPeynirli sigara böreği — 500 g\nİçli köfte — 10 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nMor lahana turşusu — 500 g\nRenkli peynir topları — 15 adet\nKanepe — 15 adet",
+    "az": "Maraş tepsisi\nSarma — 500 q\nQuru badımcan və bibər dolması — 500 q\nÇiy köftə — 500 q\nPendirli siqara böreyi — 500 q\nİçli köftə — 10 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 500 q\nŞakşuka — 500 q\nMor kələm turşusu — 500 q\nRəngli pendir topları — 15 ədəd\nKanapelər — 15 ədəd",
+    "ru": "Поднос «Мараш»\nСарма — 500 г\nДолма из сушёных баклажанов и перцев — 500 г\nЧиг кёфте — 500 г\nСигара-бёрек с сыром — 500 г\nИчли кёфте — 10 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 500 г\nШакшука — 500 г\nМаринованная красная капуста — 500 г\nЦветные сырные шарики — 15 шт\nКанапе — 15 шт",
+    "en": "Maraş platter\nSarma — 500 g\nDried eggplant & pepper dolma — 500 g\nÇiğ köfte — 500 g\nCheese cigar börek — 500 g\nİçli köfte — 10 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nPickled red cabbage — 500 g\nColorful cheese balls — 15 pcs\nCanapés — 15 pcs"
+   },
+   "price": 200,
+   "unit": "custom",
+   "unitText": {
+    "tr": "5 kişilik · tepsi + 6 meze",
+    "az": "5 nəfərlik · tepsi + 6 meze",
+    "ru": "на 5 персон · поднос + 6 закусок",
+    "en": "for 5 · platter + 6 meze"
+   },
+   "badge": {
+    "text": {
+     "tr": "🎄 Erken sipariş fiyatı",
+     "az": "🎄 Erkən sifariş qiyməti",
+     "ru": "🎄 Цена раннего заказа",
+     "en": "🎄 Early-order price"
+    },
+    "color": "#a8141f",
+    "pos": "tl"
+   },
+   "win": {
+    "from": "2026-12-30",
+    "to": "2026-12-31",
+    "until": "2026-12-28"
+   },
+   "stock": null,
+   "img": "img/yeniil-tepsi-5.jpg",
+   "full": "img/yeniil-menu-5.jpg",
+   "type": "m",
+   "pop": false,
+   "sold": false,
+   "hidden": false,
+   "promoPrice": null,
+   "promoId": "",
+   "qMin": 1,
+   "qStep": 1
+  },
+  {
+   "id": "yeni-il-10",
+   "cat": "yeniil",
+   "name": {
+    "tr": "Yeni Yıl Tepsisi · 10 Kişilik",
+    "az": "Yeni İl Tepsisi · 10 nəfərlik",
+    "ru": "Новогодний поднос · на 10 персон",
+    "en": "New Year Platter · for 10"
+   },
+   "desc": {
+    "tr": "2 kat porsiyon · 2 Maraş Tepsisi\nSarma — 1 kg\nKuru patlıcan ve biber dolması — 1 kg\nÇiğ köfte — 1 kg\nPeynirli sigara böreği — 1 kg\nİçli köfte — 20 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor lahana turşusu — 1 kg\nRenkli peynir topları — 30 adet\nKanepe — 30 adet",
+    "az": "2 qat porsiya · 2 Maraş tepsisi\nSarma — 1 kq\nQuru badımcan və bibər dolması — 1 kq\nÇiy köftə — 1 kq\nPendirli siqara böreyi — 1 kq\nİçli köftə — 20 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 1 kq\nŞakşuka — 1 kq\nMor kələm turşusu — 1 kq\nRəngli pendir topları — 30 ədəd\nKanapelər — 30 ədəd",
+    "ru": "Двойная порция · 2 подноса «Мараш»\nСарма — 1 кг\nДолма из сушёных баклажанов и перцев — 1 кг\nЧиг кёфте — 1 кг\nСигара-бёрек с сыром — 1 кг\nИчли кёфте — 20 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 1 кг\nШакшука — 1 кг\nМаринованная красная капуста — 1 кг\nЦветные сырные шарики — 30 шт\nКанапе — 30 шт",
+    "en": "Double portion · 2 Maraş platters\nSarma — 1 kg\nDried eggplant & pepper dolma — 1 kg\nÇiğ köfte — 1 kg\nCheese cigar börek — 1 kg\nİçli köfte — 20 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nPickled red cabbage — 1 kg\nColorful cheese balls — 30 pcs\nCanapés — 30 pcs"
+   },
+   "price": 400,
+   "unit": "custom",
+   "unitText": {
+    "tr": "10 kişilik · 2 kat porsiyon",
+    "az": "10 nəfərlik · 2 qat porsiya",
+    "ru": "на 10 персон · двойная порция",
+    "en": "for 10 · double portion"
+   },
+   "badge": {
+    "text": {
+     "tr": "🎄 Erken sipariş fiyatı",
+     "az": "🎄 Erkən sifariş qiyməti",
+     "ru": "🎄 Цена раннего заказа",
+     "en": "🎄 Early-order price"
+    },
+    "color": "#a8141f",
+    "pos": "tl"
+   },
+   "win": {
+    "from": "2026-12-30",
+    "to": "2026-12-31",
+    "until": "2026-12-28"
+   },
+   "stock": null,
+   "img": "img/yeniil-tepsi-10.jpg",
+   "full": "img/yeniil-menu-10.jpg",
+   "type": "m",
+   "pop": false,
+   "sold": false,
+   "hidden": false,
+   "promoPrice": 350,
+   "promoId": "pyeniil2027",
+   "qMin": 1,
+   "qStep": 1
   },
   {
    "id": "maras",
@@ -2334,20 +2434,20 @@
  "promos": [
   {
    "id": "pyeniil2027",
-   "active": false,
+   "active": true,
    "title": {
-    "tr": "Yılbaşı Seti 2027 — 199 AZN",
-    "az": "Yeni İl Seti 2027 — 199 AZN",
-    "ru": "Новогодний сет 2027 — 199 AZN",
-    "en": "New Year Set 2027 — 199 AZN"
+    "tr": "Yeni Yıl Tepsisi 2027 — 200 AZN’den",
+    "az": "Yeni İl Tepsisi 2027 — 200 AZN-dən",
+    "ru": "Новогодний поднос 2027 — от 200 AZN",
+    "en": "New Year Platter 2027 — from 200 AZN"
    },
    "text": {
-    "tr": "5 kişilik, 12 çeşitli yılbaşı sofrası — erken sipariş fiyatı. Her sete sürpriz hediye!\nSon sipariş: 28 Aralık · Teslimat: 30–31 Aralık.",
-    "az": "5 nəfərlik, 12 çeşidli Yeni İl süfrəsi — erkən sifariş qiyməti. Hər setə sürpriz hədiyyə!\nSon sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.",
-    "ru": "Новогодний стол на 5 персон, 12 блюд — цена при раннем заказе. К каждому сету подарок!\nЗаказ до 28 декабря · Доставка 30–31 декабря.",
-    "en": "A 12-dish New Year spread for 5 — early-order price. A surprise gift with every set!\nOrder by 28 Dec · Delivery 30–31 Dec."
+    "tr": "Maraş Tepsisi + 6 çeşit meze.\n5 kişilik: 200 AZN · 10 kişilik (2 kat porsiyon): 400 yerine 350 AZN.\nSon sipariş: 28 Aralık · Teslimat: 30–31 Aralık.\nBelli bir tutara kadar Bolt ile teslimat (Bolt ücreti müşteriye ait), üstünü gelip kendiniz alırsınız.",
+    "az": "Maraş tepsisi + 6 çeşid meze.\n5 nəfərlik: 200 AZN · 10 nəfərlik (2 qat porsiya): 400 əvəzinə 350 AZN.\nSon sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.\nMüəyyən həddə qədər Bolt ilə çatdırılma (Bolt ödənişi müştəriyə aiddir), yuxarısı özünüz götürürsünüz.",
+    "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 28 декабря · Доставка 30–31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.",
+    "en": "Maraş platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
    },
-   "img": "img/kampanya-yeni-il.jpg",
+   "img": "img/kampanya-yeniil-tepsi.jpg",
    "start": "",
    "end": "2026-12-28T23:59",
    "banner": true,
@@ -2355,10 +2455,10 @@
    "cta": "cat",
    "ctaCat": "yeniil",
    "ctaLabel": {
-    "tr": "Seti incele",
-    "az": "Setə bax",
-    "ru": "Смотреть сет",
-    "en": "See the set"
+    "tr": "Tepsileri incele",
+    "az": "Tepsilərə bax",
+    "ru": "Смотреть подносы",
+    "en": "See the platters"
    }
   },
   {
@@ -2414,7 +2514,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 15,
+ "mig": 16,
  "pay": {
   "wa": {
    "on": true
