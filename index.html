@@ -251,6 +251,18 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .dlf .chev{font-size:24px;color:var(--muted);line-height:1}
 .dlf.set{border-color:var(--add);background:rgba(0,0,0,.015)}
 .dlf.need{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dmo{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 12px;min-height:96px;cursor:pointer;font:inherit;color:var(--ink)}
+.dmo .dmi{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--bg,#f4f1ea)}
+.dmo .dmi img{width:26px;height:26px;border-radius:7px}
+.dmo b{display:block;font-size:14.5px;line-height:1.25}
+.dmo small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.dmo .dmc{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.dmo.on{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent);background:color-mix(in srgb,var(--primary) 5%,#fff)}
+.dmo.on .dmc{border-color:var(--primary);background:var(--primary)}
+.dmo.on .dmc::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.dm.need .dmo{border-color:#b3261e;animation:dmshake .35s}
+@keyframes dmshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .dnote{margin:8px 2px 0;font-size:13px;line-height:1.45;color:var(--muted)}.dnote.dnp{margin:0 18px 6px}
 .dl-err{margin-top:8px;color:#b3261e;font-weight:800;font-size:14px}
 .dl-none{color:var(--muted);font-size:14.5px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:16px}
@@ -547,7 +559,9 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
   <div class="sh-head"><h2 id="sh-t"></h2><button class="x" type="button" data-act="close" id="sh-x">×</button></div>
   <div class="sh-body" id="sh-body">
     <div id="st1">
-    <div class="blk-h first"><h3><span id="dl-t"></span> <span class="req">*</span></h3></div>
+    <div class="blk-h first"><h3><span id="dm-t"></span> <span class="req">*</span></h3></div>
+    <div id="dm-wrap"></div>
+    <div class="blk-h"><h3><span id="dl-t"></span> <span class="req">*</span></h3></div>
     <div id="dl"></div>
     <div class="blk-h"><h3 id="ls-t"></h3></div>
     <div id="sh-list"></div>
@@ -1251,7 +1265,7 @@ function renderStatic(){
   $('#langs').innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('');
   $('#sh-t').textContent=T('cartTitle'); $('#sh-est').textContent=T('est'); $('#send-t').textContent=T('send'); if($('#sheet')) setStep(SHSTEP); if($('#pay')) renderPay();
   $('#sh-fine').textContent=T('fine'); $('#clear-t').textContent=T('clear'); $('#f-nm').placeholder=FSTR[lang].first; $('#f-sn').placeholder=FSTR[lang].last; $('#f-ph').placeholder=FSTR[lang].phone; $('#f-note').placeholder=T('phNote');
-  $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=T('dlTitle'); $('#ls-t').textContent=T('listT'); $('#dlp-t').textContent=T('dlTitle'); $('#dlp-x').setAttribute('aria-label',T('close'));
+  $('#sh-x').setAttribute('aria-label',T('close')); $('#bgo').textContent=T('review'); $('#dl-t').textContent=DLV==='pickup'?DM[lang].pickTitle:T('dlTitle'); $('#dm-t').textContent=DM[lang].t; $('#ls-t').textContent=T('listT'); $('#dlp-t').textContent=T('dlTitle'); $('#dlp-x').setAttribute('aria-label',T('close'));
 }
 function renderBar(){
   var n=count(), on=cfg.layout.cart&&n>0;
@@ -1338,6 +1352,7 @@ var dlpOpen=false, dlpFocus=null;
 var CAL_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg>';
 function renderDelivery(){
   var box=$('#dl'); if(!box||$('#sheet').hidden) return;
+  $('#dm-wrap').innerHTML=dmHTML(); $('#dl-t').textContent=DLV==='pickup'?DM[lang].pickTitle:T('dlTitle');
   var k=syncDeliv(); lastEarliest=k.e;
   if(deliv.date==null){box.innerHTML='<p class="dl-none">'+esc(T('noSlots'))+'</p>'; if(dlpOpen) closeDlp(); return;}
   var set=deliv.time>=0, need=dlNeed&&!set;
@@ -1347,7 +1362,7 @@ function renderDelivery(){
         :'<b class="dlph">'+esc(T('dlTap'))+'</b><small>'+esc(T('tz'))+'</small>')+
     '</span><span class="chev" aria-hidden="true">›</span></button>';
   if(need) h+='<p class="dl-err" role="alert">'+esc(T('needTime'))+'</p>';
-  h+='<p class="dnote">🛵 '+esc(DNOTE[lang])+'</p>';
+  h+=DLV==='pickup'?'<p class="dnote">🏠 '+esc(DM[lang].pickNote)+'</p>':'<p class="dnote">🛵 '+esc(DNOTE[lang])+'</p>';
   box.innerHTML=h;
   if(dlpOpen) renderDlp(true);
 }
@@ -1364,7 +1379,7 @@ function renderDlp(keepScroll){
     h+='<button type="button" data-dl="day" data-v="'+d+'" aria-pressed="'+(d===deliv.date)+'" aria-label="'+esc(fDay(d))+'">'+
       '<small>'+esc(fWd(wd))+'</small><b>'+new Date(d).getUTCDate()+'</b><i>'+esc(shortMon(d))+'</i></button>';
   }
-  h+='</div><p class="dnote dnp">🛵 '+esc(DNOTE[lang])+'</p><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
+  h+='</div><p class="dnote dnp">'+(DLV==='pickup'?'🏠 '+esc(DM[lang].pickNote):'🛵 '+esc(DNOTE[lang]))+'</p><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
   h+=slotsFor(deliv.date,R,e,today).map(function(v){ var tk=isTaken(deliv.date,v);
     return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(isBlocked(deliv.date,v)?BSTR[lang].full:BSTR[lang].fullN)+'</small>':'')+'</button>';}).join('');
   h+='</div>';
@@ -1394,7 +1409,8 @@ function orderMsg(){
   var now=wallNow();
   var lines=cartItems().map(function(it){var p=effPrice(it,now); return '• '+LM(it.name)+' — '+qtyLabelM(it,cart[it.id])+' ('+fmt(p*cart[it.id])+')';});
   var m=[TM('msgHi'),''].concat(lines,['',{tr:'Toplam',az:'Cəmi',ru:'Итого',en:'Total'}[ML()]+': '+fmt(total(now))]);
-  if(deliveryValid()) m.push(TM('dlMsg')+': '+dlShort(ML()));
+  if(DLV) m.push(DM[ML()].msg+': '+dmMsg(ML()));
+  if(deliveryValid()) m.push((DLV==='pickup'?DM[ML()].pickTitle:TM('dlMsg'))+': '+dlShort(ML()));
   var nm=custName(), nt=$('#f-note').value.trim().slice(0,500);
   var ph=custPhone();
   if(nm) m.push('',TM('msgName')+': '+nm); if(ph) m.push({tr:'Telefon',az:'Telefon',ru:'Телефон',en:'Phone'}[ML()]+': '+ph); if(nt) m.push(TM('msgNote')+': '+nt);
@@ -1543,7 +1559,7 @@ var SHSTEP=1;
 function setStep(n){
   SHSTEP=n; var sh=$('#sheet'); if(!sh) return; sh.setAttribute('data-step',n);
   var t=STEPT[lang]; $('#stnext-t').textContent=t.next; $('#stback-t').textContent=t.back; $('#st2-t').textContent=t.info;
-  if(n===2){ $('#stsum').innerHTML='<b>'+esc(t.when)+':</b> '+esc(dlShort(lang))+'<br><b>'+esc(t.tot)+':</b> '+esc(fmt(total(wallNow()))); }
+  if(n===2){ $('#stsum').innerHTML='<b>'+esc(DM[lang].msg)+':</b> '+esc(dmMsg(lang))+'<br><b>'+esc(DLV==='pickup'?DM[lang].pickTitle:t.when)+':</b> '+esc(dlShort(lang))+'<br><b>'+esc(t.tot)+':</b> '+esc(fmt(total(wallNow()))); }
   var b=$('#sh-body'); if(b) b.scrollTop=0;
 }
 var FSTR={tr:{first:'Adınız *',last:'Soyadınız *',phone:'Telefon numaranız *',need:'Lütfen adınızı, soyadınızı ve telefon numaranızı yazın.'},
@@ -1559,6 +1575,21 @@ var W2={tr:{okP:"Onayımızı bekliyor. WhatsApp'ta açılan mesajı göndermeyi
  en:{okP:"Awaiting our confirmation. Don't forget to send the message that opened in WhatsApp.",again:"Open WhatsApp again",taken:"That time filled up while you were sending, so the order wasn't saved. Please pick another time and send again.",net:"We couldn't save the order in our system. If your WhatsApp message reached us, that's fine — we'll get back to you.",retry:"Try again"}};
 function bookedMsg(){var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); return msg;}
 function finishOrder(){ cart={}; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
+var DM={tr:{t:'Teslimat şekli',bolt:'Bolt ile gönderilsin',boltS:'Kurye ücreti alıcıya aittir',pick:'Gelip kendim alacağım',pickS:'Hazır olunca gelip alırsınız',need:'Lütfen teslimat şeklini seçin.',msg:'Teslimat',mBolt:'Bolt ile gönderilsin',mPick:'Gelip kendim alacağım',pickNote:'Seçtiğiniz saatte siparişiniz hazır olur, gelip alabilirsiniz. Adresimizi WhatsApp’tan paylaşırız.',pickTitle:'Teslim alma zamanı'},
+ az:{t:'Çatdırılma üsulu',bolt:'Bolt ilə göndərilsin',boltS:'Kuryer haqqı alıcıya aiddir',pick:'Özüm gəlib götürəcəyəm',pickS:'Hazır olanda gəlib götürürsünüz',need:'Zəhmət olmasa çatdırılma üsulunu seçin.',msg:'Çatdırılma',mBolt:'Bolt ilə göndərilsin',mPick:'Özüm gəlib götürəcəyəm',pickNote:'Seçdiyiniz saatda sifarişiniz hazır olur, gəlib götürə bilərsiniz. Ünvanımızı WhatsApp-da paylaşarıq.',pickTitle:'Götürmə vaxtı'},
+ ru:{t:'Способ получения',bolt:'Доставка через Bolt',boltS:'Доставку оплачивает получатель',pick:'Заберу сам',pickS:'Заберёте, когда будет готово',need:'Пожалуйста, выберите способ получения.',msg:'Получение',mBolt:'Доставка через Bolt',mPick:'Заберу сам',pickNote:'К выбранному времени заказ будет готов, и вы сможете его забрать. Адрес пришлём в WhatsApp.',pickTitle:'Время получения'},
+ en:{t:'Delivery method',bolt:'Send with Bolt',boltS:'Courier fee paid by the recipient',pick:'I’ll pick it up',pickS:'Collect it when it’s ready',need:'Please choose a delivery method.',msg:'Delivery',mBolt:'Send with Bolt',mPick:'I’ll pick it up',pickNote:'Your order will be ready at the time you choose and you can pick it up. We’ll share our address on WhatsApp.',pickTitle:'Pickup time'}};
+var DLV=''; try{ DLV=localStorage.getItem('sedos-dlv')||''; if(DLV!=='bolt'&&DLV!=='pickup') DLV=''; }catch(e){}
+var dmNeed=false;
+function dmHTML(){
+  var d=DM[lang];
+  function b(v,ic,t,sm){ return '<button type="button" class="dmo'+(DLV===v?' on':'')+'" data-dm="'+v+'" aria-pressed="'+(DLV===v)+'"><span class="dmi" aria-hidden="true">'+ic+'</span><span class="dmt"><b>'+esc(t)+'</b><small>'+esc(sm)+'</small></span><span class="dmc" aria-hidden="true"></span></button>'; }
+  return '<div class="dm'+(dmNeed&&!DLV?' need':'')+'" role="group" aria-label="'+esc(d.t)+'">'+b('bolt','<img src="img/bolt.png" alt="">',d.bolt,d.boltS)+b('pickup','🏠',d.pick,d.pickS)+'</div>'+
+    (dmNeed&&!DLV?'<p class="dl-err" role="alert">'+esc(d.need)+'</p>':'');
+}
+function dmMsg(lg){ var d=DM[lg||lang]; return DLV==='bolt'?d.mBolt:DLV==='pickup'?d.mPick:''; }
+function dmOwner(){ return DLV==='bolt'?'🛵 Bolt ile gönderilsin':DLV==='pickup'?'🏠 Gelip kendisi alacak':''; }
+function dmOk(){ if(DLV) return true; dmNeed=true; setStep(1); renderDelivery(); var x=$('#dm-wrap'); if(x&&x.scrollIntoView) x.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
 var DNOTE={tr:'Seçtiğiniz saatte siparişiniz mutfağımızda hazır olur ve Bolt ile yola çıkar. Bolt kaynaklı 30–60 dk gecikme olabilir; siparişinizi buna göre planlayın.',
  az:'Seçdiyiniz saatda sifarişiniz mətbəximizdə hazır olur və Bolt ilə yola düşür. Bolt səbəbindən 30–60 dəq gecikmə ola bilər; sifarişinizi buna uyğun planlayın.',
  ru:'В выбранное время заказ будет готов на нашей кухне и отправлен через Bolt. Из-за Bolt возможна задержка 30–60 минут — учитывайте это при заказе.',
@@ -1627,7 +1658,7 @@ function placeOrder(go){
     BK.mine=sid;
     b.set(db.collection('slots').doc(sid),{day:dayKey(day),start:sid.split('_')[1],state:'open',n:n0+1,last:oref.id});
     b.set(oref,{code:code(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp(),day:dayKey(day),start:sid.split('_')[1],end:sid.split('_')[1],slotId:sid,
-      name:custName(),phone:custPhone(),note:$('#f-note').value.trim().slice(0,500),lang:lang,items:items.slice(0,80),
+      name:custName(),phone:custPhone(),note:((dmOwner()?dmOwner()+($('#f-note').value.trim()?' · ':''):'')+$('#f-note').value.trim()).slice(0,500),lang:lang,items:items.slice(0,80),
       total:Math.round(total(now)*100)/100,currency:String(cfg.brand.currency||'').slice(0,8),pay:String(curPay()).slice(0,12)});
     var w=b.commit();
     var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},go?7000:12000);});
@@ -1774,14 +1805,18 @@ function goCat(id){
 /* ---- customer events ---- */
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-act="st1"]')){ setStep(1); return; }
+  var dmb=e.target.closest('[data-dm]');
+  if(dmb){ DLV=dmb.getAttribute('data-dm'); dmNeed=false; try{localStorage.setItem('sedos-dlv',DLV);}catch(x){} renderDelivery(); syncLinks(); return; }
   if(e.target.closest('[data-act="st2"]')){
     if(!count()) return;
+    if(!dmOk()) return;
     if(!deliveryValid()){ dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks(); var dd=$('#dl'); if(dd&&dd.scrollIntoView) dd.scrollIntoView({block:'center',behavior:'smooth'}); openDlp(); return; }
     setStep(2); setTimeout(function(){ var f=$('#f-nm'); if(f&&!f.value) try{f.focus({preventScroll:true});}catch(x){} },60); return;
   }
   var send=e.target.closest('#send');
   if(send){
     if(!count()){e.preventDefault(); return;}
+    if(!DLV){ e.preventDefault(); dmOk(); return; }
     if(!deliveryValid()){
       e.preventDefault(); setStep(1); dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks();
       var d=$('#dl'); if(d&&d.scrollIntoView) d.scrollIntoView({block:'center',behavior:'smooth'});
