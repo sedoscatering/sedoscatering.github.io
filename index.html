@@ -2366,7 +2366,9 @@ function admAction(a,t){
   if(a==='bk-view'){ ADM.view=v; ADM.move=null; renderPanel(); return true; }
   if(a==='bk-day'){ ADM.day=+v; renderPanel(); return true; }
   if(a==='bk-ok'&&o){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:'approved',sync:true}); return b.commit(); },'Kabul edildi ✓'); return true; }
-  if(a==='bk-dl'&&o){ admDo(function(){ return db.collection('orders').doc(o.id).update({status:o.status==='delivered'?'approved':'delivered',sync:true}); },o.status==='delivered'?'Teslim geri alındı':'Teslim edildi ✓'); return true; }
+  if(a==='bk-dl'&&o){ var und=o.status==='delivered';
+    if(!und&&!confirm(o.name+' · '+oWhen(o)+'\nTeslim edildi olarak işaretlensin mi?')) return true;
+    admDo(function(){ return db.collection('orders').doc(o.id).update({status:und?'approved':'delivered',sync:true,undo:und}); },und?'Teslim geri alındı':'Teslim edildi ✓'); return true; }
   if(a==='bk-no'&&o){ arm(t,o.status==='pending'?'Reddedilsin mi? Tekrar dokunun':'İptal edilsin mi? Tekrar dokunun',function(){ admDo(function(){ var b=db.batch(); b.update(db.collection('orders').doc(o.id),{status:o.status==='pending'?'rejected':'cancelled',sync:true}); slotAdj(b,o.slotId,o.day,o.start,-1); return b.commit(); },o.status==='pending'?'Reddedildi':'İptal edildi'); }); return true; }
   if(a==='bk-move'&&o){ ADM.move=ADM.move&&ADM.move.id===o.id?null:{id:o.id,day:kToMs(o.day),m:null}; renderPanel(); return true; }
   if(a==='bk-mday'){ if(ADM.move){ADM.move.day=+v; ADM.move.m=null;} renderPanel(); return true; }
