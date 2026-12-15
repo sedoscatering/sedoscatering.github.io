@@ -143,6 +143,7 @@ h1{font-family:var(--serif);color:var(--primary);font-weight:600;line-height:.95
 .step button{width:42px;height:38px;border-radius:10px;font-size:22px;font-weight:800;color:var(--add);line-height:1}
 .step button:hover{background:rgba(0,0,0,.06)}
 .qty.kg{max-width:84px;font-size:15.5px}
+.qty[readonly]{cursor:default;caret-color:transparent;-webkit-user-select:none;user-select:none;pointer-events:none}
 .qty{width:100%;min-width:0;max-width:60px;text-align:center;font:800 17px var(--sans);color:var(--ink);border:0;background:transparent;-moz-appearance:textfield}
 
 .feature{display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius)*1.25);overflow:hidden;margin-bottom:16px;box-shadow:0 1px 2px rgba(30,30,20,.04),0 16px 36px -24px rgba(30,30,20,.35)}
@@ -876,7 +877,7 @@ function normalize(c){
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),type:i.type==='m'?'m':'std',
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -929,7 +930,8 @@ function normalize(c){
   c.story=(Array.isArray(c.story)?c.story:[]).filter(function(x,k,a){return typeof x==='string'&&idOk(x)&&a.indexOf(x)===k;}).slice(0,30);
   if(!(+c.mig>=13)&&!c.story.length){ c.story=c.items.filter(function(i){return i.pop;}).map(function(i){return i.id;}); }
   if(!(+c.mig>=14)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi.jpg') i.img='img/maras-tepsi-2.jpg'; }); }
-  c.mig=14;
+  if(!(+c.mig>=15)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='pc'&&i.qMin===1&&i.qStep===1){ i.qMin=10; i.qStep=5; } }); }
+  c.mig=15;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1165,18 +1167,18 @@ function qNum(q,lg){var t=String(Math.round(q*100)/100); return (lg||lang)==='en
 function normQ(it,q){
   q=+q; if(!(q>0)) return 0;
   if(it.stock!=null&&q>it.stock) q=it.stock;
-  if(!isKg(it)) return Math.min(99,Math.max(0,Math.round(q)));
+  if(!isKg(it)){ var pm=it.qMin||1, ps=it.qStep||1; q=Math.round(q); if(q<pm) q=pm; q=pm+Math.round((q-pm)/ps)*ps; if(it.stock!=null&&q>it.stock) q=Math.floor(it.stock); return Math.min(99,Math.max(0,q)); }
   var st=cfg.order.kgStep, mn=cfg.order.kgMin; q=Math.round(q/st)*st; if(q<mn) q=mn;
   return Math.min(99,Math.round(q*100)/100);
 }
 function stepQ(it,q,dir){
   if(dir>0&&it.stock!=null&&q>=it.stock) return q;
-  if(!isKg(it)) return q+dir;
+  if(!isKg(it)){ var pm=it.qMin||1, ps=it.qStep||1; if(dir>0) return q>0?q+ps:pm; return q-ps<pm?0:q-ps; }
   var st=cfg.order.kgStep, mn=cfg.order.kgMin;
   if(dir>0) return q>0?q+st:mn;
   return q-st<mn-1e-9?0:q-st;
 }
-function qtyInput(it,q){return '<input class="qty'+(isKg(it)?' kg':'')+'" type="text" inputmode="'+(isKg(it)?'decimal':'numeric')+'" maxlength="'+(isKg(it)?8:2)+'" value="'+esc(isKg(it)?qNum(q)+' '+T('unitKg'):String(q))+'" data-qty="'+esc(it.id)+'" aria-label="'+esc(T('qty'))+'">';}
+function qtyInput(it,q){return '<input class="qty kg" type="text" readonly tabindex="-1" inputmode="none" value="'+esc(isKg(it)?qNum(q)+' '+T('unitKg'):it.unit==='pc'?q+' '+T('unitPc'):q+' '+{tr:'paket',az:'paket',ru:'уп.',en:'pack'}[lang])+'" data-qty="'+esc(it.id)+'" aria-label="'+esc(T('qty'))+'">';}
 function cartItems(){return cfg.items.filter(function(it){return cart[it.id]>0;});}
 function total(now){return cartItems().reduce(function(s,it){return s+effPrice(it,now)*cart[it.id];},0);}
 function count(){return cartItems().length;}
@@ -2095,6 +2097,9 @@ function itemEditor(){
    '<div class="row2"><div><label>Fiyat ('+esc(cfg.brand.currency)+')</label><input type="number" inputmode="decimal" step="0.5" min="0" '+a+' data-key="price" data-type="num" value="'+esc(i.price)+'"></div>'+
    '<div><label>Birim</label><select '+a+' data-key="unit" data-pa-rerender="1"><option value="kg"'+(i.unit==='kg'?' selected':'')+'>1 kg</option><option value="pc"'+(i.unit==='pc'?' selected':'')+'>1 adet</option><option value="custom"'+(i.unit==='custom'?' selected':'')+'>Özel yazı</option></select></div></div>'+
    (i.unit==='custom'?'<label>Birim yazısı — fiyat bu miktar için (ör. 10 adet · 500 g · 1 tepsi)</label>'+langFields(a,i.unitText,'unitText'):'')+
+   (i.unit!=='kg'?'<div class="row2"><div><label>Müşteri en az kaç '+(i.unit==='pc'?'adet':'paket')+' alabilir</label><select '+a+' data-key="qMin" data-type="num">'+[1,2,3,5,10,15,20].map(function(v){return '<option value="'+v+'"'+(i.qMin===v?' selected':'')+'>'+v+'</option>';}).join('')+'</select></div>'+
+     '<div><label>+ / − ile artış</label><select '+a+' data-key="qStep" data-type="num">'+[1,2,5,10].map(function(v){return '<option value="'+v+'"'+(i.qStep===v?' selected':'')+'>'+v+'</option>';}).join('')+'</select></div></div>':
+     '<p class="note" style="margin-top:4px">Kilo ürünlerinde müşteri '+String(cfg.order.kgMin).replace('.',',')+' kg ile başlar, '+String(cfg.order.kgStep).replace('.',',')+' kg artırır (Sipariş sekmesinden değişir).</p>')+
    '<label>Kategori</label><select '+a+' data-key="cat"><option value=""'+(i.cat?'':' selected')+'>— Seçin —</option>'+catOpts+'</select>'+
    chk('c1',a,'pop',i.pop,'★ Çok satanlar bölümünde de göster')+
    chk('c2',a,'sold',i.sold,'Tükendi (sepete eklenemez)')+
@@ -2530,7 +2535,7 @@ function arm(btn,text,fn){
   var old=btn.textContent; btn.textContent=text;
   armed={key:key,btn:btn,old:old,t:setTimeout(function(){try{btn.textContent=old;}catch(e){} armed=null;},5000)};
 }
-var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart|stories)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin|cap)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
+var SAFE_KEY=/^(name|desc|unitText|title|text|ctaLabel|badge\.text)\.(tr|az|ru|en)$|^badge\.(color|pos)$|^win\.(from|to|until)$|^stock$|^(price|unit|cat|pop|sold|hidden|promoPrice|promoId|layout|active|start|end|popup|banner|cta|ctaCat|qMin|qStep)$|^theme\.(primary|tag|add|accent|bg|card|wa|ink)$|^layout\.(cardMin|mobileCols|textScale|tagScale|tagText|radius|cart|stories)$|^order\.(kgStep|kgMin|lateOn|lateAfter|lateNext|lead|open|close|maxDays)$|^brand\.(name|wa|currency|ig|tt)$|^brand\.(eyebrow|tagline|bolt)\.(tr|az|ru|en)$|^track\.(clarity|meta|ga)$|^msgLang\.(tr|az|ru|en)$|^book\.(on|start|end|len|minDays|admin|cap)$|^pay\.(wa|cod|transfer|link|api)\.on$|^pay\.transfer\.(bank|holder|iban|card)$|^pay\.link\.(provider|url)$|^pay\.api\.(provider|endpoint)$|^pay\.transfer\.note\.(tr|az|ru|en)$/;
 function setPath(o,key,val){var p=key.split('.'); for(var i=0;i<p.length-1;i++){if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]];} o[p[p.length-1]]=val;}
 function openPanel(){ if(!isAdmin) return; if(popupOpen) closePopup(true); $('#panel').classList.add('open'); document.body.classList.add('panel-open'); $('#gear').hidden=true; renderPanel(); }
 function closePanel(){ $('#panel').classList.remove('open'); document.body.classList.remove('panel-open'); $('#gear').hidden=!isAdmin; }

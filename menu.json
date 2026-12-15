@@ -641,7 +641,9 @@
    "sold": false,
    "hidden": false,
    "promoPrice": null,
-   "promoId": ""
+   "promoId": "",
+   "qMin": 10,
+   "qStep": 5
   },
   {
    "id": "girik",
@@ -2412,7 +2414,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 14,
+ "mig": 15,
  "pay": {
   "wa": {
    "on": true
