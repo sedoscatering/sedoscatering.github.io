@@ -500,25 +500,30 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .lbx-a .act .add{width:100%;min-height:52px;font-size:16.5px}
 .lbx-a .act .step{background:#fff;border-radius:999px}
 .lbx-x{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
-.pm.offer{display:flex;flex-direction:column;overflow:hidden;max-width:440px}
+.pm.offer{display:flex;flex-direction:column;overflow:hidden;max-width:460px}
 .pm.offer #ofwrap{display:flex;flex-direction:column;min-height:0;flex:1}
-.ofh{padding:16px 60px 10px 18px;text-align:left}
-.ofh h2{font-size:22px;margin-top:6px}
-.oft{display:flex;gap:8px;margin-top:10px}
-.oft button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
-.oft button b{font-size:14.5px}
-.oft button span{font-size:13px;font-weight:800;color:var(--primary)}
-.oft button span s{color:var(--muted);font-weight:600;margin-right:2px}
-.oft button[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
-.oft button[aria-selected="true"] span,.oft button[aria-selected="true"] span s{color:var(--on-primary)}
-.ofimg{flex:1;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f7efe2;padding:0 10px}
-.ofimg img{display:block;width:100%;height:auto;border-radius:10px}
-.ofb{padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--card)}
-.ofcd{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ofcd .cd span{min-width:40px;padding:5px 4px;font-size:15px;border-radius:9px}
-.ofb .act .add{width:100%;min-height:52px;font-size:16.5px}
-.ofl{display:flex;justify-content:space-between;margin-top:8px}
-.ofl .lnk{font-size:14px}
+.ofh{padding:14px 58px 8px 16px;text-align:left;flex:none}
+.ofh h2{font-size:21px;margin-top:5px}
+.ofimg{position:relative;flex:0 1 calc(min(460px,100vw - 32px)*.6225);min-height:90px;background:#f8ebda}
+.ofimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ofo{display:flex;gap:8px;padding:10px 12px 4px;flex:none}
+.ofc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 8px 6px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.ofc b{font-size:16px;color:var(--ink)}
+.ofc small{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.2}
+.ofp{font-size:19px;font-weight:800;color:var(--primary);margin:2px 0 6px}
+.ofp s{font-size:13.5px;color:var(--muted);font-weight:600}
+.ofgo{width:100%;min-height:44px;padding:8px 6px;border:0;border-radius:999px;background:var(--tag);color:var(--on-tag);font:inherit;font-weight:800;font-size:14px;line-height:1.15;cursor:pointer}
+.ofgo:active{transform:scale(.97)}
+.ofc .act{width:100%}.ofc .act .add{width:100%}
+.ofd{min-height:34px;font-size:13.5px;font-weight:700;color:var(--primary);text-decoration:underline}
+.ofin{font-style:normal;font-size:12px;font-weight:700;color:#1d7a3a}
+.ofb{padding:6px 14px 10px;flex:none;display:flex;flex-direction:column;align-items:center}
+.ofcd{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ofcd .cd span{min-width:38px;padding:4px 3px;font-size:14px;border-radius:8px}
+.ofl{min-height:36px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:underline}
+.lbx-a .ofgo{min-height:52px;font-size:16.5px}
+.ofp{white-space:nowrap}
+@media(max-width:390px){.ofh h2{font-size:18px}.ofp{font-size:16.5px}.ofp s{font-size:12px}.ofgo{font-size:13px;white-space:nowrap;padding:8px 4px}.ofc{padding:9px 6px 5px}.ofo{padding:8px 10px 2px}}
 .pbi[data-popen]:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 </head>
@@ -972,7 +977,8 @@ function normalize(c){
   if(!(+c.mig>=15)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='pc'&&i.qMin===1&&i.qStep===1){ i.qMin=10; i.qStep=5; } }); }
   if(!(+c.mig>=17)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.layout='grid'; }); c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.type='std'; }); }
   if(!(+c.mig>=18)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10'){ i.desc=i.id==='yeni-il-5'?{"tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze", "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze", "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок", "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"}:{"tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze", "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze", "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок", "en": "Double portion: 2 Maraş platters + 6 kinds of meze"}; if(i.badge) i.badge.text={"tr": "🎄 Erken fiyat", "az": "🎄 Erkən qiymət", "ru": "🎄 Ранняя цена", "en": "🎄 Early price"}; } }); }
-  c.mig=18;
+  if(!(+c.mig>=19)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027'&&p.img==='img/kampanya-yeniil-tepsi.jpg') p.img='img/yeniil-vitrin.jpg'; }); }
+  c.mig=19;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1474,7 +1480,7 @@ function setQty(id,q){
   var it=byId[id]; if(!it||blocked(it)||!showable(it)) return;
   var prev=cart[id]||0;
   q=normQ(it,q); if(q>0) cart[id]=q; else delete cart[id];
-  saveCart(); refreshCard(id); renderBar();
+  saveCart(); refreshCard(id); renderBar(); refreshOffer();
   if(q>prev) track('add_to_cart',{id:id,name:L(it.name),value:effPrice(it)*(q-prev)});
   if(!$('#sheet').hidden){renderSheet(); if(!count()) closeSheet();}
   syncLinks();
@@ -1511,18 +1517,33 @@ function offerItems(p){
   var c=cfg.cats.filter(function(x){return x.id===p.ctaCat&&!x.hidden;})[0]; if(!c) return [];
   return catItems(c).filter(function(i){return i.full;});
 }
-var OFSEL={};
+function refreshOffer(){ if(!popupOpen||!$('#ofwrap')) return; var p=cfg.promos.filter(function(x){return x.id===popupOpen.id;})[0]; if(p) $('#ofwrap').innerHTML=offerBody(p); }
+var OFS={go:{tr:'Hemen sipariş ver',az:'İndi sifariş ver',ru:'Заказать сейчас',en:'Order now'},
+  det:{tr:'Detaylar',az:'Ətraflı',ru:'Подробнее',en:'Details'},
+  inc:{tr:'Sepette',az:'Səbətdə',ru:'В корзине',en:'In cart'}};
 function offerTab(it){ var n=L(it.name), k=n.lastIndexOf(' · '); return k>0?n.slice(k+3):n; }
+function offerSub(it){ var u=L(it.unitText), k=u.indexOf(' · '); return k>0?u.slice(k+3):''; }
+function offerCard(it,now){
+  var pr=effPrice(it,now), q=cart[it.id]||0, off=!cfg.layout.cart||blocked(it);
+  return '<div class="ofc" data-ofc="'+esc(it.id)+'"><b>'+esc(offerTab(it))+'</b>'+(offerSub(it)?'<small>'+esc(offerSub(it))+'</small>':'')+
+    '<span class="ofp">'+(pr<it.price?'<s>'+esc(fmt(it.price))+'</s> ':'')+esc(fmt(pr))+'</span>'+
+    (off?'<div class="act">'+actHTML(it)+'</div>':'<button type="button" class="ofgo" data-ofgo="'+esc(it.id)+'">'+esc(OFS.go[lang])+'</button>')+
+    '<button type="button" class="lnk ofd" data-full="'+esc(it.id)+'">'+esc(OFS.det[lang])+' ›</button>'+
+    (q?'<em class="ofin">✓ '+esc(OFS.inc[lang])+': '+esc(q+' '+{tr:'paket',az:'paket',ru:'уп.',en:'pack'}[lang])+'</em>':'')+'</div>';
+}
 function offerBody(p){
-  var its=offerItems(p), now=wallNow(), sel=its.filter(function(i){return i.id===OFSEL[p.id];})[0]||its[0]; OFSEL[p.id]=sel.id;
-  var tabs=its.length>1?'<div class="oft" role="tablist">'+its.map(function(i){ var pr=effPrice(i,now);
-    return '<button type="button" role="tab" data-oftab="'+esc(i.id)+'" data-pid="'+esc(p.id)+'" aria-selected="'+(i===sel)+'"><b>'+esc(offerTab(i))+'</b><span>'+(pr<i.price?'<s>'+esc(fmt(i.price))+'</s> ':'')+esc(fmt(pr))+'</span></button>'; }).join('')+'</div>':'';
-  var cd=cdHTML(p);
-  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(L(p.title))+'</h2>'+tabs+'</div>'+
-    '<div class="ofimg"><img src="'+esc(IMS(sel.full))+'" alt="'+esc(L(sel.name))+'"></div>'+
+  var its=offerItems(p), now=wallNow(), cd=cdHTML(p);
+  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(L(p.title))+'</h2></div>'+
+    (p.img?'<div class="ofimg"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'')+
+    '<div class="ofo">'+its.map(function(i){return offerCard(i,now);}).join('')+'</div>'+
     '<div class="ofb">'+(cd?'<div class="ofcd"><span>'+esc(T('endsIn'))+'</span>'+cd+'</div>':'')+
-    '<div class="act" data-for="'+esc(sel.id)+'">'+actHTML(sel)+'</div>'+
-    '<div class="ofl"><button type="button" class="lnk" data-ofcart>'+esc({tr:'Sepete git',az:'Səbətə keç',ru:'Перейти в корзину',en:'Go to cart'}[lang])+' →</button><button type="button" class="lnk" data-pclose>'+esc(T('browse'))+'</button></div></div>';
+    '<button type="button" class="lnk ofl" data-pclose>'+esc(T('browse'))+'</button></div>';
+}
+function offerGo(id){
+  var it=byId[id]; if(!it||blocked(it)) return;
+  if(!cart[id]) setQty(id,stepQ(it,0,1));
+  if(!cart[id]) return;
+  closeFull(); closePopup(true); openSheet();
 }
 function openPopup(p,preview){
   if(popupOpen) closePopup(true);
@@ -1561,7 +1582,7 @@ function maybePopup(){
 /* ---- ürünün tam menü görseli + kampanya şeridinin tamamı tıklanabilir ---- */
 function openFull(it){
   if(!it||!it.full) return;
-  $('#lbx-in').innerHTML='<img src="'+esc(IMS(it.full))+'" alt="'+esc(L(it.name))+'"><div class="lbx-a"><div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div>';
+  $('#lbx-in').innerHTML='<img src="'+esc(IMS(it.full))+'" alt="'+esc(L(it.name))+'"><div class="lbx-a">'+(cfg.layout.cart&&!blocked(it)?'<button type="button" class="ofgo" data-ofgo="'+esc(it.id)+'">'+esc(OFS.go[lang])+'</button>':'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div>')+'</div>';
   $('#lbx').hidden=false; $('#lbx').scrollTop=0; lockScroll(true); try{$('#lbx .lbx-x').focus({preventScroll:true});}catch(e){}
 }
 function closeFull(){ if($('#lbx').hidden) return; $('#lbx').hidden=true; $('#lbx-in').innerHTML=''; lockScroll(false); }
@@ -1570,9 +1591,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-lbx-x]')||e.target.id==='lbx'){ closeFull(); return; }
   var po=e.target.closest('[data-popen]');
   if(po){ var pp=livePromos(wallNow()).filter(function(x){return x.id===po.getAttribute('data-popen');})[0]; if(pp){ track('select_promo',{id:pp.id}); openPopup(pp,false); } return; }
-  var ot=e.target.closest('[data-oftab]');
-  if(ot&&popupOpen){ OFSEL[ot.getAttribute('data-pid')]=ot.getAttribute('data-oftab'); var p2=cfg.promos.filter(function(x){return x.id===ot.getAttribute('data-pid');})[0]; if(p2){ $('#ofwrap').innerHTML=offerBody(p2); var oi=$('#pov .ofimg'); if(oi) oi.scrollTop=0; } return; }
-  if(e.target.closest('[data-ofcart]')){ closePopup(true); if(count()) openSheet(); return; }
+  var og=e.target.closest('[data-ofgo]'); if(og){ offerGo(og.getAttribute('data-ofgo')); return; }
   var pb=e.target.closest('#promobar .pbi');
   if(pb&&!e.target.closest('button,a')){ var go=pb.querySelector('[data-pgo],a.pcta'); if(go) go.click(); }
 });

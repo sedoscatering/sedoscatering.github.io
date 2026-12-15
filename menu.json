@@ -2447,7 +2447,7 @@
     "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 28 декабря · Доставка 30–31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.",
     "en": "Maraş platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
    },
-   "img": "img/kampanya-yeniil-tepsi.jpg",
+   "img": "img/yeniil-vitrin.jpg",
    "start": "",
    "end": "2026-12-28T23:59",
    "banner": true,
@@ -2514,7 +2514,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 18,
+ "mig": 19,
  "pay": {
   "wa": {
    "on": true
