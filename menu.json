@@ -49,7 +49,7 @@
  "cats": [
   {
    "id": "yeniil",
-   "layout": "feature",
+   "layout": "grid",
    "hidden": false,
    "name": {
     "tr": "Yeni Yıl Tepsisi 🎄",
@@ -228,10 +228,10 @@
     "en": "New Year Platter · for 5"
    },
    "desc": {
-    "tr": "Maraş Tepsisi\nSarma — 500 g\nKuru patlıcan ve biber dolması — 500 g\nÇiğ köfte — 500 g\nPeynirli sigara böreği — 500 g\nİçli köfte — 10 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nMor lahana turşusu — 500 g\nRenkli peynir topları — 15 adet\nKanepe — 15 adet",
-    "az": "Maraş tepsisi\nSarma — 500 q\nQuru badımcan və bibər dolması — 500 q\nÇiy köftə — 500 q\nPendirli siqara böreyi — 500 q\nİçli köftə — 10 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 500 q\nŞakşuka — 500 q\nMor kələm turşusu — 500 q\nRəngli pendir topları — 15 ədəd\nKanapelər — 15 ədəd",
-    "ru": "Поднос «Мараш»\nСарма — 500 г\nДолма из сушёных баклажанов и перцев — 500 г\nЧиг кёфте — 500 г\nСигара-бёрек с сыром — 500 г\nИчли кёфте — 10 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 500 г\nШакшука — 500 г\nМаринованная красная капуста — 500 г\nЦветные сырные шарики — 15 шт\nКанапе — 15 шт",
-    "en": "Maraş platter\nSarma — 500 g\nDried eggplant & pepper dolma — 500 g\nÇiğ köfte — 500 g\nCheese cigar börek — 500 g\nİçli köfte — 10 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 500 g\nŞakşuka — 500 g\nPickled red cabbage — 500 g\nColorful cheese balls — 15 pcs\nCanapés — 15 pcs"
+    "tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze",
+    "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze",
+    "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок",
+    "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"
    },
    "price": 200,
    "unit": "custom",
@@ -243,10 +243,10 @@
    },
    "badge": {
     "text": {
-     "tr": "🎄 Erken sipariş fiyatı",
-     "az": "🎄 Erkən sifariş qiyməti",
-     "ru": "🎄 Цена раннего заказа",
-     "en": "🎄 Early-order price"
+     "tr": "🎄 Erken fiyat",
+     "az": "🎄 Erkən qiymət",
+     "ru": "🎄 Ранняя цена",
+     "en": "🎄 Early price"
     },
     "color": "#a8141f",
     "pos": "tl"
@@ -259,7 +259,7 @@
    "stock": null,
    "img": "img/yeniil-tepsi-5.jpg",
    "full": "img/yeniil-menu-5.jpg",
-   "type": "m",
+   "type": "std",
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -278,10 +278,10 @@
     "en": "New Year Platter · for 10"
    },
    "desc": {
-    "tr": "2 kat porsiyon · 2 Maraş Tepsisi\nSarma — 1 kg\nKuru patlıcan ve biber dolması — 1 kg\nÇiğ köfte — 1 kg\nPeynirli sigara böreği — 1 kg\nİçli köfte — 20 adet\n+ 6 çeşit meze\nMimoza salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor lahana turşusu — 1 kg\nRenkli peynir topları — 30 adet\nKanepe — 30 adet",
-    "az": "2 qat porsiya · 2 Maraş tepsisi\nSarma — 1 kq\nQuru badımcan və bibər dolması — 1 kq\nÇiy köftə — 1 kq\nPendirli siqara böreyi — 1 kq\nİçli köftə — 20 ədəd\n+ 6 çeşid meze\nMimoza salatı — 1 kq\nHaydari — 1 kq\nŞakşuka — 1 kq\nMor kələm turşusu — 1 kq\nRəngli pendir topları — 30 ədəd\nKanapelər — 30 ədəd",
-    "ru": "Двойная порция · 2 подноса «Мараш»\nСарма — 1 кг\nДолма из сушёных баклажанов и перцев — 1 кг\nЧиг кёфте — 1 кг\nСигара-бёрек с сыром — 1 кг\nИчли кёфте — 20 шт\n+ 6 видов закусок\nСалат «Мимоза» — 1 кг\nХайдари — 1 кг\nШакшука — 1 кг\nМаринованная красная капуста — 1 кг\nЦветные сырные шарики — 30 шт\nКанапе — 30 шт",
-    "en": "Double portion · 2 Maraş platters\nSarma — 1 kg\nDried eggplant & pepper dolma — 1 kg\nÇiğ köfte — 1 kg\nCheese cigar börek — 1 kg\nİçli köfte — 20 pcs\n+ 6 kinds of meze\nMimosa salad — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nPickled red cabbage — 1 kg\nColorful cheese balls — 30 pcs\nCanapés — 30 pcs"
+    "tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze",
+    "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze",
+    "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок",
+    "en": "Double portion: 2 Maraş platters + 6 kinds of meze"
    },
    "price": 400,
    "unit": "custom",
@@ -293,10 +293,10 @@
    },
    "badge": {
     "text": {
-     "tr": "🎄 Erken sipariş fiyatı",
-     "az": "🎄 Erkən sifariş qiyməti",
-     "ru": "🎄 Цена раннего заказа",
-     "en": "🎄 Early-order price"
+     "tr": "🎄 Erken fiyat",
+     "az": "🎄 Erkən qiymət",
+     "ru": "🎄 Ранняя цена",
+     "en": "🎄 Early price"
     },
     "color": "#a8141f",
     "pos": "tl"
@@ -309,7 +309,7 @@
    "stock": null,
    "img": "img/yeniil-tepsi-10.jpg",
    "full": "img/yeniil-menu-10.jpg",
-   "type": "m",
+   "type": "std",
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -2514,7 +2514,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 16,
+ "mig": 18,
  "pay": {
   "wa": {
    "on": true

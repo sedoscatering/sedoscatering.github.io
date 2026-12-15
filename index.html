@@ -128,6 +128,7 @@ h1{font-family:var(--serif);color:var(--primary);font-weight:600;line-height:.95
 .bdg{position:absolute;z-index:2;max-width:62%;padding:.42em .8em;border-radius:999px;font-weight:800;font-size:max(11px,5.2cqw);line-height:1.1;letter-spacing:.01em;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph.m .bdg{font-size:max(12px,4cqw)}
 .bdg.tl{left:4%;top:4%}.bdg.tl.low{top:calc(4% + max(12px,6.4cqw)*2)}
+.ph:not(.m) .bdg.tl.low{top:auto;bottom:4%}
 .bdg.tr{right:4%;top:3%;max-width:48%}.ph.m .bdg.tr{top:auto;bottom:4%}
 .bdg.bl{left:4%;bottom:4%}.bdg.br{right:4%;bottom:4%}
 .cb{display:flex;flex-direction:column;flex:1;padding:12px}
@@ -499,6 +500,26 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .lbx-a .act .add{width:100%;min-height:52px;font-size:16.5px}
 .lbx-a .act .step{background:#fff;border-radius:999px}
 .lbx-x{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.pm.offer{display:flex;flex-direction:column;overflow:hidden;max-width:440px}
+.pm.offer #ofwrap{display:flex;flex-direction:column;min-height:0;flex:1}
+.ofh{padding:16px 60px 10px 18px;text-align:left}
+.ofh h2{font-size:22px;margin-top:6px}
+.oft{display:flex;gap:8px;margin-top:10px}
+.oft button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.oft button b{font-size:14.5px}
+.oft button span{font-size:13px;font-weight:800;color:var(--primary)}
+.oft button span s{color:var(--muted);font-weight:600;margin-right:2px}
+.oft button[aria-selected="true"]{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+.oft button[aria-selected="true"] span,.oft button[aria-selected="true"] span s{color:var(--on-primary)}
+.ofimg{flex:1;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f7efe2;padding:0 10px}
+.ofimg img{display:block;width:100%;height:auto;border-radius:10px}
+.ofb{padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--card)}
+.ofcd{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ofcd .cd span{min-width:40px;padding:5px 4px;font-size:15px;border-radius:9px}
+.ofb .act .add{width:100%;min-height:52px;font-size:16.5px}
+.ofl{display:flex;justify-content:space-between;margin-top:8px}
+.ofl .lnk{font-size:14px}
+.pbi[data-popen]:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -949,7 +970,9 @@ function normalize(c){
   if(!(+c.mig>=13)&&!c.story.length){ c.story=c.items.filter(function(i){return i.pop;}).map(function(i){return i.id;}); }
   if(!(+c.mig>=14)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi.jpg') i.img='img/maras-tepsi-2.jpg'; }); }
   if(!(+c.mig>=15)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='pc'&&i.qMin===1&&i.qStep===1){ i.qMin=10; i.qStep=5; } }); }
-  c.mig=16;
+  if(!(+c.mig>=17)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.layout='grid'; }); c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.type='std'; }); }
+  if(!(+c.mig>=18)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10'){ i.desc=i.id==='yeni-il-5'?{"tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze", "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze", "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок", "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"}:{"tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze", "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze", "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок", "en": "Double portion: 2 Maraş platters + 6 kinds of meze"}; if(i.badge) i.badge.text={"tr": "🎄 Erken fiyat", "az": "🎄 Erkən qiymət", "ru": "🎄 Ранняя цена", "en": "🎄 Early price"}; } }); }
+  c.mig=18;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1217,7 +1240,7 @@ function photoHTML(it,now){
     :'<div class="phold"><span>'+esc((L(it.name)||'?').charAt(0).toUpperCase())+'</span></div>';
   var bg=it.badge, bt=bg?L(bg.text).trim():'', bc=bg?hex(bg.color,'#c0392b'):'';
   var bd=bt?'<span class="bdg '+bg.pos+(off>0&&bg.pos==='tl'?' low':'')+'" style="background:'+bc+';color:'+onColor(bc)+'">'+esc(bt)+'</span>':'';
-  var sk=it.stock>0&&!it.sold?'<span class="stk '+(bg&&bt&&bg.pos==='bl'?'br':'bl')+'">'+esc(stockText(it))+'</span>':'';
+  var sk=it.stock>0&&!it.sold?'<span class="stk '+(bg&&bt&&(bg.pos==='bl'||(bg.pos==='tl'&&off>0&&it.type!=='m'))?'br':'bl')+'">'+esc(stockText(it))+'</span>':'';
   return '<div class="ph'+(it.type==='m'?' m':'')+'">'+inner+(off>0?'<span class="off">−'+off+'%</span>':'')+'<span class="pr">'+esc(p>0?fmt(p):'—')+'</span>'+bd+sk+'</div>';
 }
 function unitHTML(it,now){var p=effPrice(it,now); return '<p class="unit">'+esc(unitLabel(it))+(p<it.price?'<span class="was">'+esc(fmt(it.price))+'</span>':'')+'</p>';}
@@ -1225,7 +1248,6 @@ function descLines(it){return L(it.desc).split(/\r?\n/).map(function(s){return s
 function cardHTML(it,now){
   var d=descLines(it).join(' · ');
   return '<article class="card'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="cb"><h3>'+esc(L(it.name))+'</h3>'+
-    (it.full?'<button type="button" class="fullbtn" data-full="'+esc(it.id)+'">'+esc({tr:'📋 Tüm içeriği gör',az:'📋 Tam tərkibə bax',ru:'📋 Полный состав',en:'📋 See full menu'}[lang])+'</button>':'')+
     (d?'<p class="dsc">'+esc(d)+'</p>':'')+unitHTML(it,now)+winLine(it)+'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function featureHTML(it,now){
@@ -1234,7 +1256,6 @@ function featureHTML(it,now){
     return '<li style="--c:'+PILL[i%PILL.length]+'">'+esc(nm)+(q?' <b>'+esc(q)+'</b>':'')+'</li>';}).join('');
   return '<article class="feature'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="fb"><h3>'+esc(L(it.name))+'</h3>'+
     unitHTML(it,now)+winLine(it)+(pills?'<p class="inc-h">'+esc(T('inside'))+'</p><ul class="pills">'+pills+'</ul>':'')+
-    (it.full?'<button type="button" class="fullbtn" data-full="'+esc(it.id)+'">'+esc({tr:'📋 Menü görselini büyüt',az:'📋 Menyu şəklini böyüt',ru:'📋 Открыть меню',en:'📋 Open menu image'}[lang])+'</button>':'')+
     '<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function showable(i){return !i.hidden&&i.price>0&&!!L(i.name).trim()&&!(i.win&&i.win.to&&dayStart(wallNow())>dMs(i.win.to));}
@@ -1263,7 +1284,9 @@ function renderPromos(){
   var now=wallNow(), ps=livePromos(now).filter(function(p){return p.banner&&L(p.title);});
   var bar=$('#promobar');
   bar.innerHTML=ps.map(function(p){
-    return '<div class="pbi"><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(L(p.title))+'</span>'+cdHTML(p)+ctaHTML(p,'pcta')+'</div>';
+    var of=offerItems(p).length>0;
+    return '<div class="pbi"'+(of?' data-popen="'+esc(p.id)+'" role="button" tabindex="0"':'')+'><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(L(p.title))+'</span>'+cdHTML(p)+
+      (of?'<span class="pcta">'+esc(L(p.ctaLabel)||T('ctaDef'))+'</span>':ctaHTML(p,'pcta'))+'</div>';
   }).join('');
   bar.hidden=!ps.length;
 }
@@ -1483,8 +1506,32 @@ var popupOpen=null, popFocus=null;
 function dismissed(id){try{return localStorage.getItem('sedos-promo-'+id)==='1';}catch(e){return sessionSeen[id];}}
 var sessionSeen={};
 function markDismissed(id){sessionSeen[id]=true; try{localStorage.setItem('sedos-promo-'+id,'1');}catch(e){}}
+function offerItems(p){
+  if(!p||p.cta!=='cat'||!p.ctaCat) return [];
+  var c=cfg.cats.filter(function(x){return x.id===p.ctaCat&&!x.hidden;})[0]; if(!c) return [];
+  return catItems(c).filter(function(i){return i.full;});
+}
+var OFSEL={};
+function offerTab(it){ var n=L(it.name), k=n.lastIndexOf(' · '); return k>0?n.slice(k+3):n; }
+function offerBody(p){
+  var its=offerItems(p), now=wallNow(), sel=its.filter(function(i){return i.id===OFSEL[p.id];})[0]||its[0]; OFSEL[p.id]=sel.id;
+  var tabs=its.length>1?'<div class="oft" role="tablist">'+its.map(function(i){ var pr=effPrice(i,now);
+    return '<button type="button" role="tab" data-oftab="'+esc(i.id)+'" data-pid="'+esc(p.id)+'" aria-selected="'+(i===sel)+'"><b>'+esc(offerTab(i))+'</b><span>'+(pr<i.price?'<s>'+esc(fmt(i.price))+'</s> ':'')+esc(fmt(pr))+'</span></button>'; }).join('')+'</div>':'';
+  var cd=cdHTML(p);
+  return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(L(p.title))+'</h2>'+tabs+'</div>'+
+    '<div class="ofimg"><img src="'+esc(IMS(sel.full))+'" alt="'+esc(L(sel.name))+'"></div>'+
+    '<div class="ofb">'+(cd?'<div class="ofcd"><span>'+esc(T('endsIn'))+'</span>'+cd+'</div>':'')+
+    '<div class="act" data-for="'+esc(sel.id)+'">'+actHTML(sel)+'</div>'+
+    '<div class="ofl"><button type="button" class="lnk" data-ofcart>'+esc({tr:'Sepete git',az:'Səbətə keç',ru:'Перейти в корзину',en:'Go to cart'}[lang])+' →</button><button type="button" class="lnk" data-pclose>'+esc(T('browse'))+'</button></div></div>';
+}
 function openPopup(p,preview){
   if(popupOpen) closePopup(true);
+  if(offerItems(p).length){
+    $('#pov').innerHTML='<div class="pm offer" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button><div id="ofwrap">'+offerBody(p)+'</div></div>';
+    popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement; $('#pov').hidden=false; lockScroll(true);
+    var x0=$('#pov .px'); if(x0) x0.focus(); if(!preview) track('view_promo',{id:p.id,name:L(p.title)});
+    return;
+  }
   var img=p.img?'<div class="pimgw"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'';
   var txt=L(p.text).split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean).map(function(s){return '<p>'+esc(s)+'</p>';}).join('');
   var cd=cdHTML(p);
@@ -1521,10 +1568,15 @@ function closeFull(){ if($('#lbx').hidden) return; $('#lbx').hidden=true; $('#lb
 document.addEventListener('click',function(e){
   var f=e.target.closest('[data-full]'); if(f){ openFull(byId[f.getAttribute('data-full')]); return; }
   if(e.target.closest('[data-lbx-x]')||e.target.id==='lbx'){ closeFull(); return; }
+  var po=e.target.closest('[data-popen]');
+  if(po){ var pp=livePromos(wallNow()).filter(function(x){return x.id===po.getAttribute('data-popen');})[0]; if(pp){ track('select_promo',{id:pp.id}); openPopup(pp,false); } return; }
+  var ot=e.target.closest('[data-oftab]');
+  if(ot&&popupOpen){ OFSEL[ot.getAttribute('data-pid')]=ot.getAttribute('data-oftab'); var p2=cfg.promos.filter(function(x){return x.id===ot.getAttribute('data-pid');})[0]; if(p2){ $('#ofwrap').innerHTML=offerBody(p2); var oi=$('#pov .ofimg'); if(oi) oi.scrollTop=0; } return; }
+  if(e.target.closest('[data-ofcart]')){ closePopup(true); if(count()) openSheet(); return; }
   var pb=e.target.closest('#promobar .pbi');
   if(pb&&!e.target.closest('button,a')){ var go=pb.querySelector('[data-pgo],a.pcta'); if(go) go.click(); }
 });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('#lbx').hidden) closeFull(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('#lbx').hidden) closeFull(); var po=e.target.closest&&e.target.closest('[data-popen]'); if(po&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); po.click(); } });
 
 /* ---- one clock for countdowns, campaign start/end and delivery slots ---- */
 var liveSig='';
