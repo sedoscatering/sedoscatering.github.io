@@ -3023,7 +3023,7 @@ function storyOpen(){
   STY.list.forEach(function(it){ if(it.img){ var im=new Image(); im.src=IMS(it.img); } });
 }
 function storyClose(){
-  var s=$('#sty'); if(s.hidden) return; s.hidden=true; cancelAnimationFrame(STY.raf); lockScroll(false);
+  var s=$('#sty'); if(s.hidden) return; STY.swallow=Date.now(); s.hidden=true; cancelAnimationFrame(STY.raf); lockScroll(false);
   storyRing(); var b=$('#h-story'); if(b) try{b.focus({preventScroll:true});}catch(e){}
 }
 function storyBot(it){
@@ -3051,6 +3051,10 @@ function storyTick(t){
 function storyPause(on){ if(on&&!STY.paused){ STY.left-=performance.now()-STY.t0; STY.paused=true; } else if(!on&&STY.paused){ STY.t0=performance.now(); STY.paused=false; } }
 (function(){
   var s=$('#sty'), down=0, y0=0, x0=0, moved=false, hold=0;
+  /* hikâye kapandığı anda aynı dokunuş alttaki sayfaya (ör. TikTok düğmesi) geçmesin */
+  ['click','pointerup','touchend','mouseup'].forEach(function(ev){ document.addEventListener(ev,function(e){
+    if(STY.swallow&&Date.now()-STY.swallow<600&&s.hidden&&!e.target.closest('#sty')){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+  },true); });
   document.addEventListener('click',function(e){ var b=e.target.closest('#h-story'); if(b&&b.classList.contains('on')) storyOpen(); });
   s.addEventListener('pointerdown',function(e){ if(e.target.closest('.act,.sty-x')) return; if(e.target.closest('.sty-nav')) e.preventDefault(); down=Date.now(); y0=e.clientY; x0=e.clientX; moved=false; hold=setTimeout(function(){ storyPause(true); },200); });
   s.addEventListener('pointermove',function(e){ if(down&&(Math.abs(e.clientY-y0)>12||Math.abs(e.clientX-x0)>12)) moved=true; });
