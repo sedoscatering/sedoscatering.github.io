@@ -45,6 +45,30 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .cd{display:inline-flex;gap:5px;align-items:stretch}
 .cd span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:4px 6px;border-radius:9px;background:rgba(255,255,255,.16);font-weight:800;font-size:16px;line-height:1.05;font-variant-numeric:tabular-nums}
 .cd small{font-size:10px;font-weight:700;opacity:.85;margin-top:2px;letter-spacing:.02em}
+/* yılbaşı süsü */
+.pbi.ny{position:relative;overflow:hidden;max-width:none;padding:16px 46px 20px;background:radial-gradient(120% 140% at 50% 0%,#c62832 0%,#9b1621 55%,#6e0f17 100%);color:#fff}
+.pbi.ny>*:not(.nysnow):not(.nyl):not(.nyb){position:relative;z-index:2}
+.pbi.ny .pbadge{background:#f3d27a;color:#5a0c12}
+.pbi.ny .pbt{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pbi.ny .pbt::before{content:"🎄 "}.pbi.ny .pbt::after{content:" ✨"}
+.pbi.ny .cd span{background:rgba(255,255,255,.95);color:#9b1621}
+.pbi.ny .pcta{background:#1f6b45;color:#fff;box-shadow:0 0 0 2px #f3d27a inset,0 3px 10px rgba(0,0,0,.25)}
+.nysnow{position:absolute;inset:-60px 0 0;z-index:1;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80px 70px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 140px 20px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 190px 110px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 50px 150px,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 110px 170px,#fff 50%,transparent 51%);
+  background-size:220px 200px;animation:nysnow 9s linear infinite}
+.nysnow.s2{opacity:.55;background-size:160px 150px;animation-duration:14s;transform:translateX(37px)}
+@keyframes nysnow{from{background-position:0 0}to{background-position:30px 200px}}
+.nysnow.s2{animation-name:nysnow2}@keyframes nysnow2{from{background-position:0 0}to{background-position:-20px 150px}}
+.nyl{position:absolute;left:0;right:0;bottom:0;height:12px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 70%,#ffd54a 0 3.2px,transparent 4px) 0 0/48px 12px repeat-x,radial-gradient(circle at 50% 70%,#7ee0a1 0 3.2px,transparent 4px) 16px 0/48px 12px repeat-x,radial-gradient(circle at 50% 70%,#9fd3ff 0 3.2px,transparent 4px) 32px 0/48px 12px repeat-x;
+  animation:nytw 1.6s steps(2) infinite}
+.nyl::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(255,255,255,.35)}
+@keyframes nytw{50%{filter:brightness(1.6) drop-shadow(0 0 3px #fff6c4)}}
+.nyb{position:absolute;top:0;z-index:1;pointer-events:none;transform-origin:14px 0;animation:nysw 3.2s ease-in-out infinite alternate}
+.nyb:nth-of-type(2n){animation-delay:-1.4s}
+@keyframes nysw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:520px){.pbi.ny{padding:14px 40px 20px}.nyb:nth-of-type(n+2):not(:nth-last-of-type(1)){}}
+@media(prefers-reduced-motion:reduce){.nysnow,.nyl,.nyb{animation:none}}
 .pcta{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--tag);color:var(--on-tag);font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 
 /* ---------- hero ---------- */
@@ -927,7 +951,7 @@ function normalize(c){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
       start:parseWall(p.start)!=null?p.start:'',end:parseWall(p.end)!=null?p.end:'',
       banner:p.banner!==false,popup:p.popup!==false,cta:['none','cat','wa'].indexOf(p.cta)>-1?p.cta:'none',
-      ctaCat:idOk(p.ctaCat)?p.ctaCat:'',ctaLabel:lobj(p.ctaLabel)};});
+      ctaCat:idOk(p.ctaCat)?p.ctaCat:'',ctaLabel:lobj(p.ctaLabel),ny:!!p.ny};});
   var ml=(c.msgLang&&typeof c.msgLang==='object')?c.msgLang:{}; c.msgLang={}; LANGS.forEach(function(l){c.msgLang[l]=LANGS.indexOf(ml[l])>-1?ml[l]:DEF_MSGLANG[l];});
   if(!(+c.mig>=1)){ c.cats.forEach(function(k){ if(k.id==='maras'&&k.name&&k.name.tr==='Maraş Tepsi') k.name={tr:'Tepsiler',az:'Sinilər',ru:'Подносы',en:'Platters'}; }); }
   if(!(+c.mig>=2)){ c.items.forEach(function(i){
@@ -979,7 +1003,8 @@ function normalize(c){
   if(!(+c.mig>=18)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10'){ i.desc=i.id==='yeni-il-5'?{"tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze", "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze", "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок", "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"}:{"tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze", "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze", "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок", "en": "Double portion: 2 Maraş platters + 6 kinds of meze"}; if(i.badge) i.badge.text={"tr": "🎄 Erken fiyat", "az": "🎄 Erkən qiymət", "ru": "🎄 Ранняя цена", "en": "🎄 Early price"}; } }); }
   if(!(+c.mig>=19)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027'&&p.img==='img/kampanya-yeniil-tepsi.jpg') p.img='img/yeniil-vitrin.jpg'; }); }
   if(!(+c.mig>=20)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.hidden=true; }); }
-  c.mig=20;
+  if(!(+c.mig>=21)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.ny=true; }); }
+  c.mig=21;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1287,13 +1312,16 @@ function ctaHTML(p,cls){
   if(p.cta==='wa') return '<a class="'+cls+'" data-pid="'+esc(p.id)+'" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(TM('promoAsk')+LM(p.title)))+'">'+esc(lbl)+'</a>';
   return '';
 }
+var NYBALL=function(c,x,len,r){return '<svg class="nyb" style="left:'+x+'" width="28" height="'+(len+26)+'" viewBox="0 0 28 '+(len+26)+'" aria-hidden="true"><line x1="14" y1="0" x2="14" y2="'+len+'" stroke="#f3d27a" stroke-width="1.5"/><rect x="10" y="'+(len-1)+'" width="8" height="5" rx="1.5" fill="#e8c45f"/><circle cx="14" cy="'+(len+14)+'" r="'+r+'" fill="'+c+'"/><circle cx="'+(14-r/2.6)+'" cy="'+(len+14-r/2.6)+'" r="'+(r/3.2)+'" fill="#fff" opacity=".55"/></svg>';};
+var NYDECO='<span class="nysnow" aria-hidden="true"></span><span class="nysnow s2" aria-hidden="true"></span><span class="nyl" aria-hidden="true"></span>'+
+  NYBALL('#f2c94c','10px',14,9)+NYBALL('#2f8f5b','40px',30,8)+NYBALL('#e9eef5','calc(100% - 38px)',18,9)+NYBALL('#f2c94c','calc(100% - 68px)',34,7);
 function renderPromos(){
   var now=wallNow(), ps=livePromos(now).filter(function(p){return p.banner&&L(p.title);});
   var bar=$('#promobar');
   bar.innerHTML=ps.map(function(p){
     var of=offerItems(p).length>0;
-    return '<div class="pbi"'+(of?' data-popen="'+esc(p.id)+'" role="button" tabindex="0"':'')+'><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(ptitle(p))+'</span>'+cdHTML(p)+
-      (of?'<span class="pcta">'+esc(L(p.ctaLabel)||T('ctaDef'))+'</span>':ctaHTML(p,'pcta'))+'</div>';
+    return '<div class="pbi'+(p.ny?' ny':'')+'"'+(of?' data-popen="'+esc(p.id)+'" role="button" tabindex="0"':'')+'><span class="pbadge">'+esc(T('badge'))+'</span><span class="pbt">'+esc(ptitle(p))+'</span>'+cdHTML(p)+
+      (of?'<span class="pcta">'+esc(L(p.ctaLabel)||T('ctaDef'))+'</span>':ctaHTML(p,'pcta'))+(p.ny?NYDECO:'')+'</div>';
   }).join('');
   bar.hidden=!ps.length;
 }
@@ -2295,6 +2323,7 @@ function promoEditor(){
    '<h3 style="margin-top:12px">Nerede görünsün</h3>'+
    chk('p2',a,'popup',p.popup,'Siteye ilk girişte açılış kartı (kapatılınca o ziyaretçiye tekrar gösterilmez)')+
    chk('p3',a,'banner',p.banner,'Sayfanın en üstünde geri sayımlı şerit')+
+   chk('p4',a,'ny',p.ny,'🎄 Yılbaşı süsü (kırmızı şerit, kar, ışıklar)')+
    '<h3 style="margin-top:12px">Düğme</h3><select '+a+' data-key="cta" data-pa-rerender="1"><option value="none"'+(p.cta==='none'?' selected':'')+'>Düğme yok</option><option value="cat"'+(p.cta==='cat'?' selected':'')+'>Bir kategoriye götürsün</option><option value="wa"'+(p.cta==='wa'?' selected':'')+'>WhatsApp\'a yazdırsın</option></select>'+
    (p.cta==='cat'?'<label>Kategori</label><select '+a+' data-key="ctaCat"><option value="">— Seçin —</option>'+catOpts+'</select>':'')+
    (p.cta!=='none'?'<label>Düğme yazısı (boşsa "Hemen incele")</label>'+langFields(a,p.ctaLabel,'ctaLabel'):'')+

@@ -2459,7 +2459,8 @@
     "az": "Tepsilərə bax",
     "ru": "Смотреть подносы",
     "en": "See the platters"
-   }
+   },
+   "ny": true
   },
   {
    "id": "pmx0xo2irfwt9",
@@ -2514,7 +2515,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 20,
+ "mig": 21,
  "pay": {
   "wa": {
    "on": true
