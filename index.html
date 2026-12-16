@@ -525,6 +525,13 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 .lbx[hidden]{display:none}
 .lbx-in{max-width:560px;margin:0 auto;padding:56px 10px calc(16px + env(safe-area-inset-bottom))}
 .lbx-in img{display:block;width:100%;height:auto;border-radius:12px}
+.lbx-im{position:relative;min-height:62vh;border-radius:12px}
+.lbx-im.ok{min-height:0}
+.lbx-im:not(.ok)::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:lbxspin .8s linear infinite}
+@keyframes lbxspin{to{transform:rotate(360deg)}}
+img.fi{opacity:0;transition:opacity .25s ease;animation:fishow 0s 4s forwards}
+img.fi.ld{opacity:1;animation:none}
+@keyframes fishow{to{opacity:1}}
 .lbx-a{position:sticky;bottom:0;padding:12px 4px 4px;background:linear-gradient(transparent,rgba(10,10,10,.92) 30%)}
 .lbx-a .act .add{width:100%;min-height:52px;font-size:16.5px}
 .lbx-a .act .step{background:#fff;border-radius:999px}
@@ -1276,7 +1283,7 @@ function actHTML(it){
 }
 function photoHTML(it,now){
   var p=effPrice(it,now), off=p<it.price?Math.round((1-p/it.price)*100):0;
-  var inner=it.img?'<img src="'+esc(IMS(it.img))+'" alt="'+esc(L(it.name))+'" loading="lazy" decoding="async">'
+  var inner=it.img?'<img class="fi" src="'+esc(IMS(it.img))+'" alt="'+esc(L(it.name))+'" loading="lazy" decoding="async">'
     :'<div class="phold"><span>'+esc((L(it.name)||'?').charAt(0).toUpperCase())+'</span></div>';
   var bg=it.badge, bt=bg?L(bg.text).trim():'', bc=bg?hex(bg.color,'#c0392b'):'';
   var bd=bt?'<span class="bdg '+bg.pos+(off>0&&bg.pos==='tl'?' low':'')+'" style="background:'+bc+';color:'+onColor(bc)+'">'+esc(bt)+'</span>':'';
@@ -1576,7 +1583,7 @@ function offerCard(it,now){
 function offerBody(p){
   var its=offerItems(p), now=wallNow(), cd=cdHTML(p);
   return '<div class="ofh"><span class="pbadge">'+esc(T('badge'))+'</span><h2 id="pm-t">'+esc(ptitle(p))+'</h2>'+(p.ny?'<span class="nyl" aria-hidden="true"></span>':'')+'</div>'+
-    (p.img?'<div class="ofimg"><img src="'+esc(IMS(p.img))+'" alt=""></div>':'')+
+    (p.img?'<div class="ofimg"><img class="fi" src="'+esc(IMS(p.img))+'" alt=""></div>':'')+
     '<div class="ofo">'+its.map(function(i){return offerCard(i,now);}).join('')+'</div>'+
     '<div class="ofb">'+(cd?'<div class="ofcd"><span>'+esc(T('endsIn'))+'</span>'+cd+'</div>':'')+
     '<button type="button" class="lnk ofl" data-pclose>'+esc(T('browse'))+'</button></div>';
@@ -1591,7 +1598,7 @@ function openPopup(p,preview){
   if(popupOpen) closePopup(true);
   if(offerItems(p).length){
     $('#pov').innerHTML='<div class="pm offer'+(p.ny?' ny':'')+'" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button>'+(p.ny?nyFall(30,760,8,14):'')+'<div id="ofwrap">'+offerBody(p)+'</div></div>';
-    popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement; $('#pov').hidden=false; lockScroll(true);
+    popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement; preloadFull(p); $('#pov').hidden=false; lockScroll(true);
     var x0=$('#pov .px'); if(x0) x0.focus(); if(!preview) track('view_promo',{id:p.id,name:L(p.title)});
     return;
   }
@@ -1622,10 +1629,17 @@ function maybePopup(){
 }
 
 /* ---- ürünün tam menü görseli + kampanya şeridinin tamamı tıklanabilir ---- */
+function imgDone(i){ if(!i||!i.classList||!i.classList.contains('fi')) return; i.classList.add('ld'); var w=i.parentNode; if(w&&w.classList&&w.classList.contains('lbx-im')) w.classList.add('ok'); }
+document.addEventListener('load',function(e){ if(e.target.tagName==='IMG') imgDone(e.target); },true);
+document.addEventListener('error',function(e){ if(e.target.tagName==='IMG') imgDone(e.target); },true);
+function markImgs(){ document.querySelectorAll('img.fi:not(.ld)').forEach(function(i){ if(i.complete) imgDone(i); }); }
+setInterval(markImgs,1500);
+var PRELOADED={};
+function preloadFull(p){ offerItems(p).forEach(function(i){ var u=IMS(i.full); if(u&&!PRELOADED[u]){ PRELOADED[u]=new Image(); PRELOADED[u].decoding='async'; PRELOADED[u].src=u; } }); }
 function openFull(it){
   if(!it||!it.full) return;
-  $('#lbx-in').innerHTML='<img src="'+esc(IMS(it.full))+'" alt="'+esc(L(it.name))+'"><div class="lbx-a">'+(cfg.layout.cart&&!blocked(it)?'<button type="button" class="ofgo" data-ofgo="'+esc(it.id)+'">'+esc(OFS.go[lang])+'</button>':'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div>')+'</div>';
-  $('#lbx').hidden=false; $('#lbx').scrollTop=0; lockScroll(true); try{$('#lbx .lbx-x').focus({preventScroll:true});}catch(e){}
+  $('#lbx-in').innerHTML='<div class="lbx-im"><img class="fi" src="'+esc(IMS(it.full))+'" alt="'+esc(L(it.name))+'"></div><div class="lbx-a">'+(cfg.layout.cart&&!blocked(it)?'<button type="button" class="ofgo" data-ofgo="'+esc(it.id)+'">'+esc(OFS.go[lang])+'</button>':'<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div>')+'</div>';
+  $('#lbx').hidden=false; $('#lbx').scrollTop=0; lockScroll(true); markImgs(); try{$('#lbx .lbx-x').focus({preventScroll:true});}catch(e){}
 }
 function closeFull(){ if($('#lbx').hidden) return; $('#lbx').hidden=true; $('#lbx-in').innerHTML=''; lockScroll(false); }
 document.addEventListener('click',function(e){
