@@ -66,7 +66,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pm.offer .nyfall{z-index:1}
 .nyfall i{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 3px rgba(60,70,90,.35);will-change:transform;animation:nyfall var(--d) linear var(--dl) infinite}
 @keyframes nyfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--h),0)}}
-@media(prefers-reduced-motion:reduce){.nyl,.nyb,.nyfall i{animation:none}.nyfall{display:none}}
+@media(prefers-reduced-motion:reduce){.nyl,.nyb{animation:none}}
 .pm.offer.ny .ofh{position:relative;overflow:hidden;padding-bottom:20px;background:radial-gradient(120% 160% at 30% 0%,#c62832 0%,#9b1621 60%,#7a111a 100%)}
 .pm.offer.ny .ofh>.pbadge,.pm.offer.ny .ofh>h2{position:relative;z-index:2}
 .pm.offer.ny .ofh .pbadge{background:#f3d27a;color:#5a0c12}
@@ -725,7 +725,7 @@ pre.rules{white-space:pre-wrap;font-size:11.5px;background:#f6f5f0;border:1px so
 var LANGS=['tr','az','ru','en'];
 var LOC={tr:'tr-TR',az:'az-Latn-AZ',ru:'ru-RU',en:'en-GB'};
 var STR={
- tr:{waBtn:"Menüyü gör, sipariş ver",add:"Sepete ekle",order:"Sipariş ver",sold:"Tükendi",less:"Azalt",more:"Artır",qty:"Miktar",
+ tr:{waBtn:"Menüyü gör, sipariş ver",add:"Sepete ekle",order:"Sipariş ver",sold:"Şu an yapılmıyor",less:"Azalt",more:"Artır",qty:"Miktar",
   items:function(n){return n+" ürün"},review:"Siparişi gör",cartTitle:"Siparişiniz",est:"Tahmini toplam",send:"WhatsApp ile gönder",
   fine:"Mesaj hazır şekilde açılır, göndermeden önce düzenleyebilirsiniz. Kesin fiyat ve teslimat WhatsApp'ta netleşir.",
   clear:"Sepeti temizle",close:"Kapat",empty:"Sepetiniz boş.",phName:"Adınız (isteğe bağlı)",phNote:"Adres veya not (isteğe bağlı)",
@@ -737,7 +737,7 @@ var STR={
   badge:"Kampanya",endsIn:"Bitmesine kalan",cdU:["gün","sa","dk","sn"],browse:"Menüye göz at",ctaDef:"Hemen incele",
   promoAsk:"Merhaba! {n} web sitesindeki şu kampanya hakkında bilgi almak istiyorum: ",tz:"Bakü saati, GMT+4",
   consent:"Siteyi geliştirmek için anonim ziyaret istatistikleri ve çerezler kullanıyoruz.",accept:"Kabul et",decline:"Reddet"},
- az:{waBtn:"Menyuya bax, sifariş ver",add:"Səbətə əlavə et",order:"Sifariş et",sold:"Bitib",less:"Azalt",more:"Artır",qty:"Miqdar",
+ az:{waBtn:"Menyuya bax, sifariş ver",add:"Səbətə əlavə et",order:"Sifariş et",sold:"Hazırda hazırlanmır",less:"Azalt",more:"Artır",qty:"Miqdar",
   items:function(n){return n+" məhsul"},review:"Sifarişə bax",cartTitle:"Sifarişiniz",est:"Təxmini cəmi",send:"WhatsApp ilə göndər",
   fine:"Mesaj hazır şəkildə açılır, göndərməzdən əvvəl dəyişə bilərsiniz. Dəqiq qiymət və çatdırılma WhatsApp-da dəqiqləşir.",
   clear:"Səbəti təmizlə",close:"Bağla",empty:"Səbətiniz boşdur.",phName:"Adınız (istəyə bağlı)",phNote:"Ünvan və ya qeyd (istəyə bağlı)",
@@ -749,7 +749,7 @@ var STR={
   badge:"Kampaniya",endsIn:"Bitməsinə qalıb",cdU:["gün","saat","dəq","san"],browse:"Menyuya bax",ctaDef:"İndi bax",
   promoAsk:"Salam! {n} saytındakı bu kampaniya barədə məlumat almaq istəyirəm: ",tz:"Bakı vaxtı, GMT+4",
   consent:"Saytı yaxşılaşdırmaq üçün anonim ziyarət statistikası və kukilərdən istifadə edirik.",accept:"Qəbul et",decline:"İmtina et"},
- ru:{waBtn:"Смотреть меню и заказать",add:"В корзину",order:"Заказать",sold:"Нет в наличии",less:"Уменьшить",more:"Увеличить",qty:"Количество",
+ ru:{waBtn:"Смотреть меню и заказать",add:"В корзину",order:"Заказать",sold:"Сейчас не готовим",less:"Уменьшить",more:"Увеличить",qty:"Количество",
   items:function(n){return "Позиций: "+n},review:"Смотреть заказ",cartTitle:"Ваш заказ",est:"Ориентировочный итог",send:"Отправить в WhatsApp",
   fine:"Сообщение откроется готовым — перед отправкой его можно изменить. Точная цена и доставка уточняются в WhatsApp.",
   clear:"Очистить заказ",close:"Закрыть",empty:"Корзина пуста.",phName:"Ваше имя (по желанию)",phNote:"Адрес или комментарий (по желанию)",
@@ -761,7 +761,7 @@ var STR={
   badge:"Акция",endsIn:"До конца акции",cdU:["дн","ч","мин","сек"],browse:"Смотреть меню",ctaDef:"Подробнее",
   promoAsk:"Здравствуйте! Хочу узнать об акции на сайте {n}: ",tz:"бакинское время, GMT+4",
   consent:"Мы используем анонимную статистику посещений и файлы cookie, чтобы улучшать сайт.",accept:"Принять",decline:"Отклонить"},
- en:{waBtn:"See the menu & order",add:"Add to order",order:"Order",sold:"Sold out",less:"Decrease",more:"Increase",qty:"Quantity",
+ en:{waBtn:"See the menu & order",add:"Add to order",order:"Order",sold:"Not available now",less:"Decrease",more:"Increase",qty:"Quantity",
   items:function(n){return n+(n===1?" item":" items")},review:"View order",cartTitle:"Your order",est:"Estimated total",send:"Send on WhatsApp",
   fine:"The message opens ready to send and you can edit it first. Final price and delivery are confirmed on WhatsApp.",
   clear:"Clear order",close:"Close",empty:"Your order is empty.",phName:"Your name (optional)",phNote:"Address or note (optional)",
@@ -2156,7 +2156,7 @@ function doSave(){
 function storyAdmin(){
   var st=cfg.story||[], rows=st.map(function(id,k){ var i=byIdCfg(id); if(!i) return '';
     var th=i.img?'<img class="pt" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
-    var warn=i.hidden?' · gizli, gösterilmez':i.sold?' · tükendi, gösterilmez':'';
+    var warn=i.hidden?' · gizli, gösterilmez':i.sold?' · şu an yapılmıyor, gösterilmez':'';
     return '<div class="prow">'+th+'<div class="pi" style="cursor:default"><b>'+(k+1)+'. '+esc(trName(i.name))+'</b><small>'+esc(fmtNum(i.price))+' '+esc(cfg.brand.currency)+warn+'</small></div>'+
       '<div class="mv"><button type="button" data-pa="sty-up" data-id="'+esc(id)+'" aria-label="Yukarı"'+(k?'':' disabled')+'>▲</button><button type="button" data-pa="sty-dn" data-id="'+esc(id)+'" aria-label="Aşağı"'+(k<st.length-1?'':' disabled')+'>▼</button>'+
       '<button type="button" data-pa="sty-rm" data-id="'+esc(id)+'" aria-label="Hikâyeden çıkar" style="color:#b3261e">✕</button></div></div>'; }).join('');
@@ -2214,12 +2214,12 @@ function itemList(){
   var h='<div class="tool"><input type="text" id="psearch" placeholder="Ürün ara…" aria-label="Ürün ara"><select id="pfilter" aria-label="Kategori">'+opts+'</select></div>'+
     '<button class="pbtn full" type="button" data-pa="newitem">+ Yeni ürün ekle</button><div style="height:12px"></div>';
   h+=its.map(function(i){
-    var c=catById(i.cat), fl=[], ep=effPrice(i,now); if(i.pop) fl.push('★ çok satan'); if(ep<i.price) fl.push('indirimde'); if(i.sold||i.stock===0) fl.push('tükendi'); if(i.hidden) fl.push('gizli');
+    var c=catById(i.cat), fl=[], ep=effPrice(i,now); if(i.pop) fl.push('★ çok satan'); if(ep<i.price) fl.push('indirimde'); if(i.sold||i.stock===0) fl.push('şu an yapılmıyor'); if(i.hidden) fl.push('gizli');
     var th=i.img?'<img class="pt" src="'+esc(IMS(i.img))+'" alt="">':'<span class="pt">'+esc(trName(i.name).charAt(0))+'</span>';
     return '<div class="prow" data-s="'+esc(fold(trName(i.name)+' '+L(i.name)+' '+(i.name&&typeof i.name==='object'?Object.keys(i.name).map(function(k){return i.name[k];}).join(' '):'')))+'">'+th+
       '<button class="pi" type="button" data-pa="edititem" data-id="'+esc(i.id)+'"><b>'+esc(trName(i.name))+'</b><small>'+esc(c?trName(c.name):'Kategorisiz')+' · '+esc(fmtNum(ep))+' '+esc(cfg.brand.currency)+(fl.length?' · '+esc(fl.join(', ')):'')+'</small></button>'+
       '<div class="qa"><button type="button" class="qed" data-pa="edititem" data-id="'+esc(i.id)+'">✏️ Düzenle</button><button type="button" data-pa="qhide" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.hidden+'">'+(i.hidden?'👁 Göster':'🙈 Gizle')+'</button>'+
-        '<button type="button" data-pa="qsold" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.sold+'">'+(i.sold?'✓ Satışa aç':'⛔ Tükendi')+'</button>'+
+        '<button type="button" data-pa="qsold" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.sold+'">'+(i.sold?'✓ Yapılıyor':'⛔ Şu an yapılmıyor')+'</button>'+
         '<button type="button" data-pa="qstock" data-id="'+esc(i.id)+'" aria-pressed="'+(i.stock!=null)+'">📦 '+(i.stock!=null?'Kalan: '+esc(String(i.stock).replace('.',','))+(i.unit==='kg'?' kg':i.unit==='pc'?' adet':''):'Kalan miktar')+'</button></div>'+
         (ps.qst===i.id?'<div class="qst"><input type="text" inputmode="decimal" id="qstv" value="'+(i.stock!=null?esc(String(i.stock).replace('.',',')):'')+'" placeholder="örn. 3"><span>'+(i.unit==='kg'?'kg':i.unit==='pc'?'adet':'paket')+'</span><button class="pbtn ok" type="button" data-pa="qstok" data-id="'+esc(i.id)+'">Kaydet</button><button class="pbtn sec2" type="button" data-pa="qstclr" data-id="'+esc(i.id)+'">Sınırı kaldır</button></div>':'')+
       (canMove?'<div class="mv"><button type="button" data-pa="moveitem" data-id="'+esc(i.id)+'" data-d="-1" aria-label="Yukarı">▲</button><button type="button" data-pa="moveitem" data-id="'+esc(i.id)+'" data-d="1" aria-label="Aşağı">▼</button></div>':'')+'</div>';
@@ -2248,13 +2248,13 @@ function itemEditor(){
      '<p class="note" style="margin-top:4px">Kilo ürünlerinde müşteri '+String(cfg.order.kgMin).replace('.',',')+' kg ile başlar, '+String(cfg.order.kgStep).replace('.',',')+' kg artırır (Sipariş sekmesinden değişir).</p>')+
    '<label>Kategori</label><select '+a+' data-key="cat"><option value=""'+(i.cat?'':' selected')+'>— Seçin —</option>'+catOpts+'</select>'+
    chk('c1',a,'pop',i.pop,'★ Çok satanlar bölümünde de göster')+
-   chk('c2',a,'sold',i.sold,'Tükendi (sepete eklenemez)')+
+   chk('c2',a,'sold',i.sold,'Şu an yapılmıyor (sepete eklenemez)')+
    chk('c3',a,'hidden',i.hidden,'Müşteriden gizle')+
    '<h3 style="margin-top:16px">Özel teslimat tarihleri (isteğe bağlı)</h3><p class="note">Örn. yılbaşı seti: yalnızca 30–31 Aralık teslim, son sipariş 28 Aralık. Sepette bu ürün varsa müşteri sadece bu günleri seçebilir; son sipariş gününden sonra ürün “Siparişler kapandı” olur. Boş bırakılırsa normal kurallar geçerlidir.</p>'+
    '<div class="row2"><div><label>Teslimat ilk gün</label><input type="date" '+a+' data-key="win.from" value="'+esc(i.win&&i.win.from||'')+'"></div><div><label>Teslimat son gün</label><input type="date" '+a+' data-key="win.to" value="'+esc(i.win&&i.win.to||'')+'"></div></div>'+
    '<label>Son sipariş günü</label><input type="date" '+a+' data-key="win.until" value="'+esc(i.win&&i.win.until||'')+'">'+
    '<label>Kalan miktar (isteğe bağlı)</label><input type="text" inputmode="decimal" '+a+' data-key="stock" data-type="num" value="'+(i.stock!=null?esc(i.stock):'')+'" placeholder="Boş = sınırsız">'+
-   '<p class="note" style="margin-top:4px">Girilirse kartta “Son 3 kg” gibi görünür ve müşteri bundan fazlasını seçemez. 0 = tükendi.</p>'+
+   '<p class="note" style="margin-top:4px">Girilirse kartta “Son 3 kg” gibi görünür ve müşteri bundan fazlasını seçemez. 0 = şu an yapılmıyor.</p>'+
    badgeEditor(i,a)+
    '<h3 style="margin-top:16px">İndirimli fiyat (isteğe bağlı)</h3>'+
    '<div class="row2"><div><label>İndirimli fiyat</label><input type="number" inputmode="decimal" step="0.5" min="0" '+a+' data-key="promoPrice" data-type="numnull" value="'+esc(i.promoPrice==null?'':i.promoPrice)+'"></div>'+
@@ -2893,10 +2893,10 @@ document.addEventListener('click',function(e){
   else if(a==='sty-up'||a==='sty-dn'){ var sk=cfg.story.indexOf(id), sj=sk+(a==='sty-up'?-1:1); if(sk>-1&&sj>=0&&sj<cfg.story.length){ var stt=cfg.story[sk]; cfg.story[sk]=cfg.story[sj]; cfg.story[sj]=stt; commit(true); renderPanel(); } }
   else if(a==='sty-rm'){ cfg.story=cfg.story.filter(function(x){return x!==id;}); commit(true); renderPanel(); setStat('Hikâyeden çıkarıldı'); }
   else if(a==='sty-add'){ var sv=$('#sty-addsel')&&$('#sty-addsel').value; if(sv&&cfg.story.indexOf(sv)<0&&cfg.story.length<30){ cfg.story.push(sv); commit(true); renderPanel(); setStat('Hikâyeye eklendi'); } }
-  else if(a==='qhide'||a==='qsold'){ var qi=byIdCfg(id); if(qi){ if(a==='qhide') qi.hidden=!qi.hidden; else qi.sold=!qi.sold; commit(true); renderPanel(); setStat(a==='qhide'?(qi.hidden?'Gizlendi':'Gösteriliyor'):(qi.sold?'Tükendi olarak işaretlendi':'Satışa açıldı')); } }
+  else if(a==='qhide'||a==='qsold'){ var qi=byIdCfg(id); if(qi){ if(a==='qhide') qi.hidden=!qi.hidden; else qi.sold=!qi.sold; commit(true); renderPanel(); setStat(a==='qhide'?(qi.hidden?'Gizlendi':'Gösteriliyor'):(qi.sold?'Şu an yapılmıyor olarak işaretlendi':'Satışa açıldı')); } }
   else if(a==='qstock'){ ps.qst=ps.qst===id?null:id; renderPanel(); setTimeout(function(){var x=$('#qstv'); if(x) x.focus();},30); }
   else if(a==='qstok'||a==='qstclr'){ var si=byIdCfg(id); if(si){ if(a==='qstclr') si.stock=null; else { var sv=parseFloat(String($('#qstv').value).replace(',','.')); if(isNaN(sv)||sv<0){ setStat('Geçerli bir miktar girin'); return; } si.stock=Math.min(9999,Math.round(sv*100)/100); }
-      ps.qst=null; commit(true); renderPanel(); setStat(si.stock==null?'Sınır kaldırıldı':si.stock===0?'Kalan 0 — tükendi görünür':'Kalan miktar kaydedildi'); } }
+      ps.qst=null; commit(true); renderPanel(); setStat(si.stock==null?'Sınır kaldırıldı':si.stock===0?'Kalan 0 — şu an yapılmıyor görünür':'Kalan miktar kaydedildi'); } }
   else if(a==='moveitem'){
     var idx=-1; cfg.items.forEach(function(x,k){if(x.id===id) idx=k;}); if(idx<0) return;
     var me=cfg.items[idx], j=idx+d;
