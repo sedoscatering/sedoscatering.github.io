@@ -64,9 +64,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-width:520px){.pbi.ny{padding:14px 40px 20px}.nyb:nth-of-type(n+2):not(:nth-last-of-type(1)){}}
 .nyfall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;border-radius:inherit}
 .pm.offer .nyfall{z-index:1}
-.nyfall i{position:absolute;top:-16px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 4px rgba(90,110,140,.45);will-change:transform;animation:nyfall var(--d) linear var(--dl) infinite}
-.nyfall i.st{width:auto;height:auto;background:none;box-shadow:none;color:#fff;font-size:var(--s);line-height:1;font-style:normal;text-shadow:0 0 3px rgba(70,90,120,.55)}
-@keyframes nyfall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--dx),var(--h),0) rotate(200deg)}}
+.nyfall i{position:absolute;top:-8px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 55%,rgba(255,255,255,0) 100%);opacity:var(--o);box-shadow:0 0 2px rgba(110,130,160,.35);will-change:transform;animation:nyfall var(--d) linear var(--dl) infinite}
+@keyframes nyfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--h),0)}}
 @media(prefers-reduced-motion:reduce){.nyl,.nyb,.nyfall i{animation:none}.nyfall{display:none}}
 .pm.offer.ny .ofh{position:relative;overflow:hidden;padding-bottom:20px;background:radial-gradient(120% 160% at 30% 0%,#c62832 0%,#9b1621 60%,#7a111a 100%)}
 .pm.offer.ny .ofh>.pbadge,.pm.offer.ny .ofh>h2{position:relative;z-index:2}
@@ -1319,10 +1318,10 @@ function ctaHTML(p,cls){
 }
 var NYBALL=function(c,x,len,r){return '<svg class="nyb" style="left:'+x+'" width="28" height="'+(len+26)+'" viewBox="0 0 28 '+(len+26)+'" aria-hidden="true"><line x1="14" y1="0" x2="14" y2="'+len+'" stroke="#f3d27a" stroke-width="1.5"/><rect x="10" y="'+(len-1)+'" width="8" height="5" rx="1.5" fill="#e8c45f"/><circle cx="14" cy="'+(len+14)+'" r="'+r+'" fill="'+c+'"/><circle cx="'+(14-r/2.6)+'" cy="'+(len+14-r/2.6)+'" r="'+(r/3.2)+'" fill="#fff" opacity=".55"/></svg>';};
 function nyFall(n,h,d0,d1){ var o='';
-  for(var k=0;k<n;k++){ var star=k%4===0, sz=star?(9+Math.random()*7):(2.5+Math.random()*3.5), d=d0+Math.random()*(d1-d0);
-    o+='<i'+(star?' class="st"':'')+' style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--d:'+d.toFixed(1)+'s;--dl:-'+(Math.random()*d).toFixed(1)+'s;--dx:'+(Math.random()*40-20).toFixed(0)+'px;--o:'+(.55+Math.random()*.45).toFixed(2)+';--h:'+h+'px">'+(star?'❄':'')+'</i>'; }
+  for(var k=0;k<n;k++){ var sz=2+Math.random()*2.6, d=d0+Math.random()*(d1-d0);
+    o+='<i style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--d:'+d.toFixed(1)+'s;--dl:-'+(Math.random()*d).toFixed(1)+'s;--dx:'+(Math.random()*30-15).toFixed(0)+'px;--o:'+(.45+Math.random()*.45).toFixed(2)+';--h:'+h+'px"></i>'; }
   return '<span class="nyfall" aria-hidden="true">'+o+'</span>'; }
-var NYDECO=nyFall(22,150,3.5,7)+'<span class="nyl" aria-hidden="true"></span>'+
+var NYDECO=nyFall(18,150,4.5,8)+'<span class="nyl" aria-hidden="true"></span>'+
   NYBALL('#f2c94c','10px',14,9)+NYBALL('#2f8f5b','40px',30,8)+NYBALL('#e9eef5','calc(100% - 38px)',18,9)+NYBALL('#f2c94c','calc(100% - 68px)',34,7);
 function renderPromos(){
   var now=wallNow(), ps=livePromos(now).filter(function(p){return p.banner&&L(p.title);});
@@ -1587,7 +1586,7 @@ function offerGo(id){
 function openPopup(p,preview){
   if(popupOpen) closePopup(true);
   if(offerItems(p).length){
-    $('#pov').innerHTML='<div class="pm offer'+(p.ny?' ny':'')+'" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button>'+(p.ny?nyFall(26,760,6,12):'')+'<div id="ofwrap">'+offerBody(p)+'</div></div>';
+    $('#pov').innerHTML='<div class="pm offer'+(p.ny?' ny':'')+'" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button type="button" class="px" data-pclose aria-label="'+esc(T('close'))+'">×</button>'+(p.ny?nyFall(20,760,9,15):'')+'<div id="ofwrap">'+offerBody(p)+'</div></div>';
     popupOpen={id:p.id,preview:!!preview}; popFocus=document.activeElement; $('#pov').hidden=false; lockScroll(true);
     var x0=$('#pov .px'); if(x0) x0.focus(); if(!preview) track('view_promo',{id:p.id,name:L(p.title)});
     return;
