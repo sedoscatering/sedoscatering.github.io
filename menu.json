@@ -1962,8 +1962,8 @@
     "ru": "",
     "en": ""
    },
-   "price": 35,
-   "unit": "kg",
+   "price": 1.5,
+   "unit": "pc",
    "unitText": {
     "tr": "",
     "az": "",
@@ -1984,8 +1984,8 @@
    "img": "img/perasski.jpg",
    "full": "",
    "type": "std",
-   "qMin": 1,
-   "qStep": 1,
+   "qMin": 20,
+   "qStep": 5,
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -2663,7 +2663,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 22,
+ "mig": 23,
  "pay": {
   "wa": {
    "on": true
