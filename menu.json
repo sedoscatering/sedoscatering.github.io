@@ -111,7 +111,7 @@
     "tr": "Börekler",
     "az": "Börəklər",
     "ru": "Бёреки",
-    "en": "Börek Pastries"
+    "en": "Borek Pastries"
    }
   },
   {
@@ -155,7 +155,7 @@
     "tr": "Kanepe & Kokteyl",
     "az": "Kanape və kokteyl",
     "ru": "Канапе и фуршет",
-    "en": "Canapés & Party Bites"
+    "en": "Canapes & Party Bites"
    }
   },
   {
@@ -184,7 +184,7 @@
     "tr": "Mimoza Salatası — 1 kg\nKanepe — 16 adet\nRenkli Peynir Topları — 16 adet\nÇiğ Köfte — 500 g\nPeynirli Sigara Böreği — 16 adet\nTatlı Toplar — 16 adet\nMakarna Salatası — 500 g\nHaydari — 500 g\nMor Lahana Turşusu — 500 g\nMuhammara — 500 g\nŞakşuka — 500 g\nKısır — 500 g",
     "az": "Mimoza salatı — 1 kq\nKanapelər — 16 ədəd\nRəngli pendir topları — 16 ədəd\nÇiy köftə — 500 q\nPendirli siqara böreyi — 16 ədəd\nŞirin toplar — 16 ədəd\nMakarna salatı — 500 q\nHaydari — 500 q\nMor kələm turşusu — 500 q\nMuhammara — 500 q\nŞakşuka — 500 q\nKısır — 500 q",
     "ru": "Салат «Мимоза» — 1 кг\nКанапе — 16 шт\nЦветные сырные шарики — 16 шт\nЧиг кёфте — 500 г\nСигара-бёрек с сыром — 16 шт\nСладкие шарики — 16 шт\nСалат с макаронами — 500 г\nХайдари — 500 г\nМаринованная красная капуста — 500 г\nМухаммара — 500 г\nШакшука — 500 г\nКысыр — 500 г",
-    "en": "Mimosa Salad — 1 kg\nCanapés — 16 pcs\nColorful Cheese Balls — 16 pcs\nRaw Meatball (Çiğ Köfte) — 500 g\nCheese Pastry Rolls — 16 pcs\nSweet Truffle Balls — 16 pcs\nPasta Salad — 500 g\nHaydari — 500 g\nPickled Red Cabbage — 500 g\nMuhammara — 500 g\nŞakşuka — 500 g\nKısır — 500 g"
+    "en": "Mimosa Salad — 1 kg\nCanapes — 16 pcs\nColorful Cheese Balls — 16 pcs\nRaw Meatball (Cig Kofte) — 500 g\nCheese Pastry Rolls — 16 pcs\nSweet Truffle Balls — 16 pcs\nPasta Salad — 500 g\nHaydari — 500 g\nPickled Red Cabbage — 500 g\nMuhammara — 500 g\nSaksuka — 500 g\nKisir — 500 g"
    },
    "price": 199,
    "unit": "custom",
@@ -231,7 +231,7 @@
     "tr": "Maraş Tepsisi (sarma, dolma, çiğ köfte, sigara böreği, içli köfte) + 6 çeşit meze",
     "az": "Maraş tepsisi (sarma, dolma, çiy köftə, siqara böreyi, içli köftə) + 6 çeşid meze",
     "ru": "Поднос «Мараш» (сарма, долма, чиг кёфте, сигара-бёрек, ичли кёфте) + 6 видов закусок",
-    "en": "Maraş platter (sarma, dolma, çiğ köfte, cigar börek, içli köfte) + 6 kinds of meze"
+    "en": "Maras platter (sarma, dolma, cig kofte, cigar borek, icli kofte) + 6 kinds of meze"
    },
    "price": 200,
    "unit": "custom",
@@ -281,7 +281,7 @@
     "tr": "2 kat porsiyon: 2 Maraş Tepsisi + 6 çeşit meze",
     "az": "2 qat porsiya: 2 Maraş tepsisi + 6 çeşid meze",
     "ru": "Двойная порция: 2 подноса «Мараш» + 6 видов закусок",
-    "en": "Double portion: 2 Maraş platters + 6 kinds of meze"
+    "en": "Double portion: 2 Maras platters + 6 kinds of meze"
    },
    "price": 400,
    "unit": "custom",
@@ -325,7 +325,7 @@
     "tr": "Maraş Tepsi",
     "az": "Maraş tepsisi",
     "ru": "Ассорти-поднос «Мараш»",
-    "en": "Maraş Tasting Platter"
+    "en": "Maras Tasting Platter"
    },
    "desc": {
     "tr": "Sarma — 500 gr\nKuru Dolma — 500 gr\nİçli Köfte — 7 adet\nÇiğ Köfte veya Mercimek Köftesi — 500 gr\nBörek — 500 gr",
@@ -1639,7 +1639,7 @@
     "tr": "Poğaça",
     "az": "Poğaça",
     "ru": "Погача",
-    "en": "Savory Buns (Poğaça)"
+    "en": "Savory Buns (Pogaca)"
    },
    "desc": {
     "tr": "",
@@ -1681,7 +1681,7 @@
     "tr": "Dereotlu Poğaça",
     "az": "Şüyüdlü poğaça",
     "ru": "Погача с укропом",
-    "en": "Dill Poğaça"
+    "en": "Dill Pogaca"
    },
    "desc": {
     "tr": "",
@@ -1765,7 +1765,7 @@
     "tr": "Haşhaşlı Poğaça",
     "az": "Xaşxaşlı poğaça",
     "ru": "Погача с маком",
-    "en": "Poppy Seed Poğaça"
+    "en": "Poppy Seed Pogaca"
    },
    "desc": {
     "tr": "",
@@ -1891,7 +1891,7 @@
     "tr": "Pişi",
     "az": "Pişi (qızardılmış xəmir)",
     "ru": "Пиши (жареные пончики)",
-    "en": "Pişi (Fried Dough Rings)"
+    "en": "Pisi (Fried Dough Rings)"
    },
    "desc": {
     "tr": "",
@@ -2227,7 +2227,7 @@
     "tr": "Şakşuka",
     "az": "Şakşuka (tomatlı badımcan)",
     "ru": "Шакшука (баклажаны в томате)",
-    "en": "Şakşuka (Eggplant in Tomato Sauce)"
+    "en": "Saksuka (Eggplant in Tomato Sauce)"
    },
    "desc": {
     "tr": "",
@@ -2395,7 +2395,7 @@
     "tr": "Kanepe",
     "az": "Kanape",
     "ru": "Канапе",
-    "en": "Canapés"
+    "en": "Canapes"
    },
    "desc": {
     "tr": "",
@@ -2445,7 +2445,7 @@
     "tr": "Maraş Tepsisi + 6 çeşit meze.\n5 kişilik: 200 AZN · 10 kişilik (2 kat porsiyon): 400 yerine 350 AZN.\nSon sipariş: 28 Aralık · Teslimat: 30–31 Aralık.\nBelli bir tutara kadar Bolt ile teslimat (Bolt ücreti müşteriye ait), üstünü gelip kendiniz alırsınız.",
     "az": "Maraş tepsisi + 6 çeşid meze.\n5 nəfərlik: 200 AZN · 10 nəfərlik (2 qat porsiya): 400 əvəzinə 350 AZN.\nSon sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.\nMüəyyən həddə qədər Bolt ilə çatdırılma (Bolt ödənişi müştəriyə aiddir), yuxarısı özünüz götürürsünüz.",
     "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 28 декабря · Доставка 30–31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.",
-    "en": "Maraş platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
+    "en": "Maras platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
    },
    "img": "img/yeniil-vitrin.jpg",
    "start": "",
@@ -2475,7 +2475,7 @@
     "tr": "Maraş Tepsi 135 yerine 120 AZN, yaprak sarma 35 yerine 30 AZN.\nSiparişinizi en az 6 saat önceden verin.",
     "az": "Maraş tepsisi 135 əvəzinə 120 AZN, yarpaq sarması 35 əvəzinə 30 AZN.\nSifarişinizi ən azı 6 saat əvvəl verin.",
     "ru": "Поднос «Мараш» — 120 AZN вместо 135, долма — 30 AZN вместо 35.\nОформляйте заказ минимум за 6 часов.",
-    "en": "Maraş Platter 120 AZN instead of 135, grape-leaf sarma 30 AZN instead of 35.\nPlease order at least 6 hours ahead."
+    "en": "Maras Platter 120 AZN instead of 135, grape-leaf sarma 30 AZN instead of 35.\nPlease order at least 6 hours ahead."
    },
    "img": "img/kampanya-ornek.jpg",
    "start": "",
