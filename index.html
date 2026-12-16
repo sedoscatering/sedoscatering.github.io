@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>try{window.__menuP=fetch('menu.json?v='+Date.now(),{cache:'no-store'});}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sedoş Catering – Ev Yapımı Lezzetler | Menü ve Sipariş</title>
 <meta name="description" content="Sedoş Catering: ev yapımı Türk yemekleri. Menüden seçin, kolayca sipariş verin.">
@@ -1549,9 +1550,9 @@ function closeSheet(){
 
 /* ---- campaign popup ---- */
 var popupOpen=null, popFocus=null;
-function dismissed(id){try{return localStorage.getItem('sedos-promo-'+id)==='1';}catch(e){return sessionSeen[id];}}
+function dismissed(id){try{return sessionStorage.getItem('sedos-promo-'+id)==='1';}catch(e){return sessionSeen[id];}}
 var sessionSeen={};
-function markDismissed(id){sessionSeen[id]=true; try{localStorage.setItem('sedos-promo-'+id,'1');}catch(e){}}
+function markDismissed(id){sessionSeen[id]=true; try{sessionStorage.setItem('sedos-promo-'+id,'1');}catch(e){}}
 function ptitle(p){ var t=L(p.title); return t.replace(/ ([—–]) ([^—–]{1,22})$/,function(m,d,r){return ' '+d+'\u00a0'+r.replace(/ /g,'\u00a0');}); }
 function offerItems(p){
   if(!p||p.cta!=='cat'||!p.ctaCat) return [];
@@ -3118,7 +3119,7 @@ function initCaps(){
     });
   }).catch(function(){});
 }
-fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(j){
+(window.__menuP||fetch('menu.json?v='+Date.now(),{cache:'no-store'})).catch(function(){return fetch('menu.json?v='+Date.now(),{cache:'no-store'});}).then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(j){
   baked=normalize(j); cfg=normalize(clone(j));
   ON_CLAUDE=!!window.claude||/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/i.test(location.hostname);
   renderAll();
@@ -3151,7 +3152,7 @@ fetch('menu.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) t
   setTimeout(function(){ if(bookOn()&&fbReady()&&Object.keys(cart).length) watchSlots(); },1200);
   if(!ON_CLAUDE){ var tk=ghTok(); if(tk) ghStart(tk); else if(/^#yonetim$/i.test(location.hash)) openLogin(); }
   else initCaps();
-  setTimeout(maybePopup,900);
+  setTimeout(maybePopup,60);
 }).catch(function(){ $('#menu').innerHTML='<p class="loading">Menü yüklenemedi. Sayfayı yenileyin.</p>'; });
 /* ---- logo hikâyesi: Çok Satanlar, Instagram hikâyesi gibi (Yönetim > Görünüm'den kapatılabilir) ---- */
 var STY={list:[],i:0,t0:0,left:0,dur:5500,raf:0,paused:false};
