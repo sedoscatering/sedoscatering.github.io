@@ -1010,7 +1010,8 @@ function normalize(c){
   if(!(+c.mig>=19)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027'&&p.img==='img/kampanya-yeniil-tepsi.jpg') p.img='img/yeniil-vitrin.jpg'; }); }
   if(!(+c.mig>=20)){ c.cats.forEach(function(x){ if(x.id==='yeniil') x.hidden=true; }); }
   if(!(+c.mig>=21)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.ny=true; }); }
-  c.mig=21;
+  if(!(+c.mig>=22)){ var gbi=-1; c.items.forEach(function(x,k){ if(x.id==='gul-borek') gbi=k; }); if(gbi>-1&&!c.items.some(function(x){return x.id==='gul-peynir';})){ var gb=c.items[gbi], gp=JSON.parse(JSON.stringify(gb)); gb.name={"tr": "Patatesli Gül Börek", "az": "Kartoflu gül börək", "ru": "Бёрек-розочки с картофелем", "en": "Potato Rose Pastry"}; gp.id='gul-peynir'; gp.name={"tr": "Peynirli Gül Börek", "az": "Pendirli gül börək", "ru": "Бёрек-розочки с сыром", "en": "Cheese Rose Pastry"}; c.items.splice(gbi+1,0,gp); } }
+  c.mig=22;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
