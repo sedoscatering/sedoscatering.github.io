@@ -1044,7 +1044,8 @@ function normalize(c){
   if(!(+c.mig>=25)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi-2.jpg') i.img='img/maras-tepsi-3.jpg'; }); }
   if(!(+c.mig>=26)){ c.items.forEach(function(i){ if(i.id==='maras') i.desc={"tr": "Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 500 gr\nİçli Köfte — 7 adet", "az": "Zeytun yağlı yarpaq sarması — 500 q\nQuru badımcan dolması — 500 q\nQuru bibər dolması — 500 q\nÇiy küftə — 500 q\nİçli küftə — 7 ədəd", "ru": "Долма в виноградных листьях на оливковом масле — 500 г\nСушёные баклажаны, фаршированные — 500 г\nСушёный перец, фаршированный — 500 г\nЧиг кёфте — 500 г\nИчли кёфте — 7 шт", "en": "Stuffed Grape Leaves with Olive Oil — 500 g\nStuffed Dried Eggplants — 500 g\nStuffed Dried Peppers — 500 g\nRaw Meatball — 500 g\nStuffed Meatballs — 7 pcs"}; }); }
   if(!(+c.mig>=27)){ c.items.forEach(function(i){ if(i.id==='sarma'&&i.name&&i.name.tr==='Sarma') i.name={"tr": "Zeytinyağlı Sarma", "az": "Zeytun yağlı yarpaq sarması", "ru": "Долма в виноградных листьях на оливковом масле", "en": "Stuffed Grape Leaves with Olive Oil"}; }); }
-  c.mig=27;
+  if(!(+c.mig>=28)&&!c.items.some(function(x){return x.id==='ekler';})){ var sk=-1; c.items.forEach(function(x,n){ if(x.id==='sutlac') sk=n; }); if(sk>-1){ var ek=JSON.parse(JSON.stringify(c.items[sk])); ek.id='ekler'; ek.name={"tr": "Ekler", "az": "Ekler", "ru": "Эклер", "en": "Eclair"}; ek.desc={tr:'',az:'',ru:'',en:''}; ek.price=3; ek.unit='pc'; ek.img=''; ek.full=''; ek.qMin=10; ek.qStep=5; ek.pop=false; ek.sold=false; ek.hidden=false; ek.stock=null; ek.promoPrice=null; ek.promoId=''; ek.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(sk+1,0,ek); } }
+  c.mig=28;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

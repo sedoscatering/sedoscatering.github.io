@@ -1743,6 +1743,51 @@
    "promoId": ""
   },
   {
+   "id": "ekler",
+   "cat": "tatli",
+   "name": {
+    "tr": "Ekler",
+    "az": "Ekler",
+    "ru": "Эклер",
+    "en": "Eclair"
+   },
+   "desc": {
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
+   },
+   "price": 3,
+   "unit": "pc",
+   "unitText": {
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
+   },
+   "badge": {
+    "text": {},
+    "color": "#c0392b",
+    "pos": "tl"
+   },
+   "win": {
+    "from": "",
+    "to": "",
+    "until": ""
+   },
+   "stock": null,
+   "img": "",
+   "full": "",
+   "type": "std",
+   "qMin": 10,
+   "qStep": 5,
+   "pop": false,
+   "sold": false,
+   "hidden": false,
+   "promoPrice": null,
+   "promoId": ""
+  },
+  {
    "id": "pogaca",
    "cat": "tuzlu",
    "name": {
@@ -2683,7 +2728,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 27,
+ "mig": 28,
  "pay": {
   "wa": {
    "on": true
