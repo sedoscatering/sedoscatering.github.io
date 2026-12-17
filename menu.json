@@ -282,10 +282,10 @@
     "en": "Maras Tasting Platter"
    },
    "desc": {
-    "tr": "Sarma — 500 gr\nKuru Dolma — 500 gr\nİçli Köfte — 7 adet\nÇiğ Köfte veya Mercimek Köftesi — 500 gr\nBörek — 500 gr",
-    "az": "Yarpaq sarması — 500 q\nQuru dolma — 500 q\nİçli küftə — 7 ədəd\nÇiy küftə və ya mərci küftəsi — 500 q\nBörək — 500 q",
-    "ru": "Долма в виноградных листьях — 500 г\nСушёная долма (овощи) — 500 г\nИчли кёфте — 7 шт\nЧиг кёфте или кёфте из чечевицы — 500 г\nБёрек — 500 г",
-    "en": "Stuffed Grape Leaves — 500 g\nDried Stuffed Vegetables — 500 g\nStuffed Meatballs — 7 pcs\nRaw Meatball or Lentil Patties — 500 g\nSavory Pastry — 500 g"
+    "tr": "Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 500 gr\nİçli Köfte — 7 adet",
+    "az": "Zeytun yağlı yarpaq sarması — 500 q\nQuru badımcan dolması — 500 q\nQuru bibər dolması — 500 q\nÇiy küftə — 500 q\nİçli küftə — 7 ədəd",
+    "ru": "Долма в виноградных листьях на оливковом масле — 500 г\nСушёные баклажаны, фаршированные — 500 г\nСушёный перец, фаршированный — 500 г\nЧиг кёфте — 500 г\nИчли кёфте — 7 шт",
+    "en": "Stuffed Grape Leaves with Olive Oil — 500 g\nStuffed Dried Eggplants — 500 g\nStuffed Dried Peppers — 500 g\nRaw Meatball — 500 g\nStuffed Meatballs — 7 pcs"
    },
    "price": 135,
    "unit": "pc",
@@ -2683,7 +2683,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 25,
+ "mig": 26,
  "pay": {
   "wa": {
    "on": true
