@@ -1776,7 +1776,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "",
+   "img": "img/ekler.jpg",
    "full": "",
    "type": "std",
    "qMin": 10,
@@ -2728,7 +2728,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 28,
+ "mig": 29,
  "pay": {
   "wa": {
    "on": true
