@@ -326,10 +326,10 @@
    "id": "sarma",
    "cat": "sarma",
    "name": {
-    "tr": "Sarma",
-    "az": "Yarpaq sarması",
-    "ru": "Долма в виноградных листьях",
-    "en": "Stuffed Grape Leaves"
+    "tr": "Zeytinyağlı Sarma",
+    "az": "Zeytun yağlı yarpaq sarması",
+    "ru": "Долма в виноградных листьях на оливковом масле",
+    "en": "Stuffed Grape Leaves with Olive Oil"
    },
    "desc": {
     "tr": "",
@@ -2683,7 +2683,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 26,
+ "mig": 27,
  "pay": {
   "wa": {
    "on": true
