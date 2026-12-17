@@ -311,7 +311,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "img/maras-tepsi-2.jpg",
+   "img": "img/maras-tepsi-3.jpg",
    "full": "",
    "type": "m",
    "qMin": 1,
@@ -2683,7 +2683,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 24,
+ "mig": 25,
  "pay": {
   "wa": {
    "on": true

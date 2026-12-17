@@ -1041,7 +1041,8 @@ function normalize(c){
   if(!(+c.mig>=22)){ var gbi=-1; c.items.forEach(function(x,k){ if(x.id==='gul-borek') gbi=k; }); if(gbi>-1&&!c.items.some(function(x){return x.id==='gul-peynir';})){ var gb=c.items[gbi], gp=JSON.parse(JSON.stringify(gb)); gb.name={"tr": "Patatesli Gül Börek", "az": "Kartoflu gül börək", "ru": "Бёрек-розочки с картофелем", "en": "Potato Rose Pastry"}; gp.id='gul-peynir'; gp.name={"tr": "Peynirli Gül Börek", "az": "Pendirli gül börək", "ru": "Бёрек-розочки с сыром", "en": "Cheese Rose Pastry"}; c.items.splice(gbi+1,0,gp); } }
   if(!(+c.mig>=23)){ c.items.forEach(function(i){ if(i.id==='perasski'&&i.unit==='kg'){ i.unit='pc'; i.price=1.5; i.qMin=20; i.qStep=5; } }); }
   if(!(+c.mig>=24)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&!(i.opts&&i.opts.length)) i.opts=[{"tr": "Buzluk için", "az": "Dondurucu üçün", "ru": "Для морозилки", "en": "For the freezer"}, {"tr": "Kızartma", "az": "Qızardılmış", "ru": "Жареные", "en": "Fried"}, {"tr": "Haşlama", "az": "Haşlanmış", "ru": "Отварные", "en": "Boiled"}]; }); }
-  c.mig=24;
+  if(!(+c.mig>=25)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.img==='img/maras-tepsi-2.jpg') i.img='img/maras-tepsi-3.jpg'; }); }
+  c.mig=25;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
