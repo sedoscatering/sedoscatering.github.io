@@ -213,6 +213,13 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .sh-head h2{font-family:var(--serif);font-size:24px;color:var(--primary);font-weight:600}
 .x{width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:var(--primary)}
 .sh-body{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 8px;flex:1;min-height:60px;-webkit-overflow-scrolling:touch}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.opts .opth{flex-basis:100%;font-size:12.5px;font-weight:700;color:var(--muted)}
+.opts button{min-height:36px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.opts.need button{border-color:#c0392b}
+.opts .optmiss{flex-basis:100%;font-size:12.5px;font-weight:700;color:#c0392b}
+.line .lopt{grid-column:1/-1}.line .lopt .opts{margin:2px 0 0}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .line .nm{font-weight:800;font-size:15px;line-height:1.25}
 .line .meta{font-size:13px;color:var(--muted)}
@@ -972,7 +979,7 @@ function normalize(c){
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,opts:(Array.isArray(i.opts)?i.opts:[]).slice(0,6).map(lobj).filter(function(o){return o.tr&&o.tr.trim();}),
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -1033,7 +1040,8 @@ function normalize(c){
   if(!(+c.mig>=21)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.ny=true; }); }
   if(!(+c.mig>=22)){ var gbi=-1; c.items.forEach(function(x,k){ if(x.id==='gul-borek') gbi=k; }); if(gbi>-1&&!c.items.some(function(x){return x.id==='gul-peynir';})){ var gb=c.items[gbi], gp=JSON.parse(JSON.stringify(gb)); gb.name={"tr": "Patatesli Gül Börek", "az": "Kartoflu gül börək", "ru": "Бёрек-розочки с картофелем", "en": "Potato Rose Pastry"}; gp.id='gul-peynir'; gp.name={"tr": "Peynirli Gül Börek", "az": "Pendirli gül börək", "ru": "Бёрек-розочки с сыром", "en": "Cheese Rose Pastry"}; c.items.splice(gbi+1,0,gp); } }
   if(!(+c.mig>=23)){ c.items.forEach(function(i){ if(i.id==='perasski'&&i.unit==='kg'){ i.unit='pc'; i.price=1.5; i.qMin=20; i.qStep=5; } }); }
-  c.mig=23;
+  if(!(+c.mig>=24)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&!(i.opts&&i.opts.length)) i.opts=[{"tr": "Buzluk için", "az": "Dondurucu üçün", "ru": "Для морозилки", "en": "For the freezer"}, {"tr": "Kızartma", "az": "Qızardılmış", "ru": "Жареные", "en": "Fried"}, {"tr": "Haşlama", "az": "Haşlanmış", "ru": "Отварные", "en": "Boiled"}]; }); }
+  c.mig=24;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1389,7 +1397,7 @@ function renderSheet(){
   var now=wallNow(), its=cartItems();
   $('#sh-list').innerHTML=its.length?its.map(function(it){
     var q=cart[it.id], p=effPrice(it,now);
-    return '<div class="line"><div><div class="nm">'+esc(L(it.name))+'</div><div class="meta">'+esc(fmt(p))+' · '+esc(unitLabel(it))+'</div></div>'+
+    return '<div class="line"><div><div class="nm">'+esc(L(it.name))+'</div><div class="meta">'+esc(fmt(p))+' · '+esc(unitLabel(it))+'</div></div>'+(it.opts&&it.opts.length?'<div class="lopt">'+optHTML(it,1)+'</div>':'')+
       '<div class="lt">'+esc(fmt(p*q))+'</div>'+
       '<div class="step"><button type="button" data-act="dec" data-id="'+esc(it.id)+'" aria-label="'+esc(T('less'))+'">−</button>'+
       qtyInput(it,q)+
@@ -1520,7 +1528,7 @@ function dlShort(lg){ if(deliv.date==null||deliv.time<0) return ''; lg=lg||lang;
 
 function orderMsg(){
   var now=wallNow();
-  var lines=cartItems().map(function(it){var p=effPrice(it,now); return '• '+LM(it.name)+' — '+qtyLabelM(it,cart[it.id])+' ('+fmt(p*cart[it.id])+')';});
+  var lines=cartItems().map(function(it){var p=effPrice(it,now); return '• '+optName(it,ML())+' — '+qtyLabelM(it,cart[it.id])+' ('+fmt(p*cart[it.id])+')';});
   var m=[TM('msgHi'),''].concat(lines,['',{tr:'Toplam',az:'Cəmi',ru:'Итого',en:'Total'}[ML()]+': '+fmt(total(now))]);
   if(DLV) m.push(DM[ML()].msg+': '+dmMsg(ML()));
   if(deliveryValid()) m.push((DLV==='pickup'?DM[ML()].pickTitle:TM('dlMsg'))+': '+dlShort(ML()));
@@ -1536,7 +1544,21 @@ function syncLinks(){
   $$('[data-wa]').forEach(function(a){a.href=waLink(TM('hello'));});
   $('#send').href=BK.sent&&BK.sentMsg?waLink(BK.sentMsg):deliveryValid()?waLink(orderMsg()):'#';
 }
-function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));}catch(e){}}
+function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));localStorage.setItem('sedos-opt',JSON.stringify(OPT));}catch(e){}}
+var OPT={}; try{var so=JSON.parse(localStorage.getItem('sedos-opt')||'{}'); if(so&&typeof so==='object'&&!Array.isArray(so)) OPT=so;}catch(e){}
+var OPTSTR={pick:{tr:'Nasıl hazırlansın?',az:'Necə hazırlansın?',ru:'Как приготовить?',en:'How should we prepare it?'},
+  need:{tr:'Lütfen hazırlama şeklini seçin',az:'Zəhmət olmasa hazırlanma üsulunu seçin',ru:'Пожалуйста, выберите способ приготовления',en:'Please choose how it should be prepared'}};
+function optOf(it){ var o=it&&it.opts&&it.opts.length?it.opts[+OPT[it.id]]:null; return (o&&OPT[it.id]!=null&&OPT[it.id]!=='')?o:null; }
+function optName(it,lg){ var o=optOf(it), n=lg?(it.name[lg]||it.name.tr||''):L(it.name); return o?n+' ('+(lg?(o[lg]||o.tr):L(o))+')':n; }
+function optHTML(it,ln){ if(!it.opts||!it.opts.length||blocked(it)||!cfg.layout.cart) return '';
+  var sel=optOf(it)?+OPT[it.id]:-1, miss=ln&&sel<0;
+  return '<div class="opts'+(miss&&OPTNEED?' need':'')+'" role="group" aria-label="'+esc(OPTSTR.pick[lang])+'">'+(ln?'':'<span class="opth">'+esc(OPTSTR.pick[lang])+'</span>')+
+    it.opts.map(function(o,k){return '<button type="button" data-opt="'+esc(it.id)+'" data-k="'+k+'" aria-pressed="'+(k===sel)+'">'+esc(L(o))+'</button>';}).join('')+
+    (miss&&OPTNEED?'<span class="optmiss">'+esc(OPTSTR.need[lang])+'</span>':'')+'</div>'; }
+var OPTNEED=false;
+function optMissing(){ return cartItems().filter(function(it){return it.opts&&it.opts.length&&!optOf(it);}); }
+function optCheck(){ var m=optMissing(); if(!m.length) return true; OPTNEED=true; setStep(1); renderSheet();
+  var el=$('#sh-list .opts.need'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
 function refreshCard(id){var it=byId[id]; if(!it) return; $$('.act[data-for]').forEach(function(el){if(el.getAttribute('data-for')===id) el.innerHTML=actHTML(it);});}
 function setQty(id,q){
   var it=byId[id]; if(!it||blocked(it)||!showable(it)) return;
@@ -1752,7 +1774,7 @@ var W2={tr:{okP:"Onayımızı bekliyor. WhatsApp'ta açılan mesajı göndermeyi
  ru:{okP:"Ожидает нашего подтверждения. Не забудьте отправить сообщение, открывшееся в WhatsApp.",again:"Открыть WhatsApp снова",taken:"Пока вы отправляли, это время заняли — заказ не сохранён. Выберите другое время и отправьте снова.",net:"Заказ не удалось сохранить в нашей системе. Если сообщение в WhatsApp дошло — всё в порядке, мы с вами свяжемся.",retry:"Повторить"},
  en:{okP:"Awaiting our confirmation. Don't forget to send the message that opened in WhatsApp.",again:"Open WhatsApp again",taken:"That time filled up while you were sending, so the order wasn't saved. Please pick another time and send again.",net:"We couldn't save the order in our system. If your WhatsApp message reached us, that's fine — we'll get back to you.",retry:"Try again"}};
 function bookedMsg(){var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); return msg;}
-function finishOrder(){ cart={}; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
+function finishOrder(){ cart={}; OPT={}; OPTNEED=false; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
 var DM={tr:{t:'Teslimat şekli',bolt:'Bolt ile gönderilsin',boltS:'Kurye ücreti alıcıya aittir',pick:'Gelip kendim alacağım',pickS:'Hazır olunca gelip alırsınız',need:'Lütfen teslimat şeklini seçin.',msg:'Teslimat',mBolt:'Bolt ile gönderilsin',mPick:'Gelip kendim alacağım',pickNote:'Seçtiğiniz saatte siparişiniz hazır olur, gelip alabilirsiniz. Adresimizi WhatsApp’tan paylaşırız.',pickTitle:'Teslim alma zamanı'},
  az:{t:'Çatdırılma üsulu',bolt:'Bolt ilə göndərilsin',boltS:'Kuryer haqqı alıcıya aiddir',pick:'Özüm gəlib götürəcəyəm',pickS:'Hazır olanda gəlib götürürsünüz',need:'Zəhmət olmasa çatdırılma üsulunu seçin.',msg:'Çatdırılma',mBolt:'Bolt ilə göndərilsin',mPick:'Özüm gəlib götürəcəyəm',pickNote:'Seçdiyiniz saatda sifarişiniz hazır olur, gəlib götürə bilərsiniz. Ünvanımızı WhatsApp-da paylaşarıq.',pickTitle:'Götürmə vaxtı'},
  ru:{t:'Способ получения',bolt:'Доставка через Bolt',boltS:'Доставку оплачивает получатель',pick:'Заберу сам',pickS:'Заберёте, когда будет готово',need:'Пожалуйста, выберите способ получения.',msg:'Получение',mBolt:'Доставка через Bolt',mPick:'Заберу сам',pickNote:'К выбранному времени заказ будет готов, и вы сможете его забрать. Адрес пришлём в WhatsApp.',pickTitle:'Время получения'},
@@ -1828,7 +1850,7 @@ function goWa(msg){ var url=waLink(msg); finishOrder(); closeSheet(); setTimeout
 function placeOrder(go){
   if(BK.busy) return;
   var now=wallNow(), day=deliv.date, m=deliv.time, sid=slotId(day,m);
-  var items=cartItems().map(function(it){return {id:it.id,name:LM(it.name),qty:cart[it.id],unit:it.unit==='custom'?LM(it.unitText):it.unit,price:effPrice(it,now)};});
+  var items=cartItems().map(function(it){return {id:it.id,name:optName(it,'tr'),qty:cart[it.id],unit:it.unit==='custom'?LM(it.unitText):it.unit,price:effPrice(it,now)};});
   BK.busy=true; $('#send-t').textContent=BSTR[lang].sending; $('#send').setAttribute('aria-disabled','true'); bookMsg('');
   fbLoad(false).then(function(db){
     var oref=db.collection('orders').doc(), b=db.batch(), n0=slotN(sid);
@@ -1985,8 +2007,13 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-act="st1"]')){ setStep(1); return; }
   var dmb=e.target.closest('[data-dm]');
   if(dmb){ DLV=dmb.getAttribute('data-dm'); dmNeed=false; try{localStorage.setItem('sedos-dlv',DLV);}catch(x){} renderDelivery(); syncLinks(); return; }
+  var ob=e.target.closest('[data-opt]');
+  if(ob){ var oid=ob.getAttribute('data-opt'), oit=byId[oid]; if(!oit) return; OPT[oid]=+ob.getAttribute('data-k');
+    if(!cart[oid]) setQty(oid,stepQ(oit,0,1)); else { saveCart(); refreshCard(oid); if(!$('#sheet').hidden) renderSheet(); syncLinks(); }
+    if(!optMissing().length) OPTNEED=false; if(!$('#sheet').hidden) renderSheet(); return; }
   if(e.target.closest('[data-act="st2"]')){
     if(!count()) return;
+    if(!optCheck()) return;
     if(!dmOk()) return;
     if(!deliveryValid()){ dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks(); var dd=$('#dl'); if(dd&&dd.scrollIntoView) dd.scrollIntoView({block:'center',behavior:'smooth'}); openDlp(); return; }
     setStep(2); setTimeout(function(){ var f=$('#f-nm'); if(f&&!f.value) try{f.focus({preventScroll:true});}catch(x){} },60); return;
@@ -1994,6 +2021,7 @@ document.addEventListener('click',function(e){
   var send=e.target.closest('#send');
   if(send){
     if(!count()){e.preventDefault(); return;}
+    if(!optCheck()){ e.preventDefault(); return; }
     if(!DLV){ e.preventDefault(); dmOk(); return; }
     if(!deliveryValid()){
       e.preventDefault(); setStep(1); dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks();

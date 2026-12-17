@@ -725,7 +725,27 @@
    "sold": false,
    "hidden": false,
    "promoPrice": null,
-   "promoId": ""
+   "promoId": "",
+   "opts": [
+    {
+     "tr": "Buzluk için",
+     "az": "Dondurucu üçün",
+     "ru": "Для морозилки",
+     "en": "For the freezer"
+    },
+    {
+     "tr": "Kızartma",
+     "az": "Qızardılmış",
+     "ru": "Жареные",
+     "en": "Fried"
+    },
+    {
+     "tr": "Haşlama",
+     "az": "Haşlanmış",
+     "ru": "Отварные",
+     "en": "Boiled"
+    }
+   ]
   },
   {
    "id": "girik",
@@ -2663,7 +2683,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 23,
+ "mig": 24,
  "pay": {
   "wa": {
    "on": true
