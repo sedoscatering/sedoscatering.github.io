@@ -223,6 +223,7 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .stmiss{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:#fdecea;border:1.5px solid #e6a49c;color:#8e1f14;font-size:13.5px;line-height:1.35;text-align:left}
 .stmiss ul{margin:4px 0 0;padding-left:18px}.stmiss li{margin:1px 0}
 .stmiss.shk{animation:stshk .35s}@keyframes stshk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.dlp .days .dfull,.days button.dfull{opacity:.55;cursor:not-allowed}.days button.dfull i{color:#c0392b;font-weight:800}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .line .nm{font-weight:800;font-size:15px;line-height:1.25}
 .line .meta{font-size:13px;color:var(--muted)}
@@ -933,7 +934,8 @@ function fixBook(b){
     len:[15,30,60].indexOf(+b.len)>-1?+b.len:30, minDays:[0,1,2,3].indexOf(+b.minDays)>-1?+b.minDays:1,
     fb:{apiKey:str(f.apiKey,60),authDomain:str(f.authDomain,80),projectId:str(f.projectId,60),appId:str(f.appId,80)},
     cap:Math.min(10,Math.max(1,parseInt(b.cap,10)||2)),
-    admin:String(b.admin||'').trim().toLowerCase().slice(0,80)};
+    admin:String(b.admin||'').trim().toLowerCase().slice(0,80),
+    full:(Array.isArray(b.full)?b.full:[]).map(String).filter(function(x,i,a){return /^\d{4}-\d{2}-\d{2}$/.test(x)&&a.indexOf(x)===i;}).sort().slice(-60)};
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(o.admin)) o.admin='';
   if(hm(o.end)<hm(o.start)){o.start='16:00'; o.end='22:00';}
   return o;
@@ -1444,8 +1446,9 @@ function slotId(day,m){return dayKey(day)+'_'+pad(Math.floor(m/60))+pad(m%60);}
 function bookSlots(){var a=[], st=hm(cfg.book.start), en=hm(cfg.book.end), L=slotLen(); for(var m=st;m<=en;m+=L) a.push(m); return a;}
 function slotCap(){return cfg.book.cap||2;}
 function slotN(id){return (BK.cnt&&BK.cnt[id])||0;}
+function dayFull(day){return !!(cfg.book.full&&cfg.book.full.indexOf(dayKey(day))>-1);}
 function isBlocked(day,m){return BK.taken[slotId(day,m)]==='blocked';}
-function isTaken(day,m){var id=slotId(day,m); if(id===BK.mine) return false; return BK.taken[id]==='blocked'||slotN(id)>=slotCap();}
+function isTaken(day,m){var id=slotId(day,m); if(id===BK.mine) return false; return dayFull(day)||BK.taken[id]==='blocked'||slotN(id)>=slotCap();}
 function freeSlots(day,R,e,today){return slotsFor(day,R,e,today).filter(function(m){return !isTaken(day,m);});}
 function slotsFor(day,R,earliest,today){
   var W=cartWin();
@@ -1504,14 +1507,14 @@ function renderDlp(keepScroll){
   var oldDays=b.querySelector('.days'), oldX=oldDays?oldDays.scrollLeft:0;
   var h='<p class="dlp-lb">'+esc(T('pickDay'))+'</p><div class="days" role="group" aria-label="'+esc(T('pickDay'))+'">';
   for(var d=today;d<=k.last;d+=DAY){
-    if(!freeSlots(d,R,e,today).length) continue;
     var wd=(new Date(d).getUTCDay()+6)%7;
+    if(!freeSlots(d,R,e,today).length){ if(bookOn()&&dayFull(d)&&slotsFor(d,R,e,today).length) h+='<button type="button" class="dfull" disabled aria-label="'+esc(fDay(d))+' · '+esc(BSTR[lang].fullN)+'"><small>'+esc(fWd(wd))+'</small><b>'+new Date(d).getUTCDate()+'</b><i>'+esc(BSTR[lang].fullN)+'</i></button>'; continue; }
     h+='<button type="button" data-dl="day" data-v="'+d+'" aria-pressed="'+(d===deliv.date)+'" aria-label="'+esc(fDay(d))+'">'+
       '<small>'+esc(fWd(wd))+'</small><b>'+new Date(d).getUTCDate()+'</b><i>'+esc(shortMon(d))+'</i></button>';
   }
   h+='</div><p class="dnote dnp">'+(DLV==='pickup'?'🏠 '+esc(DM[lang].pickNote):'🛵 '+esc(DNOTE[lang]))+'</p><p class="dlp-lb">'+esc(T('pickTime'))+' — '+esc(fDay(deliv.date))+' · '+esc(T('tz'))+'</p><div class="slots" role="group" aria-label="'+esc(T('pickTime'))+'">';
   h+=slotsFor(deliv.date,R,e,today).map(function(v){ var tk=isTaken(deliv.date,v);
-    return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(isBlocked(deliv.date,v)?BSTR[lang].full:BSTR[lang].fullN)+'</small>':'')+'</button>';}).join('');
+    return '<button type="button" data-dl="slot" data-v="'+v+'"'+(tk?' disabled class="tk"':'')+' aria-pressed="'+(v===deliv.time)+'">'+slotLabel(v)+(tk?'<small>'+esc(BSTR[lang].fullN)+'</small>':'')+'</button>';}).join('');
   h+='</div>';
   b.innerHTML=h;
   var days=b.querySelector('.days'), sd=days.querySelector('[aria-pressed="true"]');
@@ -2581,7 +2584,10 @@ function calView(){
     if(blk) anyBlk=true; else free++;
     h+='<div class="bkrow '+(blk?'blocked':os.length?'booked':'free')+'"><b>'+slotLabel(m)+'</b><span>'+(blk?'Kapalı':slotN(id)?'<em class="bkn">'+slotN(id)+'/'+slotCap()+'</em> ':'')+(blk?'':os.length?os.map(function(o){return esc(o.name)+(o.status==='pending'?' (bekliyor)':'');}).join(', '):'—')+'</span>'+
       '<button class="pbtn sec2" type="button" data-pa="'+(blk?'bk-unblock':'bk-block')+'" data-v="'+m+'">'+(blk?'Aç':'Kapat')+'</button></div>'; });
-  h+='</div><div class="bkb" style="margin-top:8px">'+(free?'<button class="pbtn sec2" type="button" data-pa="bk-blockday">Bu günün tüm saatlerini kapat</button>':'')+(anyBlk?'<button class="pbtn sec2" type="button" data-pa="bk-unblockday">Kapalı saatleri aç</button>':'')+'</div>';
+  var fk=dayKey(d), isF=cfg.book.full.indexOf(fk)>-1;
+  h+='</div><div class="box'+(isF?' warn':'')+'" style="margin-top:10px"><p class="note" style="margin:0 0 8px">'+(isF?'<b>Bu gün müşterilere “Dolu” görünüyor.</b> Kimse bu güne sipariş veremez.':'Yoğun bir gün mü? Bu günü müşterilere <b>“Dolu”</b> gösterebilirsiniz; istediğiniz zaman geri açarsınız.')+'</p>'+
+    '<button class="pbtn '+(isF?'ok':'sec2')+' full" type="button" data-pa="bk-fullday" data-v="'+fk+'">'+(isF?'Günü aç (siparişe aç)':'Bu günü “Dolu” göster')+'</button></div>';
+  h+='<div class="bkb" style="margin-top:8px">'+(free?'<button class="pbtn sec2" type="button" data-pa="bk-blockday">Bu günün tüm saatlerini kapat</button>':'')+(anyBlk?'<button class="pbtn sec2" type="button" data-pa="bk-unblockday">Kapalı saatleri aç</button>':'')+'</div>';
   return h;
 }
 function bookingsTab(){
@@ -2647,6 +2653,8 @@ function admAction(a,t){
       return b.commit().then(function(){ADM.move=null;}); },'Tarih değiştirildi ✓'); return true; }
   if(a==='bk-block'||a==='bk-unblock'){ var d=ADM.day, sid=slotId(d,+v);
     admDo(function(){ return a==='bk-block'?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''}):(slotN(sid)>0?db.collection('slots').doc(sid).set({day:dayKey(d),start:sid.split('_')[1],state:'open',n:slotN(sid),last:''}):db.collection('slots').doc(sid).delete()); },a==='bk-block'?'Aralık kapatıldı':'Aralık açıldı'); return true; }
+  if(a==='bk-fullday'){ var fl=cfg.book.full.filter(function(x){return x!==v;}); if(fl.length===cfg.book.full.length) fl.push(v);
+    cfg.book.full=fl.sort(); cfg.book=fixBook(cfg.book); commit(true); if(GH) ghPublish(); else { renderPanel(); setStat('Kaydedildi — şimdi Yayınla'); } return; }
   if(a==='bk-blockday'||a==='bk-unblockday'){ var d2=ADM.day;
     admDo(function(){ var b=db.batch(); bookSlots().forEach(function(m){ var sid=slotId(d2,m), st=BK.taken[sid];
       if(a==='bk-blockday'&&st!=='blocked') b.set(db.collection('slots').doc(sid),{day:dayKey(d2),start:sid.split('_')[1],state:'blocked',n:slotN(sid),last:''});

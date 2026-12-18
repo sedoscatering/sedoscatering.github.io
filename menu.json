@@ -2775,7 +2775,10 @@
    "appId": "1:210187614609:web:2d8c564d439edf4a51c230"
   },
   "cap": 2,
-  "admin": "sedoscatering@gmail.com"
+  "admin": "sedoscatering@gmail.com",
+  "full": [
+   "2026-12-20"
+  ]
  },
  "story": [
   "sarma",
