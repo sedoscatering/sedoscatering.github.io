@@ -810,7 +810,7 @@ var STR={
 var PILL=['#e6d6c3','#efd3c2','#e0d5df','#d6dfd0','#e9e1c9'];
 var DEF_THEME={primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',wa:'#1d8a52',ink:'#23251a'};
 var DEF_LAYOUT={cardMin:210,mobileCols:2,textScale:100,tagScale:100,tagText:100,radius:16,cart:true,stories:true};
-var DEF_ORDER={kgStep:0.5,kgMin:1,lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[],lateOn:true,lateAfter:'17:00',lateNext:'17:00'};
+var DEF_ORDER={kgStep:1,kgMin:1,lead:6,open:'10:00',close:'22:00',maxDays:30,closed:[],lateOn:true,lateAfter:'17:00',lateNext:'17:00'};
 var PRESETS=[
  {id:'sedos',name:'Sedoş (zeytin & kiremit)',t:{primary:'#34432a',tag:'#c0612b',add:'#34432a',accent:'#b8945a',bg:'#f7f3ec',card:'#fffdf9',ink:'#23251a'}},
  {id:'orman',name:'Orman',t:{primary:'#1f4d3a',tag:'#2e7d4f',add:'#1f4d3a',accent:'#b9974a',bg:'#eef2ee',card:'#fbfdfb',ink:'#17261f'}},
@@ -1053,7 +1053,8 @@ function normalize(c){
   if(!(+c.mig>=28)&&!c.items.some(function(x){return x.id==='ekler';})){ var sk=-1; c.items.forEach(function(x,n){ if(x.id==='sutlac') sk=n; }); if(sk>-1){ var ek=JSON.parse(JSON.stringify(c.items[sk])); ek.id='ekler'; ek.name={"tr": "Ekler", "az": "Ekler", "ru": "Эклер", "en": "Eclair"}; ek.desc={tr:'',az:'',ru:'',en:''}; ek.price=3; ek.unit='pc'; ek.img=''; ek.full=''; ek.qMin=10; ek.qStep=5; ek.pop=false; ek.sold=false; ek.hidden=false; ek.stock=null; ek.promoPrice=null; ek.promoId=''; ek.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(sk+1,0,ek); } }
   if(!(+c.mig>=29)){ c.items.forEach(function(i){ if(i.id==='ekler'&&!i.img) i.img='img/ekler.jpg'; }); }
   if(!(+c.mig>=30)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'&&!i.parts) i.parts="Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet"; if(i.id==='yeni-il-10'&&!i.parts) i.parts="Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet"; }); }
-  c.mig=30;
+  if(!(+c.mig>=31)){ if(c.order) c.order.kgStep=1; }
+  c.mig=31;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

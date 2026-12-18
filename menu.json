@@ -2708,7 +2708,7 @@
   }
  ],
  "order": {
-  "kgStep": 0.5,
+  "kgStep": 1,
   "kgMin": 1,
   "lead": 6,
   "open": "10:00",
@@ -2730,7 +2730,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 30,
+ "mig": 31,
  "pay": {
   "wa": {
    "on": true
