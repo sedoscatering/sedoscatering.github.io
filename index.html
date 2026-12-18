@@ -985,7 +985,7 @@ function normalize(c){
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,opts:(Array.isArray(i.opts)?i.opts:[]).slice(0,6).map(lobj).filter(function(o){return o.tr&&o.tr.trim();}),
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,parts:String(i.parts||'').slice(0,1500),opts:(Array.isArray(i.opts)?i.opts:[]).slice(0,6).map(lobj).filter(function(o){return o.tr&&o.tr.trim();}),
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -1052,7 +1052,8 @@ function normalize(c){
   if(!(+c.mig>=27)){ c.items.forEach(function(i){ if(i.id==='sarma'&&i.name&&i.name.tr==='Sarma') i.name={"tr": "Zeytinyağlı Sarma", "az": "Zeytun yağlı yarpaq sarması", "ru": "Долма в виноградных листьях на оливковом масле", "en": "Stuffed Grape Leaves with Olive Oil"}; }); }
   if(!(+c.mig>=28)&&!c.items.some(function(x){return x.id==='ekler';})){ var sk=-1; c.items.forEach(function(x,n){ if(x.id==='sutlac') sk=n; }); if(sk>-1){ var ek=JSON.parse(JSON.stringify(c.items[sk])); ek.id='ekler'; ek.name={"tr": "Ekler", "az": "Ekler", "ru": "Эклер", "en": "Eclair"}; ek.desc={tr:'',az:'',ru:'',en:''}; ek.price=3; ek.unit='pc'; ek.img=''; ek.full=''; ek.qMin=10; ek.qStep=5; ek.pop=false; ek.sold=false; ek.hidden=false; ek.stock=null; ek.promoPrice=null; ek.promoId=''; ek.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(sk+1,0,ek); } }
   if(!(+c.mig>=29)){ c.items.forEach(function(i){ if(i.id==='ekler'&&!i.img) i.img='img/ekler.jpg'; }); }
-  c.mig=29;
+  if(!(+c.mig>=30)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'&&!i.parts) i.parts="Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet"; if(i.id==='yeni-il-10'&&!i.parts) i.parts="Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet"; }); }
+  c.mig=30;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
