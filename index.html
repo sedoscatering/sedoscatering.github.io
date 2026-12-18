@@ -220,6 +220,9 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .opts.need button{border-color:#c0392b}
 .opts .optmiss{flex-basis:100%;font-size:12.5px;font-weight:700;color:#c0392b}
 .line .lopt{grid-column:1/-1}.line .lopt .opts{margin:2px 0 0}
+.stmiss{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:#fdecea;border:1.5px solid #e6a49c;color:#8e1f14;font-size:13.5px;line-height:1.35;text-align:left}
+.stmiss ul{margin:4px 0 0;padding-left:18px}.stmiss li{margin:1px 0}
+.stmiss.shk{animation:stshk .35s}@keyframes stshk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .line .nm{font-weight:800;font-size:15px;line-height:1.25}
 .line .meta{font-size:13px;color:var(--muted)}
@@ -673,6 +676,7 @@ img.fi.ld{opacity:1;animation:none}
   </div>
   <div class="sh-foot">
     <div class="tot"><span id="sh-est"></span><b id="sh-total"></b></div>
+    <div id="stmiss" class="stmiss" role="alert" hidden></div>
     <button class="btn wa stnext" id="stnext" type="button" data-act="st2"><span id="stnext-t"></span> →</button>
     <a class="btn wa" id="send" href="#" target="_blank" rel="noopener noreferrer">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -1398,7 +1402,7 @@ function renderBar(){
   $('#bar').hidden=!on; if($('#fab')) $('#fab').hidden=on;
   $('#cnt').textContent=n; $('#btotal').textContent=fmt(total()); $('#bitems').textContent=T('items')(n);
 }
-function renderSheet(){
+function renderSheet(){ setTimeout(function(){ showMiss(false); },0);
   var now=wallNow(), its=cartItems();
   $('#sh-list').innerHTML=its.length?its.map(function(it){
     var q=cart[it.id], p=effPrice(it,now);
@@ -1476,7 +1480,7 @@ function syncDeliv(){
 }
 var dlpOpen=false, dlpFocus=null;
 var CAL_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M12 13v3l2 1.2"/></svg>';
-function renderDelivery(){
+function renderDelivery(){ setTimeout(function(){ showMiss(false); },0);
   var box=$('#dl'); if(!box||$('#sheet').hidden) return;
   $('#dm-wrap').innerHTML=dmHTML(); $('#dl-t').textContent=DLV==='pickup'?DM[lang].pickTitle:T('dlTitle');
   var k=syncDeliv(); lastEarliest=k.e;
@@ -1562,6 +1566,17 @@ function optHTML(it,ln){ if(!it.opts||!it.opts.length||blocked(it)||!cfg.layout.
     (miss&&OPTNEED?'<span class="optmiss">'+esc(OPTSTR.need[lang])+'</span>':'')+'</div>'; }
 var OPTNEED=false;
 function optMissing(){ return cartItems().filter(function(it){return it.opts&&it.opts.length&&!optOf(it);}); }
+var MISS={t:{tr:'Devam etmek için eksik bilgileri tamamlayın:',az:'Davam etmək üçün çatışmayan məlumatları tamamlayın:',ru:'Чтобы продолжить, заполните недостающее:',en:'To continue, please complete:'},
+  opt:{tr:'hazırlama şeklini seçin',az:'hazırlanma üsulunu seçin',ru:'выберите способ приготовления',en:'choose how it should be prepared'},
+  dm:{tr:'Teslimat şeklini seçin',az:'Çatdırılma üsulunu seçin',ru:'Выберите способ получения',en:'Choose a delivery method'},
+  time:{tr:'Gün ve saat seçin',az:'Gün və saat seçin',ru:'Выберите день и время',en:'Choose a day and time'}};
+var MISSON=false;
+function missList(){ var a=optMissing().map(function(it){return L(it.name)+': '+MISS.opt[lang];});
+  if(!DLV) a.push(MISS.dm[lang]); else if(!deliveryValid()) a.push(MISS.time[lang]); return a; }
+function showMiss(on){ var b=$('#stmiss'); if(!b) return; if(on) MISSON=true; if(!MISSON) return;
+  var a=(SHSTEP===1&&count())?missList():[]; if(!a.length){ b.hidden=true; MISSON=false; return; }
+  b.innerHTML='<b>'+esc(MISS.t[lang])+'</b><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; b.hidden=false;
+  if(on){ b.classList.remove('shk'); void b.offsetWidth; b.classList.add('shk'); } }
 function optCheck(){ var m=optMissing(); if(!m.length) return true; OPTNEED=true; setStep(1); renderSheet();
   var el=$('#sh-list .opts.need'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
 function refreshCard(id){var it=byId[id]; if(!it) return; $$('.act[data-for]').forEach(function(el){if(el.getAttribute('data-for')===id) el.innerHTML=actHTML(it);});}
@@ -1762,7 +1777,7 @@ var STEPT={tr:{next:'İleri',back:'Sepete dön',info:'Bilgileriniz',when:'Gönde
  ru:{next:'Далее',back:'Назад к корзине',info:'Ваши данные',when:'Отправка',tot:'Итого'},en:{next:'Next',back:'Back to cart',info:'Your details',when:'Dispatch',tot:'Total'}};
 var SHSTEP=1;
 function setStep(n){
-  SHSTEP=n; var sh=$('#sheet'); if(!sh) return; sh.setAttribute('data-step',n);
+  SHSTEP=n; var sh=$('#sheet'); if(!sh) return; sh.setAttribute('data-step',n); if(n!==1){ var mb=$('#stmiss'); if(mb) mb.hidden=true; MISSON=false; }
   var t=STEPT[lang]; $('#stnext-t').textContent=t.next; $('#stback-t').textContent=t.back; $('#st2-t').textContent=t.info;
   if(n===2){ $('#stsum').innerHTML='<b>'+esc(DM[lang].msg)+':</b> '+esc(dmMsg(lang))+'<br><b>'+esc(DLV==='pickup'?DM[lang].pickTitle:t.when)+':</b> '+esc(dlShort(lang))+'<br><b>'+esc(t.tot)+':</b> '+esc(fmt(total(wallNow()))); }
   var b=$('#sh-body'); if(b) b.scrollTop=0;
@@ -2018,10 +2033,11 @@ document.addEventListener('click',function(e){
     if(!optMissing().length) OPTNEED=false; if(!$('#sheet').hidden) renderSheet(); return; }
   if(e.target.closest('[data-act="st2"]')){
     if(!count()) return;
+    showMiss(true);
     if(!optCheck()) return;
     if(!dmOk()) return;
     if(!deliveryValid()){ dlNeed=true; deliv.time=-1; renderDelivery(); syncLinks(); var dd=$('#dl'); if(dd&&dd.scrollIntoView) dd.scrollIntoView({block:'center',behavior:'smooth'}); openDlp(); return; }
-    setStep(2); setTimeout(function(){ var f=$('#f-nm'); if(f&&!f.value) try{f.focus({preventScroll:true});}catch(x){} },60); return;
+    showMiss(false); setStep(2); setTimeout(function(){ var f=$('#f-nm'); if(f&&!f.value) try{f.focus({preventScroll:true});}catch(x){} },60); return;
   }
   var send=e.target.closest('#send');
   if(send){
