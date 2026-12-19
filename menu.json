@@ -1868,7 +1868,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "",
+   "img": "img/pogaca.jpg",
    "full": "",
    "type": "std",
    "qMin": 1,
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 32,
+ "mig": 33,
  "pay": {
   "wa": {
    "on": true

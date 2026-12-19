@@ -1071,7 +1071,8 @@ function normalize(c){
     if(zi>-1&&!c.items.some(function(x){return x.id==='zeytinli-pogaca';})){ var z=JSON.parse(JSON.stringify(c.items[zi])); z.id='zeytinli-pogaca'; z.name={"tr": "Zeytinli Poğaça", "az": "Zeytunlu poğaça", "ru": "Погача с оливками", "en": "Olive Pogaca"}; z.desc={tr:'',az:'',ru:'',en:''}; z.img=''; z.full=''; z.price=30; z.pop=false; z.sold=false; z.hidden=false; z.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(zi+1,0,z); }
     if(c.pay&&c.pay.transfer){ c.pay.transfer.card=''; }
   }
-  c.mig=32;
+  if(!(+c.mig>=33)){ var pi=''; c.items.forEach(function(i){ if(i.id==='pogaca') pi=i.img; }); c.items.forEach(function(i){ if(i.id==='zeytinli-pogaca'&&!i.img&&pi) i.img=pi; }); }
+  c.mig=33;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
