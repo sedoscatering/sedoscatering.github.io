@@ -352,11 +352,14 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .pm.nohero{padding-top:30px}
 
 /* consent */
-.consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:72;max-width:560px;margin:0 auto;background:#1f1f16;color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-.consent p{flex:1 1 220px;font-size:13.5px;line-height:1.4}
-.consent button{min-height:40px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14px}
-.consent .ok{background:#fff;color:#1f1f16}
-.consent .no{border:1.5px solid rgba(255,255,255,.5)}
+.consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:72;max-width:520px;margin:0 auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--accent);border-radius:18px;padding:14px 14px 12px;box-shadow:0 14px 38px rgba(0,0,0,.22)}
+.consent p{font-size:13.5px;line-height:1.45;margin:0 0 11px;color:var(--ink)}
+.consent p:before{content:"🍪 ";}
+.consent .cbt{display:flex;gap:8px}
+.consent button{min-height:44px;border-radius:999px;font-weight:800;font-size:14.5px;font-family:inherit;cursor:pointer}
+.consent .ok{flex:2;background:var(--wa);color:var(--on-wa);border:0;box-shadow:0 6px 16px rgba(29,138,82,.35)}
+.consent .ok:active{transform:scale(.98)}
+.consent .no{flex:1;background:transparent;color:var(--muted);border:1.5px solid var(--line);font-weight:700}
 
 /* ---------- owner-only editor ---------- */
 .ped{position:fixed;inset:0;z-index:95;background:rgba(15,15,8,.62);display:flex;align-items:center;justify-content:center;padding:10px}
@@ -1054,7 +1057,21 @@ function normalize(c){
   if(!(+c.mig>=29)){ c.items.forEach(function(i){ if(i.id==='ekler'&&!i.img) i.img='img/ekler.jpg'; }); }
   if(!(+c.mig>=30)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'&&!i.parts) i.parts="Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet"; if(i.id==='yeni-il-10'&&!i.parts) i.parts="Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet"; }); }
   if(!(+c.mig>=31)){ if(c.order) c.order.kgStep=1; }
-  c.mig=31;
+  if(!(+c.mig>=32)){
+    var PKG=function(i,n,pr){ i.unit='custom'; i.unitText={tr:n+' adet',az:n+' ədəd',ru:n+' шт',en:n+' pcs'}; i.price=pr; i.qMin=1; i.qStep=1; i.promoPrice=null; i.promoId=''; };
+    var zi=-1;
+    c.items.forEach(function(i,k){
+      if(i.id==='tuzlu-kurabiye'||i.id==='hashasli-pogaca'||i.id==='dereotlu-pogaca') PKG(i,20,25);
+      if(i.id==='pogaca'){ PKG(i,20,25); if(i.name&&i.name.tr==='Poğaça') i.name={"tr": "Peynirli Poğaça", "az": "Pendirli poğaça", "ru": "Погача с сыром", "en": "Cheese Pogaca"}; zi=k; }
+      if(i.id==='mini-pizza') PKG(i,10,30);
+      if(i.id==='biberli-ekmek') PKG(i,20,35);
+      if(i.id==='browni-kurabiye') PKG(i,20,35);
+      if(i.id==='pisi'){ i.unit='pc'; i.price=1.25; i.qMin=20; i.qStep=5; i.unitText={tr:'',az:'',ru:'',en:''}; }
+    });
+    if(zi>-1&&!c.items.some(function(x){return x.id==='zeytinli-pogaca';})){ var z=JSON.parse(JSON.stringify(c.items[zi])); z.id='zeytinli-pogaca'; z.name={"tr": "Zeytinli Poğaça", "az": "Zeytunlu poğaça", "ru": "Погача с оливками", "en": "Olive Pogaca"}; z.desc={tr:'',az:'',ru:'',en:''}; z.img=''; z.full=''; z.price=30; z.pop=false; z.sold=false; z.hidden=false; z.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(zi+1,0,z); }
+    if(c.pay&&c.pay.transfer){ c.pay.transfer.card=''; }
+  }
+  c.mig=32;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -2139,7 +2156,7 @@ function renderConsent(){
   var box=$('#consent');
   if(!trackingPossible()||consentVal()){box.hidden=true; return;}
   box.setAttribute('aria-label',T('consent'));
-  box.innerHTML='<p>'+esc(T('consent'))+'</p><button type="button" class="no" data-consent="no">'+esc(T('decline'))+'</button><button type="button" class="ok" data-consent="yes">'+esc(T('accept'))+'</button>';
+  box.innerHTML='<p>'+esc(T('consent'))+'</p><div class="cbt"><button type="button" class="no" data-consent="no">'+esc(T('decline'))+'</button><button type="button" class="ok" data-consent="yes">✓ '+esc(T('accept'))+'</button></div>';
   box.hidden=false;
 }
 document.addEventListener('click',function(e){
