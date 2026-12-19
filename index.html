@@ -1073,7 +1073,8 @@ function normalize(c){
   }
   if(!(+c.mig>=33)){ var pi=''; c.items.forEach(function(i){ if(i.id==='pogaca') pi=i.img; }); c.items.forEach(function(i){ if(i.id==='zeytinli-pogaca'&&!i.img&&pi) i.img=pi; }); }
   if(!(+c.mig>=34)){ c.items.forEach(function(i){ if(['icli-kofte','ekler','perasski','pisi'].indexOf(i.id)>-1&&i.unit==='pc'&&+i.qMin>1){ var n=+i.qMin; i.price=Math.round(i.price*n*100)/100; i.unit='custom'; i.unitText={tr:n+' adet',az:n+' ədəd',ru:n+' шт',en:n+' pcs'}; i.qMin=1; i.qStep=1; if(i.promoPrice) i.promoPrice=null; } }); }
-  c.mig=34;
+  if(!(+c.mig>=35)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='custom'&&i.unitText&&i.unitText.tr==='10 adet'){ i.unit='pc'; i.price=Math.round(i.price/10*100)/100; i.unitText={tr:'',az:'',ru:'',en:''}; i.qMin=10; i.qStep=5; } }); }
+  c.mig=35;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

@@ -699,13 +699,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
-   "unit": "custom",
+   "price": 3,
+   "unit": "pc",
    "unitText": {
-    "tr": "10 adet",
-    "az": "10 ədəd",
-    "ru": "10 шт",
-    "en": "10 pcs"
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
    },
    "badge": {
     "text": {},
@@ -721,8 +721,8 @@
    "img": "img/icli-kofte.jpg",
    "full": "",
    "type": "std",
-   "qMin": 1,
-   "qStep": 1,
+   "qMin": 10,
+   "qStep": 5,
    "pop": true,
    "sold": false,
    "hidden": false,
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 34,
+ "mig": 35,
  "pay": {
   "wa": {
    "on": true
