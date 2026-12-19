@@ -699,13 +699,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 3,
-   "unit": "pc",
+   "price": 30,
+   "unit": "custom",
    "unitText": {
-    "tr": "",
-    "az": "",
-    "ru": "",
-    "en": ""
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -721,8 +721,8 @@
    "img": "img/icli-kofte.jpg",
    "full": "",
    "type": "std",
-   "qMin": 10,
-   "qStep": 5,
+   "qMin": 1,
+   "qStep": 1,
    "pop": true,
    "sold": false,
    "hidden": false,
@@ -1759,13 +1759,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 3,
-   "unit": "pc",
+   "price": 30,
+   "unit": "custom",
    "unitText": {
-    "tr": "",
-    "az": "",
-    "ru": "",
-    "en": ""
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -1781,8 +1781,8 @@
    "img": "img/ekler.jpg",
    "full": "",
    "type": "std",
-   "qMin": 10,
-   "qStep": 5,
+   "qMin": 1,
+   "qStep": 1,
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -2074,13 +2074,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 1.5,
-   "unit": "pc",
+   "price": 30.0,
+   "unit": "custom",
    "unitText": {
-    "tr": "",
-    "az": "",
-    "ru": "",
-    "en": ""
+    "tr": "20 adet",
+    "az": "20 ədəd",
+    "ru": "20 шт",
+    "en": "20 pcs"
    },
    "badge": {
     "text": {},
@@ -2096,8 +2096,8 @@
    "img": "img/perasski.jpg",
    "full": "",
    "type": "std",
-   "qMin": 20,
-   "qStep": 5,
+   "qMin": 1,
+   "qStep": 1,
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -2119,13 +2119,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 1.25,
-   "unit": "pc",
+   "price": 25.0,
+   "unit": "custom",
    "unitText": {
-    "tr": "",
-    "az": "",
-    "ru": "",
-    "en": ""
+    "tr": "20 adet",
+    "az": "20 ədəd",
+    "ru": "20 шт",
+    "en": "20 pcs"
    },
    "badge": {
     "text": {},
@@ -2141,8 +2141,8 @@
    "img": "img/pisi.jpg",
    "full": "",
    "type": "std",
-   "qMin": 20,
-   "qStep": 5,
+   "qMin": 1,
+   "qStep": 1,
    "pop": false,
    "sold": false,
    "hidden": false,
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 33,
+ "mig": 34,
  "pay": {
   "wa": {
    "on": true
