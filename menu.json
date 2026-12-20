@@ -2693,7 +2693,7 @@
  "promos": [
   {
    "id": "pyeniil2027",
-   "active": true,
+   "active": false,
    "title": {
     "tr": "Yeni Yıl Tepsisi 2027 — 200 AZN’den",
     "az": "Yeni İl Tepsisi 2027 — 200 AZN-dən",
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 35,
+ "mig": 36,
  "pay": {
   "wa": {
    "on": true
