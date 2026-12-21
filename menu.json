@@ -218,7 +218,7 @@
    "qStep": 1,
    "pop": false,
    "sold": false,
-   "hidden": false,
+   "hidden": true,
    "promoPrice": null,
    "promoId": "",
    "parts": "Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet"
@@ -269,7 +269,7 @@
    "qStep": 1,
    "pop": false,
    "sold": false,
-   "hidden": false,
+   "hidden": true,
    "promoPrice": 350,
    "promoId": "pyeniil2027",
    "parts": "Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet"
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 36,
+ "mig": 37,
  "pay": {
   "wa": {
    "on": true

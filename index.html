@@ -1076,7 +1076,8 @@ function normalize(c){
   if(!(+c.mig>=34)){ c.items.forEach(function(i){ if(['icli-kofte','ekler','perasski','pisi'].indexOf(i.id)>-1&&i.unit==='pc'&&+i.qMin>1){ var n=+i.qMin; i.price=Math.round(i.price*n*100)/100; i.unit='custom'; i.unitText={tr:n+' adet',az:n+' ədəd',ru:n+' шт',en:n+' pcs'}; i.qMin=1; i.qStep=1; if(i.promoPrice) i.promoPrice=null; } }); }
   if(!(+c.mig>=35)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='custom'&&i.unitText&&i.unitText.tr==='10 adet'){ i.unit='pc'; i.price=Math.round(i.price/10*100)/100; i.unitText={tr:'',az:'',ru:'',en:''}; i.qMin=10; i.qStep=5; } }); }
   if(!(+c.mig>=36)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.active=false; }); }
-  c.mig=36;
+  if(!(+c.mig>=37)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.hidden=true; }); }
+  c.mig=37;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1960,7 +1961,8 @@ function lev1(a,b){ // edit distance <=1 ?
 }
 var SIDX=null;
 function buildIdx(){
-  SIDX=cfg.items.filter(showable).map(function(i){
+  var vis={}; visibleCats().forEach(function(c){ catItems(c).forEach(function(i){ vis[i.id]=1; }); });
+  SIDX=cfg.items.filter(function(i){ return showable(i)&&vis[i.id]; }).map(function(i){
     var cat=cfg.cats.filter(function(c){return c.id===i.cat;})[0];
     var cur=fold(L(i.name)), all=LANGS.map(function(l){return fold(i.name[l]);}).join(' ');
     var extra=LANGS.map(function(l){return fold(i.desc&&i.desc[l])+' '+fold(cat&&cat.name[l])+' '+fold(i.badge&&i.badge.text&&i.badge.text[l]);}).join(' ');
