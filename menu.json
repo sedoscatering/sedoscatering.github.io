@@ -699,7 +699,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 3,
+   "price": 3.5,
    "unit": "pc",
    "unitText": {
     "tr": "",
@@ -2775,7 +2775,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 38,
+ "mig": 39,
  "pay": {
   "wa": {
    "on": true
