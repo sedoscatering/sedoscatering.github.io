@@ -1077,7 +1077,8 @@ function normalize(c){
   if(!(+c.mig>=35)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='custom'&&i.unitText&&i.unitText.tr==='10 adet'){ i.unit='pc'; i.price=Math.round(i.price/10*100)/100; i.unitText={tr:'',az:'',ru:'',en:''}; i.qMin=10; i.qStep=5; } }); }
   if(!(+c.mig>=36)){ c.promos.forEach(function(p){ if(p.id==='pyeniil2027') p.active=false; }); }
   if(!(+c.mig>=37)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.hidden=true; }); }
-  c.mig=37;
+  if(!(+c.mig>=38)){ c.items.forEach(function(i){ if(i.id==='peynir-topu'||i.id==='kanepe'){ i.price=i.id==='kanepe'?35:30; i.unit='custom'; i.unitText={tr:'20 adet',az:'20 ədəd',ru:'20 шт',en:'20 pcs'}; } if(i.id==='makarna-salatasi') i.price=30; }); }
+  c.mig=38;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
