@@ -1079,7 +1079,8 @@ function normalize(c){
   if(!(+c.mig>=37)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.hidden=true; }); }
   if(!(+c.mig>=38)){ c.items.forEach(function(i){ if(i.id==='peynir-topu'||i.id==='kanepe'){ i.price=i.id==='kanepe'?35:30; i.unit='custom'; i.unitText={tr:'20 adet',az:'20 ədəd',ru:'20 шт',en:'20 pcs'}; } if(i.id==='makarna-salatasi') i.price=30; }); }
   if(!(+c.mig>=39)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'&&i.unit==='pc') i.price=3.5; }); }
-  c.mig=39;
+  if(!(+c.mig>=40)){ var MR={"tr": ["Kuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr", "Karışık Kuru Dolma (yarı patlıcan, yarı biber) — 1 kg"], "az": ["Quru badımcan dolması — 500 q\nQuru bibər dolması — 500 q", "Qarışıq quru dolma (yarısı badımcan, yarısı bibər) — 1 kq"], "ru": ["Сушёные баклажаны, фаршированные — 500 г\nСушёный перец, фаршированный — 500 г", "Ассорти сушёной долмы (пополам баклажан и перец) — 1 кг"], "en": ["Stuffed Dried Eggplants — 500 g\nStuffed Dried Peppers — 500 g", "Mixed Stuffed Dried Vegetables (half eggplant, half pepper) — 1 kg"]}; c.items.forEach(function(i){ if(i.id==='maras'&&i.desc) Object.keys(MR).forEach(function(k){ if(typeof i.desc[k]==='string') i.desc[k]=i.desc[k].replace(MR[k][0],MR[k][1]); }); }); }
+  c.mig=40;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
