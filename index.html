@@ -221,7 +221,20 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .opts button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
 .opts.need button{border-color:#c0392b}
 .opts .optmiss{flex-basis:100%;font-size:12.5px;font-weight:700;color:#c0392b}
-.line .lopt{grid-column:1/-1}.line .lopt .opts{margin:2px 0 0}
+.line .lopt{grid-column:1/-1}
+.mix .mxb{border:1.5px solid var(--line);background:var(--card);color:var(--primary);border-radius:999px;padding:6px 12px;font:700 13px var(--sans);margin-top:4px;cursor:pointer}
+.mix .mxs{font-size:12.5px;color:var(--muted,#5b6b62);margin:2px 0 2px;line-height:1.35}.mix .mxs b{color:var(--primary)}
+.mix.open{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;background:var(--card)}
+.mix .mxh{font-size:12.5px;color:var(--muted,#5b6b62);margin:0 0 6px;line-height:1.35}
+.mix .mxr{display:grid;grid-template-columns:1fr auto 76px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.mix .mxn{font-size:13.5px;font-weight:600}.mix .mxq{font-size:13px;font-weight:700;white-space:nowrap}
+.mix .mxst{display:flex;gap:6px;justify-content:flex-end}
+.mix .mxst button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font:700 18px/1 var(--sans);color:var(--ink);cursor:pointer;padding:0}
+.mix .mxst button:disabled{opacity:.35;cursor:default}
+.mix .mxl{margin:6px 0 0;font-size:13px;font-weight:700;color:#b45309}
+.mix .mxa{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.mix .mxr0{border:0;background:none;color:var(--muted,#5b6b62);text-decoration:underline;font:600 12.5px var(--sans);cursor:pointer;padding:4px 0}
+.mix .mxok{border:0;background:var(--primary);color:#fff;border-radius:999px;padding:8px 18px;font:800 13.5px var(--sans);cursor:pointer}.mix .mxok:disabled{opacity:.45;cursor:default}.line .lopt .opts{margin:2px 0 0}
 .stmiss{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:#fdecea;border:1.5px solid #e6a49c;color:#8e1f14;font-size:13.5px;line-height:1.35;text-align:left}
 .stmiss ul{margin:4px 0 0;padding-left:18px}.stmiss li{margin:1px 0}
 .stmiss.shk{animation:stshk .35s}@keyframes stshk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
@@ -855,6 +868,11 @@ function IMS(u){return PREV[u]||u;}
 function safeImg(u){u=String(u||''); return (/^img\/[A-Za-z0-9._-]+$/.test(u)||/^\/_blob\/[A-Za-z0-9._~:@+-]+$/.test(u)||/^https:\/\/[^\s"'<>]+$/.test(u))?u:'';}
 function onColor(h){h=hex(h,'#000000'); var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
   function f(c){return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);} var l=.2126*f(r)+.7152*f(g)+.0722*f(b); return l>.45?'#1b1b10':'#ffffff';}
+function fixMix(m){ if(!m||typeof m!=='object'||!Array.isArray(m.opts)) return null;
+  var pr=function(a){return (Array.isArray(a)?a:[]).filter(function(x){return x&&idOk(x.id)&&+x.q>0;}).slice(0,8).map(function(x){return {id:x.id,q:Math.round(+x.q*1000)/1000};});};
+  var o=pr(m.opts), sl=Math.round(+m.slots); if(o.length<2||!(sl>=1&&sl<=10)) return null;
+  var d=o.map(function(x,k){var v=Math.round(+((m.def||[])[k])); return v>=0&&v<=sl?v:0;}); if(d.reduce(function(a,b){return a+b;},0)!==sl) return null;
+  return {slots:sl,fixed:pr(m.fixed),opts:o,def:d}; }
 function fmtNum(n){n=Math.round(n*100)/100; var t=String(n); return (typeof lang==='string'&&lang!=='en')?t.replace('.',','):t;}
 function fmt(n){return fmtNum(n)+' '+(cfg.brand.currency||'');}
 function handle(s){return String(s||'').replace(/^@+/,'').replace(/[^A-Za-z0-9._]/g,'');}
@@ -991,7 +1009,7 @@ function normalize(c){
   c.items=(Array.isArray(c.items)?c.items:[]).filter(function(i){return i&&idOk(i.id);}).map(function(i){
     var pp=parseFloat(i.promoPrice);
     return {id:i.id,cat:idOk(i.cat)?i.cat:'',name:lobj(i.name),desc:lobj(i.desc),price:num(i.price,0,0,100000),
-      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,parts:String(i.parts||'').slice(0,1500),opts:(Array.isArray(i.opts)?i.opts:[]).slice(0,6).map(lobj).filter(function(o){return o.tr&&o.tr.trim();}),
+      unit:['kg','pc','custom'].indexOf(i.unit)>-1?i.unit:'kg',unitText:lobj(i.unitText),badge:fixBadge(i.badge),win:fixWin(i.win),stock:(i.stock===''||i.stock==null||isNaN(+i.stock))?null:Math.max(0,Math.min(9999,Math.round(+i.stock*100)/100)),img:safeImg(i.img),full:safeImg(i.full)||'',type:i.type==='m'?'m':'std',qMin:[1,2,3,5,10,15,20].indexOf(+i.qMin)>-1?+i.qMin:1,qStep:[1,2,5,10].indexOf(+i.qStep)>-1?+i.qStep:1,parts:String(i.parts||'').slice(0,1500),opts:(Array.isArray(i.opts)?i.opts:[]).slice(0,6).map(lobj).filter(function(o){return o.tr&&o.tr.trim();}),mix:fixMix(i.mix),
       pop:!!i.pop,sold:!!i.sold,hidden:!!i.hidden,promoPrice:(isFinite(pp)&&pp>0)?pp:null,promoId:idOk(i.promoId)?i.promoId:''};});
   c.promos=(Array.isArray(c.promos)?c.promos:[]).filter(function(p){return p&&idOk(p.id);}).map(function(p){
     return {id:p.id,active:!!p.active,title:lobj(p.title),text:lobj(p.text),img:safeImg(p.img),
@@ -1085,7 +1103,8 @@ function normalize(c){
   if(!(+c.mig>=40)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.desc) Object.keys(MR).forEach(function(k){ if(typeof i.desc[k]==='string') i.desc[k]=i.desc[k].replace(MR[k][0],MR[k][1]); }); }); }
   if(!(+c.mig>=41)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.desc) Object.keys(MR).forEach(function(k){ if(typeof i.desc[k]==='string') i.desc[k]=i.desc[k].replace(MR[k][1],MR[k][0]); }); }); }
   if(!(+c.mig>=42)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.hidden=false; }); (c.promos||[]).forEach(function(p){ if(p.id==='pyeniil2027') p.active=true; }); }
-  c.mig=42;
+  if(!(+c.mig>=43)){ c.items.forEach(function(i){ if(i.id==='maras'&&!i.mix) i.mix={slots:4,fixed:[{id:'icli-kofte',q:7}],opts:[{id:'sarma',q:0.5},{id:'kuru-patlican',q:0.5},{id:'kuru-biber',q:0.5},{id:'cig-kofte',q:0.5},{id:'icli-kofte',q:5}],def:[1,1,1,1,0]}; }); }
+  c.mig=43;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
@@ -1441,7 +1460,7 @@ function renderSheet(){ setTimeout(function(){ showMiss(false); },0);
   var now=wallNow(), its=cartItems();
   $('#sh-list').innerHTML=its.length?its.map(function(it){
     var q=cart[it.id], p=effPrice(it,now);
-    return '<div class="line"><div><div class="nm">'+esc(L(it.name))+'</div><div class="meta">'+esc(fmt(p))+' · '+esc(unitLabel(it))+'</div></div>'+(it.opts&&it.opts.length?'<div class="lopt">'+optHTML(it,1)+'</div>':'')+
+    return '<div class="line"><div><div class="nm">'+esc(L(it.name))+'</div><div class="meta">'+esc(fmt(p))+' · '+esc(unitLabel(it))+'</div></div>'+(it.opts&&it.opts.length?'<div class="lopt">'+optHTML(it,1)+'</div>':'')+(it.mix?'<div class="lopt">'+mixHTML(it)+'</div>':'')+
       '<div class="lt">'+esc(fmt(p*q))+'</div>'+
       '<div class="step"><button type="button" data-act="dec" data-id="'+esc(it.id)+'" aria-label="'+esc(T('less'))+'">−</button>'+
       qtyInput(it,q)+
@@ -1592,12 +1611,48 @@ function syncLinks(){
   $$('[data-wa]').forEach(function(a){a.href=waLink(TM('hello'));});
   $('#send').href=BK.sent&&BK.sentMsg?waLink(BK.sentMsg):deliveryValid()?waLink(orderMsg()):'#';
 }
-function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));localStorage.setItem('sedos-opt',JSON.stringify(OPT));}catch(e){}}
+function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));localStorage.setItem('sedos-opt',JSON.stringify(OPT));localStorage.setItem('sedos-mix',JSON.stringify(MIX));}catch(e){}}
 var OPT={}; try{var so=JSON.parse(localStorage.getItem('sedos-opt')||'{}'); if(so&&typeof so==='object'&&!Array.isArray(so)) OPT=so;}catch(e){}
 var OPTSTR={pick:{tr:'Nasıl hazırlansın?',az:'Necə hazırlansın?',ru:'Как приготовить?',en:'How should we prepare it?'},
   need:{tr:'Lütfen hazırlama şeklini seçin',az:'Zəhmət olmasa hazırlanma üsulunu seçin',ru:'Пожалуйста, выберите способ приготовления',en:'Please choose how it should be prepared'}};
 function optOf(it){ var o=it&&it.opts&&it.opts.length?it.opts[+OPT[it.id]]:null; return (o&&OPT[it.id]!=null&&OPT[it.id]!=='')?o:null; }
-function optName(it,lg){ var o=optOf(it), n=lg?(it.name[lg]||it.name.tr||''):L(it.name); return o?n+' ('+(lg?(o[lg]||o.tr):L(o))+')':n; }
+function optName(it,lg){ var o=optOf(it), n=lg?(it.name[lg]||it.name.tr||''):L(it.name); if(mixCustom(it)) return n+' ('+mixText(it,lg)+')'; return o?n+' ('+(lg?(o[lg]||o.tr):L(o))+')':n; }
+/* ---- tepsi içeriği değiştirme (Maraş Tepsi): bir parçayı azaltıp aynı değerde başka parçayı artırma ---- */
+var MIX={}, MIXOPEN={}; try{var sm=JSON.parse(localStorage.getItem('sedos-mix')||'{}'); if(sm&&typeof sm==='object'&&!Array.isArray(sm)) MIX=sm;}catch(e){}
+var MXS={btn:{tr:'İçeriği değiştir',az:'Tərkibini dəyiş',ru:'Изменить состав',en:'Change contents'},
+  done:{tr:'Tamam',az:'Hazırdır',ru:'Готово',en:'Done'},
+  reset:{tr:'Standart içeriğe dön',az:'Standart tərkibə qaytar',ru:'Вернуть стандартный состав',en:'Back to standard'},
+  hint:{tr:'Bir ürünü azaltıp tepsideki başka bir ürünü aynı değerde artırabilirsiniz. 500 gr = 5 adet İçli Köfte. Fiyat değişmez.',az:'Bir məhsulu azaldıb sinidəki başqa məhsulu eyni dəyərdə artıra bilərsiniz. 500 q = 5 ədəd İçli küftə. Qiymət dəyişmir.',ru:'Можно уменьшить одну позицию и на ту же сумму увеличить другую из подноса. 500 г = 5 шт ичли кёфте. Цена не меняется.',en:'Reduce one item and add the same value of another item from the platter. 500 g = 5 stuffed meatballs. The price stays the same.'},
+  left:{tr:'Seçilecek',az:'Seçiləcək',ru:'Осталось выбрать',en:'Left to choose'},
+  por:{tr:'porsiyon',az:'porsiya',ru:'порц.',en:'portion(s)'},
+  chg:{tr:'İçerik değiştirildi',az:'Tərkib dəyişdirildi',ru:'Состав изменён',en:'Contents changed'},
+  need:{tr:'tepsi içeriğini tamamlayın',az:'sini tərkibini tamamlayın',ru:'завершите состав подноса',en:'complete the platter contents'}};
+var MXU={g:{tr:' gr',az:' q',ru:' г',en:' g'},kg:{tr:' kg',az:' kq',ru:' кг',en:' kg'},pc:{tr:' adet',az:' ədəd',ru:' шт',en:' pcs'}};
+function mixOf(it){ var m=it&&it.mix; if(!m) return null; var a=MIX[it.id];
+  if(!Array.isArray(a)||a.length!==m.opts.length||a.some(function(v){return !(v>=0&&v<=m.slots&&v===Math.round(v));})) return m.def.slice(); return a.slice(); }
+function mixSum(a){ return a.reduce(function(x,y){return x+y;},0); }
+function mixCustom(it){ var m=it&&it.mix; if(!m) return false; var a=mixOf(it); return a.some(function(v,k){return v!==m.def[k];}); }
+function mixComp(it){ var m=it.mix, a=mixOf(it), out=[], ix={};
+  function add(id,q){ if(!(q>0)||!byId[id]) return; if(id in ix) out[ix[id]].q=Math.round((out[ix[id]].q+q)*1000)/1000; else { ix[id]=out.length; out.push({id:id,q:q}); } }
+  m.opts.forEach(function(o,k){ add(o.id,o.q*a[k]); }); m.fixed.forEach(function(f){ add(f.id,f.q); });
+  return out; }
+function mixAmt(id,q,lg){ var it=byId[id]; lg=lg||lang; if(it&&it.unit==='kg') return q<1?Math.round(q*1000)+MXU.g[lg]:qNum(q,lg)+MXU.kg[lg]; return (Math.round(q*100)/100)+MXU.pc[lg]; }
+function mixNm(id,lg){ var it=byId[id]; return it?(lg?(it.name[lg]||it.name.tr||''):L(it.name)):id; }
+function mixText(it,lg){ return mixComp(it).map(function(c){return mixNm(c.id,lg)+' '+mixAmt(c.id,c.q,lg);}).join(' + '); }
+function mixMissing(){ return cartItems().filter(function(it){ return it.mix&&mixSum(mixOf(it))!==it.mix.slots; }); }
+function mixSet(id,a){ var it=byId[id]; if(!it||!it.mix) return; if(a.every(function(v,k){return v===it.mix.def[k];})) delete MIX[id]; else MIX[id]=a; saveCart(); }
+function mixHTML(it){ if(!it.mix||blocked(it)||!cfg.layout.cart) return ''; var m=it.mix, a=mixOf(it), left=m.slots-mixSum(a), open=MIXOPEN[it.id]||left!==0, cu=mixCustom(it);
+  var h='<div class="mix'+(open?' open':'')+'">';
+  if(!open){ h+=(cu?'<div class="mxs"><b>✎ '+esc(MXS.chg[lang])+':</b> '+esc(mixText(it))+'</div>':'')+'<button type="button" class="mxb" data-mixt="'+esc(it.id)+'">✎ '+esc(MXS.btn[lang])+'</button>'; return h+'</div>'; }
+  h+='<p class="mxh">'+esc(MXS.hint[lang])+'</p>';
+  m.opts.forEach(function(o,k){ var fx=0; m.fixed.forEach(function(f){ if(f.id===o.id) fx+=f.q; }); var q=fx+o.q*a[k];
+    h+='<div class="mxr"><span class="mxn">'+esc(mixNm(o.id))+'</span><span class="mxq">'+(q>0?esc(mixAmt(o.id,q)):'—')+'</span>'+
+      '<span class="mxst"><button type="button" data-mix="'+esc(it.id)+'" data-k="'+k+'" data-d="-1" aria-label="'+esc(T('less'))+'"'+(a[k]<=0?' disabled':'')+'>−</button>'+
+      '<button type="button" data-mix="'+esc(it.id)+'" data-k="'+k+'" data-d="1" aria-label="'+esc(T('more'))+'"'+(left<=0?' disabled':'')+'>+</button></span></div>'; });
+  m.fixed.forEach(function(f){ if(!m.opts.some(function(o){return o.id===f.id;})) h+='<div class="mxr"><span class="mxn">'+esc(mixNm(f.id))+'</span><span class="mxq">'+esc(mixAmt(f.id,f.q))+'</span><span class="mxst"></span></div>'; });
+  h+=left>0?'<div class="mxl">'+esc(MXS.left[lang])+': '+left+' '+esc(MXS.por[lang])+'</div>':'';
+  h+='<div class="mxa">'+(cu?'<button type="button" class="mxr0" data-mixr="'+esc(it.id)+'">'+esc(MXS.reset[lang])+'</button>':'<span></span>')+'<button type="button" class="mxok" data-mixt="'+esc(it.id)+'"'+(left!==0?' disabled':'')+'>'+esc(MXS.done[lang])+'</button></div>';
+  return h+'</div>'; }
 function optHTML(it,ln){ if(!it.opts||!it.opts.length||blocked(it)||!cfg.layout.cart) return '';
   var sel=optOf(it)?+OPT[it.id]:-1, miss=ln&&sel<0;
   return '<div class="opts'+(miss&&OPTNEED?' need':'')+'" role="group" aria-label="'+esc(OPTSTR.pick[lang])+'">'+(ln?'':'<span class="opth">'+esc(OPTSTR.pick[lang])+'</span>')+
@@ -1610,13 +1665,14 @@ var MISS={t:{tr:'Devam etmek için eksik bilgileri tamamlayın:',az:'Davam etmə
   dm:{tr:'Teslimat şeklini seçin',az:'Çatdırılma üsulunu seçin',ru:'Выберите способ получения',en:'Choose a delivery method'},
   time:{tr:'Gün ve saat seçin',az:'Gün və saat seçin',ru:'Выберите день и время',en:'Choose a day and time'}};
 var MISSON=false;
-function missList(){ var a=optMissing().map(function(it){return L(it.name)+': '+MISS.opt[lang];});
+function missList(){ var a=optMissing().map(function(it){return L(it.name)+': '+MISS.opt[lang];}).concat(mixMissing().map(function(it){return L(it.name)+': '+MXS.need[lang];}));
   if(!DLV) a.push(MISS.dm[lang]); else if(!deliveryValid()) a.push(MISS.time[lang]); return a; }
 function showMiss(on){ var b=$('#stmiss'); if(!b) return; if(on) MISSON=true; if(!MISSON) return;
   var a=(SHSTEP===1&&count())?missList():[]; if(!a.length){ b.hidden=true; MISSON=false; return; }
   b.innerHTML='<b>'+esc(MISS.t[lang])+'</b><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; b.hidden=false;
   if(on){ b.classList.remove('shk'); void b.offsetWidth; b.classList.add('shk'); } }
-function optCheck(){ var m=optMissing(); if(!m.length) return true; OPTNEED=true; setStep(1); renderSheet();
+function optCheck(){ var mm=mixMissing(); if(mm.length){ mm.forEach(function(it){MIXOPEN[it.id]=1;}); setStep(1); renderSheet(); var me=$('#sh-list .mix.open'); if(me&&me.scrollIntoView) me.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
+  var m=optMissing(); if(!m.length) return true; OPTNEED=true; setStep(1); renderSheet();
   var el=$('#sh-list .opts.need'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center',behavior:'smooth'}); return false; }
 function refreshCard(id){var it=byId[id]; if(!it) return; $$('.act[data-for]').forEach(function(el){if(el.getAttribute('data-for')===id) el.innerHTML=actHTML(it);});}
 function setQty(id,q){
@@ -1833,7 +1889,7 @@ var W2={tr:{okP:"Onayımızı bekliyor. WhatsApp'ta açılan mesajı göndermeyi
  ru:{okP:"Ожидает нашего подтверждения. Не забудьте отправить сообщение, открывшееся в WhatsApp.",again:"Открыть WhatsApp снова",taken:"Пока вы отправляли, это время заняли — заказ не сохранён. Выберите другое время и отправьте снова.",net:"Заказ не удалось сохранить в нашей системе. Если сообщение в WhatsApp дошло — всё в порядке, мы с вами свяжемся.",retry:"Повторить"},
  en:{okP:"Awaiting our confirmation. Don't forget to send the message that opened in WhatsApp.",again:"Open WhatsApp again",taken:"That time filled up while you were sending, so the order wasn't saved. Please pick another time and send again.",net:"We couldn't save the order in our system. If your WhatsApp message reached us, that's fine — we'll get back to you.",retry:"Try again"}};
 function bookedMsg(){var msg=orderMsg(); if(msg.indexOf(code())<0) msg+='\n'+PTM('msgCode')+': '+code(); return msg;}
-function finishOrder(){ cart={}; OPT={}; OPTNEED=false; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
+function finishOrder(){ cart={}; OPT={}; MIX={}; MIXOPEN={}; OPTNEED=false; saveCart(); resetCode(); BK.sent=false; BK.mine=null; BK.sentMsg=null; deliv.time=-1; var s=$('#send'); if(s) s.classList.remove('pulse'); $('#send-t').textContent=T('send'); bookMsg(''); cfg.items.forEach(function(it){refreshCard(it.id);}); renderBar(); }
 var DM={tr:{t:'Teslimat şekli',bolt:'Bolt ile gönderilsin',boltS:'Kurye ücreti alıcıya aittir',pick:'Gelip kendim alacağım',pickS:'Hazır olunca gelip alırsınız',need:'Lütfen teslimat şeklini seçin.',msg:'Teslimat',mBolt:'Bolt ile gönderilsin',mPick:'Gelip kendim alacağım',pickNote:'Seçtiğiniz saatte siparişiniz hazır olur, gelip alabilirsiniz. Adresimizi WhatsApp’tan paylaşırız.',pickTitle:'Teslim alma zamanı'},
  az:{t:'Çatdırılma üsulu',bolt:'Bolt ilə göndərilsin',boltS:'Kuryer haqqı alıcıya aiddir',pick:'Özüm gəlib götürəcəyəm',pickS:'Hazır olanda gəlib götürürsünüz',need:'Zəhmət olmasa çatdırılma üsulunu seçin.',msg:'Çatdırılma',mBolt:'Bolt ilə göndərilsin',mPick:'Özüm gəlib götürəcəyəm',pickNote:'Seçdiyiniz saatda sifarişiniz hazır olur, gəlib götürə bilərsiniz. Ünvanımızı WhatsApp-da paylaşarıq.',pickTitle:'Götürmə vaxtı'},
  ru:{t:'Способ получения',bolt:'Доставка через Bolt',boltS:'Доставку оплачивает получатель',pick:'Заберу сам',pickS:'Заберёте, когда будет готово',need:'Пожалуйста, выберите способ получения.',msg:'Получение',mBolt:'Доставка через Bolt',mPick:'Заберу сам',pickNote:'К выбранному времени заказ будет готов, и вы сможете его забрать. Адрес пришлём в WhatsApp.',pickTitle:'Время получения'},
@@ -2067,6 +2123,14 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-act="st1"]')){ setStep(1); return; }
   var dmb=e.target.closest('[data-dm]');
   if(dmb){ DLV=dmb.getAttribute('data-dm'); dmNeed=false; try{localStorage.setItem('sedos-dlv',DLV);}catch(x){} renderDelivery(); syncLinks(); return; }
+  var mxb=e.target.closest('[data-mix]');
+  if(mxb){ var mid=mxb.getAttribute('data-mix'), mit=byId[mid]; if(!mit||!mit.mix) return; var ma=mixOf(mit), mk=+mxb.getAttribute('data-k'), md=+mxb.getAttribute('data-d');
+    if(!(mk>=0&&mk<ma.length)) return; if(md<0&&ma[mk]>0) ma[mk]--; else if(md>0&&mixSum(ma)<mit.mix.slots) ma[mk]++; else return;
+    MIXOPEN[mid]=1; mixSet(mid,ma); renderSheet(); syncLinks(); showMiss(false); return; }
+  var mxt=e.target.closest('[data-mixt]');
+  if(mxt){ var tid=mxt.getAttribute('data-mixt'), tit=byId[tid]; if(!tit||!tit.mix) return; if(MIXOPEN[tid]){ if(mixSum(mixOf(tit))!==tit.mix.slots) return; delete MIXOPEN[tid]; } else MIXOPEN[tid]=1; renderSheet(); return; }
+  var mxr=e.target.closest('[data-mixr]');
+  if(mxr){ var rid=mxr.getAttribute('data-mixr'); delete MIX[rid]; saveCart(); renderSheet(); syncLinks(); showMiss(false); return; }
   var ob=e.target.closest('[data-opt]');
   if(ob){ var oid=ob.getAttribute('data-opt'), oit=byId[oid]; if(!oit) return; OPT[oid]=+ob.getAttribute('data-k');
     if(!cart[oid]) setQty(oid,stepQ(oit,0,1)); else { saveCart(); refreshCard(oid); if(!$('#sheet').hidden) renderSheet(); syncLinks(); }

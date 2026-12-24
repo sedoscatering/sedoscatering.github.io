@@ -322,7 +322,45 @@
    "sold": false,
    "hidden": false,
    "promoPrice": 120,
-   "promoId": "pmx0xo2irfwt9"
+   "promoId": "pmx0xo2irfwt9",
+   "mix": {
+    "slots": 4,
+    "fixed": [
+     {
+      "id": "icli-kofte",
+      "q": 7
+     }
+    ],
+    "opts": [
+     {
+      "id": "sarma",
+      "q": 0.5
+     },
+     {
+      "id": "kuru-patlican",
+      "q": 0.5
+     },
+     {
+      "id": "kuru-biber",
+      "q": 0.5
+     },
+     {
+      "id": "cig-kofte",
+      "q": 0.5
+     },
+     {
+      "id": "icli-kofte",
+      "q": 5
+     }
+    ],
+    "def": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
   },
   {
    "id": "sarma",
@@ -2775,7 +2813,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 42,
+ "mig": 43,
  "pay": {
   "wa": {
    "on": true
