@@ -1108,7 +1108,9 @@ function normalize(c){
   if(!(+c.mig>=41)){ c.items.forEach(function(i){ if(i.id==='maras'&&i.desc) Object.keys(MR).forEach(function(k){ if(typeof i.desc[k]==='string') i.desc[k]=i.desc[k].replace(MR[k][1],MR[k][0]); }); }); }
   if(!(+c.mig>=42)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.hidden=false; }); (c.promos||[]).forEach(function(p){ if(p.id==='pyeniil2027') p.active=true; }); }
   if(!(+c.mig>=43)){ c.items.forEach(function(i){ if(i.id==='maras'&&!i.mix) i.mix={slots:4,fixed:[{id:'icli-kofte',q:7}],opts:[{id:'sarma',q:0.5},{id:'kuru-patlican',q:0.5},{id:'kuru-biber',q:0.5},{id:'cig-kofte',q:0.5},{id:'icli-kofte',q:5}],def:[1,1,1,1,0]}; }); }
-  c.mig=43;
+  if(!(+c.mig>=44)){ var ki=-1; c.items.forEach(function(x,k){ if(x.id==='kuru-biber') ki=k; });
+    if(ki>-1&&!c.items.some(function(x){return x.id==='karisik-dolma';})){ var kd=JSON.parse(JSON.stringify(c.items[ki])); kd.id='karisik-dolma'; kd.name={"tr": "Karışık Kuru Dolma", "az": "Qarışıq quru dolma", "ru": "Ассорти сушёной долмы", "en": "Mixed Stuffed Dried Vegetables"}; kd.desc={"tr": "Yarısı kuru patlıcan, yarısı kuru biber dolması", "az": "Yarısı quru badımcan, yarısı quru bibər dolması", "ru": "Половина — баклажаны, половина — перец", "en": "Half stuffed dried eggplants, half stuffed dried peppers"}; kd.img='img/karisik-dolma.jpg'; kd.full=''; kd.price=35; kd.pop=false; kd.sold=false; kd.hidden=false; kd.promoPrice=null; kd.promoId=''; kd.badge={text:{},color:'#c0392b',pos:'tl'}; c.items.splice(ki+1,0,kd); } }
+  c.mig=44;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

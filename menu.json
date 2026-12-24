@@ -723,6 +723,51 @@
    "promoId": ""
   },
   {
+   "id": "karisik-dolma",
+   "cat": "sarma",
+   "name": {
+    "tr": "Karışık Kuru Dolma",
+    "az": "Qarışıq quru dolma",
+    "ru": "Ассорти сушёной долмы",
+    "en": "Mixed Stuffed Dried Vegetables"
+   },
+   "desc": {
+    "tr": "Yarısı kuru patlıcan, yarısı kuru biber dolması",
+    "az": "Yarısı quru badımcan, yarısı quru bibər dolması",
+    "ru": "Половина — баклажаны, половина — перец",
+    "en": "Half stuffed dried eggplants, half stuffed dried peppers"
+   },
+   "price": 35,
+   "unit": "kg",
+   "unitText": {
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
+   },
+   "badge": {
+    "text": {},
+    "color": "#c0392b",
+    "pos": "tl"
+   },
+   "win": {
+    "from": "",
+    "to": "",
+    "until": ""
+   },
+   "stock": null,
+   "img": "img/karisik-dolma.jpg",
+   "full": "",
+   "type": "std",
+   "qMin": 1,
+   "qStep": 1,
+   "pop": false,
+   "sold": false,
+   "hidden": false,
+   "promoPrice": null,
+   "promoId": ""
+  },
+  {
    "id": "icli-kofte",
    "cat": "kofte",
    "name": {
@@ -2813,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 43,
+ "mig": 44,
  "pay": {
   "wa": {
    "on": true
