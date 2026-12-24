@@ -222,11 +222,8 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .opts.need button{border-color:#c0392b}
 .opts .optmiss{flex-basis:100%;font-size:12.5px;font-weight:700;color:#c0392b}
 .line .lopt{grid-column:1/-1}
-.mxcta{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:10px 0 4px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.mxcta .mxi{flex:none;font:700 17px/1 var(--sans);color:var(--primary)}
-.mxcta b{display:block;font-size:13.5px;font-weight:700;color:var(--primary)}.mxcta small{display:block;font-size:12px;line-height:1.3;color:var(--ink);opacity:.65;margin-top:1px}
-.mxcta .mxar{margin-left:auto;font:600 18px/1 var(--sans);color:var(--ink);opacity:.45}
-.mxcta:active{background:var(--bg)}.mix .mxcta.mxin{margin-top:6px}
+.mxcta{display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;padding:7px 14px;border-radius:999px;align-self:flex-start;width:auto;border:0;background:#e07a1f;color:#fff;font:800 13.5px var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(224,122,31,.35)}
+.mxcta:active{transform:scale(.97)}.mix .mxcta.mxin{margin-top:6px}
 .mix .mxb{border:1.5px solid var(--line);background:var(--card);color:var(--primary);border-radius:999px;padding:6px 12px;font:700 13px var(--sans);margin-top:4px;cursor:pointer}
 .mix .mxs{font-size:12.5px;color:var(--muted,#5b6b62);margin:2px 0 2px;line-height:1.35}.mix .mxs b{color:var(--primary)}
 .mix.open{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;background:var(--card)}
@@ -1649,10 +1646,10 @@ function mixText(it,lg){ return mixComp(it).map(function(c){return mixNm(c.id,lg
 function mixMissing(){ return cartItems().filter(function(it){ return it.mix&&mixSum(mixOf(it))!==it.mix.slots; }); }
 function mixSet(id,a){ var it=byId[id]; if(!it||!it.mix) return; if(a.every(function(v,k){return v===it.mix.def[k];})) delete MIX[id]; else MIX[id]=a; saveCart(); }
 function mixCta(it){ if(!it.mix||blocked(it)||!cfg.layout.cart) return '';
-  return '<button type="button" class="mxcta" data-mixgo="'+esc(it.id)+'"><span class="mxi">⇄</span><span><b>'+esc(MXS.cta[lang])+'</b><small>'+esc(MXS.ctas[lang])+'</small></span><span class="mxar">›</span></button>'; }
+  return '<button type="button" class="mxcta" data-mixgo="'+esc(it.id)+'">✎ '+esc(MXS.btn[lang])+'</button>'; }
 function mixHTML(it){ if(!it.mix||blocked(it)||!cfg.layout.cart) return ''; var m=it.mix, a=mixOf(it), left=m.slots-mixSum(a), open=MIXOPEN[it.id]||left!==0, cu=mixCustom(it);
   var h='<div class="mix'+(open?' open':'')+'">';
-  if(!open){ h+=(cu?'<div class="mxs"><b>✓ '+esc(MXS.chg[lang])+':</b> '+esc(mixText(it))+'</div>':'')+'<button type="button" class="mxcta mxin" data-mixt="'+esc(it.id)+'"><span class="mxi">⇄</span><span><b>'+esc(cu?MXS.btn[lang]:MXS.cta[lang])+'</b>'+(cu?'':'<small>'+esc(MXS.ctas[lang])+'</small>')+'</span><span class="mxar">›</span></button>'; return h+'</div>'; }
+  if(!open){ h+=(cu?'<div class="mxs"><b>✓ '+esc(MXS.chg[lang])+':</b> '+esc(mixText(it))+'</div>':'')+'<button type="button" class="mxcta mxin" data-mixt="'+esc(it.id)+'">✎ '+esc(MXS.btn[lang])+'</button>'; return h+'</div>'; }
   h+='<p class="mxh">'+esc(MXS.hint[lang])+'</p>';
   m.opts.forEach(function(o,k){ var fx=0; m.fixed.forEach(function(f){ if(f.id===o.id) fx+=f.q; }); var q=fx+o.q*a[k];
     h+='<div class="mxr"><span class="mxn">'+esc(mixNm(o.id))+'</span><span class="mxq">'+(q>0?esc(mixAmt(o.id,q)):'—')+'</span>'+
