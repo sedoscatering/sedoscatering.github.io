@@ -461,7 +461,8 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
 .sw{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#fff;border:2px solid #dedcd0;font-weight:800;font-size:13.5px}
 .sw i{display:inline-flex}
-.sw i b{width:16px;height:16px;border-radius:50%;margin-left:-4px;border:2px solid #fff}
+.sw i b{width:16px;height:16px;border-radius:50%;margin-left:-4px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.sw.on{border-color:#1d8a52;background:#effaf3}.sw .swon{font-style:normal;font-size:11px;color:#1d8a52;font-weight:800}
 .colors{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .colors label{margin:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dedcd0;border-radius:12px;padding:8px 10px;color:#232311}
 .colors input[type=color]{width:40px;height:34px;border:0;padding:0;background:none;flex:none;cursor:pointer}
@@ -842,7 +843,17 @@ var PRESETS=[
  {id:'lavanta',name:'Lavanta (mor & pembe)',t:{primary:'#4a2c73',tag:'#e04e7c',add:'#4a2c73',accent:'#9b7bd1',bg:'#f5f1fa',card:'#fdfbff',ink:'#221633'}},
  {id:'gunes',name:'Güneş (hardal & turuncu)',t:{primary:'#6b3f0a',tag:'#f2a516',add:'#c2410c',accent:'#e2731b',bg:'#fdf6e7',card:'#fffcf4',ink:'#2e1d08'}},
  {id:'gece',name:'Gece (lacivert & altın)',t:{primary:'#18223a',tag:'#e8b83a',add:'#18223a',accent:'#4f74c8',bg:'#eef0f5',card:'#ffffff',ink:'#141b2c'}},
- {id:'gul',name:'Gül (fuşya & şeftali)',t:{primary:'#8e1f5a',tag:'#f2875b',add:'#8e1f5a',accent:'#d6467f',bg:'#fcf0f4',card:'#fffafc',ink:'#2e1222'}}
+ {id:'gul',name:'Gül (fuşya & şeftali)',t:{primary:'#8e1f5a',tag:'#f2875b',add:'#8e1f5a',accent:'#d6467f',bg:'#fcf0f4',card:'#fffafc',ink:'#2e1222'}},
+ {id:'akdeniz',name:'Akdeniz Lüks',t:{primary:'#315c43',tag:'#a83227',add:'#315c43',accent:'#d9a441',bg:'#f8f1e5',card:'#fdfbf8',ink:'#342c25'}},
+ {id:'fistik',name:'Antep Fıstığı & Kiremit',t:{primary:'#3f513b',tag:'#a8b58a',add:'#3f513b',accent:'#b85c38',bg:'#f4ebdd',card:'#fcf9f5',ink:'#342f28'}},
+ {id:'lacivert',name:'Lacivert & Mercan',t:{primary:'#142d46',tag:'#f07862',add:'#142d46',accent:'#e8cdaa',bg:'#f5f6f3',card:'#fcfcfc',ink:'#263746'}},
+ {id:'erik',name:'Erik & Şeftali',t:{primary:'#59364e',tag:'#ebae9b',add:'#59364e',accent:'#c6a4b5',bg:'#faf0e9',card:'#fefbf9',ink:'#342b32'}},
+ {id:'bordo',name:'Bordo & Gül',t:{primary:'#702c3b',tag:'#d7a6a6',add:'#702c3b',accent:'#e5c8a4',bg:'#f8efed',card:'#fdfbfa',ink:'#35272c'}},
+ {id:'safran',name:'Safran & Antrasit',t:{primary:'#282a27',tag:'#d99a17',add:'#282a27',accent:'#a94430',bg:'#fff8e8',card:'#fffdf9',ink:'#282a27'}},
+ {id:'petrol',name:'Petrol & Kum',t:{primary:'#145b58',tag:'#c9ad83',add:'#145b58',accent:'#8eaaa0',bg:'#f3eee3',card:'#fcfaf7',ink:'#273c3b'}},
+ {id:'cikolata',name:'Çikolata & Vanilya',t:{primary:'#4b3028',tag:'#b87843',add:'#4b3028',accent:'#e6c9a5',bg:'#fff5e8',card:'#fffcf9',ink:'#28201d'}},
+ {id:'kobalt',name:'Kobalt & Limon',t:{primary:'#244fc4',tag:'#e9c93a',add:'#244fc4',accent:'#d5e2f0',bg:'#f8f8f3',card:'#fdfdfc',ink:'#182b4c'}},
+ {id:'bakir',name:'Siyah & Bakır',t:{primary:'#242522',tag:'#b77949',add:'#242522',accent:'#d9c4a5',bg:'#f2eee7',card:'#fbfaf8',ink:'#282522'}}
 ];
 var TRK_RE={clarity:/^[a-z0-9]{6,20}$/i, meta:/^\d{8,20}$/, ga:/^G-[A-Z0-9]{4,20}$/};
 
@@ -870,8 +881,8 @@ function num(v,d,mn,mx){v=parseFloat(v); if(!isFinite(v)) v=d; if(mn!=null) v=Ma
 var PREV={};
 function IMS(u){return PREV[u]||u;}
 function safeImg(u){u=String(u||''); return (/^img\/[A-Za-z0-9._-]+$/.test(u)||/^\/_blob\/[A-Za-z0-9._~:@+-]+$/.test(u)||/^https:\/\/[^\s"'<>]+$/.test(u))?u:'';}
-function onColor(h){h=hex(h,'#000000'); var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
-  function f(c){return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);} var l=.2126*f(r)+.7152*f(g)+.0722*f(b); return l>.45?'#1b1b10':'#ffffff';}
+function onColor(h,th){h=hex(h,'#000000'); var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
+  function f(c){return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);} var l=.2126*f(r)+.7152*f(g)+.0722*f(b); return l>(th||.45)?'#1b1b10':'#ffffff';}
 function fixMix(m){ if(!m||typeof m!=='object'||!Array.isArray(m.opts)) return null;
   var pr=function(a){return (Array.isArray(a)?a:[]).filter(function(x){return x&&idOk(x.id)&&+x.q>0;}).slice(0,8).map(function(x){return {id:x.id,q:Math.round(+x.q*1000)/1000};});};
   var o=pr(m.opts), sl=Math.round(+m.slots); if(o.length<2||!(sl>=1&&sl<=10)) return null;
@@ -1153,7 +1164,7 @@ function cdInner(ms){var x=cdParts(ms),u=T('cdU'),h='';
 function applyTheme(){
   var t=cfg.theme,l=cfg.layout,s=document.documentElement.style;
   Object.keys(DEF_THEME).forEach(function(k){s.setProperty('--'+k,t[k]);});
-  s.setProperty('--on-primary',onColor(t.primary)); s.setProperty('--on-tag',onColor(t.tag));
+  s.setProperty('--on-primary',onColor(t.primary)); s.setProperty('--on-tag',onColor(t.tag,.3));
   s.setProperty('--on-add',onColor(t.add)); s.setProperty('--on-wa',onColor(t.wa)); s.setProperty('--on-accent',onColor(t.accent));
   s.setProperty('--radius',num(l.radius,16,0,28)+'px'); s.setProperty('--cardmin',num(l.cardMin,210,150,340)+'px');
   s.setProperty('--mcols',l.mobileCols==1?1:2); s.setProperty('--ts',num(l.textScale,100,80,130)/100);
@@ -2819,7 +2830,8 @@ function colorRow(k,label){return '<label><input type="color" data-key="theme.'+
 function rngRow(label,key,mn,mx,st,suf){var v=cfg.layout[key]; return '<label>'+label+'</label><div class="rng"><input type="range" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+v+'" data-key="layout.'+key+'" data-type="num" data-suf="'+suf+'"><b>'+v+suf+'</b></div>';}
 function lookTab(){
   return '<h3>Hazır renk temaları</h3><div class="swatches">'+PRESETS.map(function(p){
-    return '<button class="sw" type="button" data-pa="preset" data-id="'+p.id+'"><i><b style="background:'+p.t.primary+'"></b><b style="background:'+p.t.tag+'"></b><b style="background:'+p.t.accent+'"></b></i>'+p.name+'</button>';}).join('')+'</div>'+
+    var on=Object.keys(p.t).every(function(k){return String(cfg.theme[k]||'').toLowerCase()===String(p.t[k]).toLowerCase();});
+    return '<button class="sw'+(on?' on':'')+'" type="button" data-pa="preset" data-id="'+p.id+'"'+(on?' aria-pressed="true"':'')+'>'+(on?'<em class="swon">✓ Aktif</em>':'')+'<i><b style="background:'+p.t.primary+'"></b><b style="background:'+p.t.tag+'"></b><b style="background:'+p.t.accent+'"></b><b style="background:'+p.t.bg+'"></b></i>'+p.name+'</button>';}).join('')+'</div>'+
    '<h3 style="margin-top:18px">Renkleri kendin seç</h3><div class="colors">'+
    colorRow('primary','Ana renk (başlık, seçili kategori)')+colorRow('tag','Fiyat etiketi')+colorRow('add','Sepete ekle düğmesi')+colorRow('accent','Vurgu (indirim, kampanya etiketi)')+
    colorRow('bg','Sayfa arka planı')+colorRow('card','Kart rengi')+colorRow('ink','Yazı rengi')+colorRow('wa','WhatsApp düğmesi')+'</div>'+
