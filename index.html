@@ -223,7 +223,9 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .opts .optmiss{flex-basis:100%;font-size:12.5px;font-weight:700;color:#c0392b}
 .line .lopt{grid-column:1/-1}
 .mxcta{display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;padding:7px 14px;border-radius:999px;align-self:flex-start;width:auto;border:0;background:#e07a1f;color:#fff;font:800 13.5px var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(224,122,31,.35)}
-.mxcta:active{transform:scale(.97)}.mix .mxcta.mxin{margin-top:6px}
+.mxcta:active{transform:scale(.97)}
+.inc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.inc-row{margin-top:14px}.inc-row .inc-h{margin:0}.inc-row .mxcta{margin:0;padding:6px 12px;font-size:13px}
+.inc-row+.pills{margin-top:10px}.mix .mxcta.mxin{margin-top:6px}
 .mix .mxb{border:1.5px solid var(--line);background:var(--card);color:var(--primary);border-radius:999px;padding:6px 12px;font:700 13px var(--sans);margin-top:4px;cursor:pointer}
 .mix .mxs{font-size:12.5px;color:var(--muted,#5b6b62);margin:2px 0 2px;line-height:1.35}.mix .mxs b{color:var(--primary)}
 .mix.open{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;background:var(--card)}
@@ -1389,7 +1391,7 @@ function featureHTML(it,now){
     var p=s.split(' — '); var nm=p[0], q=p.slice(1).join(' — ');
     return '<li style="--c:'+PILL[i%PILL.length]+'">'+esc(nm)+(q?' <b>'+esc(q)+'</b>':'')+'</li>';}).join('');
   return '<article class="feature'+(blocked(it)?' soldout':'')+'" data-item="'+esc(it.id)+'">'+photoHTML(it,now)+'<div class="fb"><h3>'+esc(L(it.name))+'</h3>'+
-    unitHTML(it,now)+winLine(it)+(pills?'<p class="inc-h">'+esc(T('inside'))+'</p><ul class="pills">'+pills+'</ul>':'')+mixCta(it)+
+    unitHTML(it,now)+winLine(it)+(pills?(it.mix&&mixCta(it)?'<div class="inc-row"><p class="inc-h">'+esc(T('inside'))+'</p>'+mixCta(it)+'</div>':'<p class="inc-h">'+esc(T('inside'))+'</p>')+'<ul class="pills">'+pills+'</ul>':mixCta(it))+
     '<div class="act" data-for="'+esc(it.id)+'">'+actHTML(it)+'</div></div></article>';
 }
 function showable(i){return !i.hidden&&i.price>0&&!!L(i.name).trim()&&!(i.win&&i.win.to&&dayStart(wallNow())>dMs(i.win.to));}
