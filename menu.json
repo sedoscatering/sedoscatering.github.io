@@ -732,10 +732,10 @@
     "en": "Mixed Stuffed Dried Vegetables"
    },
    "desc": {
-    "tr": "Yarısı kuru patlıcan, yarısı kuru biber dolması",
-    "az": "Yarısı quru badımcan, yarısı quru bibər dolması",
-    "ru": "Половина — баклажаны, половина — перец",
-    "en": "Half stuffed dried eggplants, half stuffed dried peppers"
+    "tr": "Patlıcan + biber",
+    "az": "Badımcan + bibər",
+    "ru": "Баклажан + перец",
+    "en": "Eggplant + pepper"
    },
    "price": 35,
    "unit": "kg",
@@ -2858,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 44,
+ "mig": 45,
  "pay": {
   "wa": {
    "on": true
