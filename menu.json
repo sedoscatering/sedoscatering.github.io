@@ -1797,13 +1797,13 @@
     "ru": "",
     "en": ""
    },
-   "price": 3,
-   "unit": "pc",
+   "price": 30,
+   "unit": "custom",
    "unitText": {
-    "tr": "",
-    "az": "",
-    "ru": "",
-    "en": ""
+    "tr": "6 adet",
+    "az": "6 ədəd",
+    "ru": "6 шт",
+    "en": "6 pcs"
    },
    "badge": {
     "text": {},
@@ -2858,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 45,
+ "mig": 46,
  "pay": {
   "wa": {
    "on": true
