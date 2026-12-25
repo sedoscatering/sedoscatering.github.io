@@ -7,7 +7,7 @@
   "ig": "sedoscatering",
   "tt": "sedoscatering",
   "currency": "AZN",
-  "logo": "img/logo.jpg",
+  "logo": "img/logo.webp",
   "eyebrow": {
    "tr": "Ev yapımı lezzetler",
    "az": "Ev istehsalı ləzzətlər",
@@ -2858,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 46,
+ "mig": 47,
  "pay": {
   "wa": {
    "on": true
