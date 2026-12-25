@@ -621,7 +621,7 @@ img.fi.ld{opacity:1;animation:none}
       <span class="eyebrow" id="h-eyebrow"></span>
       <div class="lang" role="group" aria-label="Dil / Language / Язык" id="langs"></div>
     </div>
-    <button type="button" class="logobtn" id="h-story" aria-label="Çok satanlar"><img class="logo" id="h-logo" src="img/logo.webp" width="128" height="128" alt="" fetchpriority="high" decoding="async"></button>
+    <button type="button" class="logobtn" id="h-story" aria-label="Çok satanlar"><img class="logo" id="h-logo" src="img/logo-sedos.webp" width="128" height="128" alt="" fetchpriority="high" decoding="async"></button>
     <h1><span class="h1a" id="h-name1"></span><span class="h1b" id="h-name2"></span></h1>
     <p class="tag" id="h-tag"></p>
     <div class="cta">
@@ -654,7 +654,7 @@ img.fi.ld{opacity:1;animation:none}
 
 <footer>
   <div class="wrap">
-    <img class="flogo" id="f-logo" src="img/logo.webp" width="84" height="84" alt="" loading="lazy">
+    <img class="flogo" id="f-logo" src="img/logo-sedos.webp" width="84" height="84" alt="" loading="lazy">
     <h2 id="f-name"></h2>
     <p id="f-tag"></p>
     <div class="flinks">
@@ -768,7 +768,7 @@ img.fi.ld{opacity:1;animation:none}
     <button class="sty-nav l" type="button" tabindex="-1" data-st="prev" aria-label="Önceki"></button>
     <button class="sty-nav r" type="button" tabindex="-1" data-st="next" aria-label="Sonraki"></button>
     <div class="sty-top"><div class="sty-bars" id="sty-bars"></div>
-      <div class="sty-hd"><img id="sty-logo" src="img/logo.webp" alt=""><div><b id="sty-brand"></b><br><small id="sty-cat"></small></div><button class="sty-x" type="button" data-st="close" aria-label="Kapat">×</button></div></div>
+      <div class="sty-hd"><img id="sty-logo" src="img/logo-sedos.webp" alt=""><div><b id="sty-brand"></b><br><small id="sty-cat"></small></div><button class="sty-x" type="button" data-st="close" aria-label="Kapat">×</button></div></div>
     <div class="sty-bot" id="sty-bot"></div>
   </div>
 </div>
@@ -996,7 +996,7 @@ function normalize(c){
   c=(c&&typeof c==='object')?c:{};
   var b=(c.brand&&typeof c.brand==='object')?c.brand:{};
   c.brand={name:String(b.name||'Sedoş Catering').slice(0,80),wa:String(b.wa||'').replace(/\D/g,'').slice(0,15),ig:handle(b.ig),tt:handle(b.tt),
-    currency:String(b.currency||'AZN').slice(0,8),logo:safeImg(b.logo)||'img/logo.webp',eyebrow:lobj(b.eyebrow),tagline:lobj(b.tagline),bolt:lobj(b.bolt)};
+    currency:String(b.currency||'AZN').slice(0,8),logo:safeImg(b.logo)||'img/logo-sedos.webp',eyebrow:lobj(b.eyebrow),tagline:lobj(b.tagline),bolt:lobj(b.bolt)};
   var th=Object.assign({},DEF_THEME,c.theme||{}); Object.keys(DEF_THEME).forEach(function(k){th[k]=hex(th[k],DEF_THEME[k]);}); c.theme=th;
   c.layout=Object.assign({},DEF_LAYOUT,c.layout||{}); c.layout.cart=c.layout.cart!==false; c.layout.stories=c.layout.stories!==false;
   c.order=fixOrder(c.order);
@@ -1116,7 +1116,8 @@ function normalize(c){
   if(!(+c.mig>=45)){ var KO={"tr": "Yarısı kuru patlıcan, yarısı kuru biber dolması", "az": "Yarısı quru badımcan, yarısı quru bibər dolması", "ru": "Половина — баклажаны, половина — перец", "en": "Half stuffed dried eggplants, half stuffed dried peppers"}, KN={"tr": "Patlıcan + biber", "az": "Badımcan + bibər", "ru": "Баклажан + перец", "en": "Eggplant + pepper"}; c.items.forEach(function(i){ if(i.id==='karisik-dolma'&&i.desc) Object.keys(KN).forEach(function(k){ if(!i.desc[k]||i.desc[k]===KO[k]) i.desc[k]=KN[k]; }); }); }
   if(!(+c.mig>=46)){ c.items.forEach(function(i){ if(i.id==='sutlac'){ i.unit='custom'; i.unitText={"tr": "6 adet", "az": "6 ədəd", "ru": "6 шт", "en": "6 pcs"}; i.price=30; i.qMin=1; i.qStep=1; } }); }
   if(!(+c.mig>=47)){ if(c.brand&&(!c.brand.logo||c.brand.logo==='img/logo.jpg')) c.brand.logo='img/logo.webp'; }
-  c.mig=47;
+  if(!(+c.mig>=48)){ if(c.brand&&(!c.brand.logo||c.brand.logo==='img/logo.jpg'||c.brand.logo==='img/logo.webp')) c.brand.logo='img/logo-sedos.webp'; }
+  c.mig=48;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
