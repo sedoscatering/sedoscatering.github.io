@@ -422,7 +422,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -467,7 +467,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 35,
+   "price": 40,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -512,7 +512,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 35,
+   "price": 40,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -1212,7 +1212,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -1392,7 +1392,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 25,
+   "price": 30,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -1437,7 +1437,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 25,
+   "price": 30,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -1482,7 +1482,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -1842,7 +1842,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "custom",
    "unitText": {
     "tr": "10 adet",
@@ -1890,10 +1890,10 @@
    "price": 25,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -1935,10 +1935,10 @@
    "price": 30,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -1980,10 +1980,10 @@
    "price": 25,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -2070,10 +2070,10 @@
    "price": 25,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -2112,7 +2112,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "custom",
    "unitText": {
     "tr": "10 adet",
@@ -2250,10 +2250,10 @@
    "price": 35,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "10 adet",
+    "az": "10 ədəd",
+    "ru": "10 шт",
+    "en": "10 pcs"
    },
    "badge": {
     "text": {},
@@ -2337,7 +2337,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 20,
+   "price": 25,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -2517,7 +2517,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 25,
+   "price": 30,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -2700,10 +2700,10 @@
    "price": 30,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "16 adet",
+    "az": "16 ədəd",
+    "ru": "16 шт",
+    "en": "16 pcs"
    },
    "badge": {
     "text": {},
@@ -2745,10 +2745,10 @@
    "price": 35,
    "unit": "custom",
    "unitText": {
-    "tr": "20 adet",
-    "az": "20 ədəd",
-    "ru": "20 шт",
-    "en": "20 pcs"
+    "tr": "16 adet",
+    "az": "16 ədəd",
+    "ru": "16 шт",
+    "en": "16 pcs"
    },
    "badge": {
     "text": {},
@@ -2858,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 49,
+ "mig": 50,
  "pay": {
   "wa": {
    "on": true

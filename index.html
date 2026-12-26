@@ -1131,7 +1131,8 @@ function normalize(c){
   if(!(+c.mig>=47)){ if(c.brand&&(!c.brand.logo||c.brand.logo==='img/logo.jpg')) c.brand.logo='img/logo.webp'; }
   if(!(+c.mig>=48)){ if(c.brand&&(!c.brand.logo||c.brand.logo==='img/logo.jpg'||c.brand.logo==='img/logo.webp')) c.brand.logo='img/logo-sedos.webp'; }
   if(!(+c.mig>=49)){ if(c.brand&&c.brand.logo==='img/logo-sedos.webp') c.brand.logo='img/logo-sedos-2.webp'; }
-  c.mig=49;
+  if(!(+c.mig>=50)){ var P50={"ekler":[35,10],"hashasli-pogaca":[25,10],"pogaca":[25,10],"zeytinli-pogaca":[30,10],"dereotlu-pogaca":[25,10],"mini-pizza":[35,10],"biberli-ekmek":[35,10],"peynir-topu":[30,16],"kanepe":[35,16],"lahana":[35,0],"etli-lahana":[40,0],"azeri-sarma":[40,0],"patlicanli-borek":[35,0],"sigara-patates":[30,0],"sigara-peynir":[30,0],"sigara-kiymali":[35,0],"patates-salatasi":[25,0],"haydari":[30,0]}; c.items.forEach(function(i){ var p=P50[i.id]; if(!p) return; i.price=p[0]; if(p[1]){ i.unit='custom'; i.unitText={tr:p[1]+' adet',az:p[1]+' ədəd',ru:p[1]+' шт',en:p[1]+' pcs'}; } }); }
+  c.mig=50;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
