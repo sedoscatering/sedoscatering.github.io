@@ -916,7 +916,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "img/cig-kofte.jpg",
+   "img": "img/cig-kofte-2.jpg",
    "full": "",
    "type": "std",
    "qMin": 1,
@@ -2858,7 +2858,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 50,
+ "mig": 51,
  "pay": {
   "wa": {
    "on": true
