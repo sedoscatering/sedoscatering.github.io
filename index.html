@@ -1693,10 +1693,11 @@ function mixComp(it){ var m=it.mix, a=mixOf(it), out=[], ix={};
   return out; }
 function mixAmt(id,q,lg){ var it=byId[id]; lg=lg||lang; if(it&&it.unit==='kg') return q<1?Math.round(q*1000)+MXU.g[lg]:qNum(q,lg)+MXU.kg[lg]; return (Math.round(q*100)/100)+MXU.pc[lg]; }
 function mixNm(id,lg){ var it=byId[id]; return it?(lg?(it.name[lg]||it.name.tr||''):L(it.name)):id; }
-/* serbest içerikli set (yılbaşı): fark, yemeklerin sitedeki fiyatıyla hesaplanır. Eklenen tam fiyatla, çıkarılan setin indirim oranıyla. */
+/* serbest içerikli set (yılbaşı): set indirimi yalnızca standart içerik içindir. Eklenen her yemek sitedeki tam fiyatıyla eklenir,
+   çıkarılan her yemek indirimli değeriyle düşer. Yani değiş tokuşla standart setten daha avantajlı bir set yapılamaz. */
 function mixUnit(id){ var x=byId[id]; if(!x) return 0; var n=x.unit==='custom'?/^(\d+)\s*adet$/i.exec(String((x.unitText&&x.unitText.tr)||'').trim()):null; return n?x.price/(+n[1]):x.price; }
-function mixPrice(it,base,a){ var m=it.mix, std=0, cur=0; m.opts.forEach(function(o,k){ var u=mixUnit(o.id)*o.q; std+=u*m.def[k]; cur+=u*a[k]; });
-  var d=Math.round((cur-std)*100)/100; if(!d||!(std>0)) return base; return Math.round(base+(d>0?d:d*Math.min(1,base/std))); }
+function mixPrice(it,base,a){ var m=it.mix, std=0, add=0, rem=0; m.opts.forEach(function(o,k){ var u=mixUnit(o.id)*o.q, d=a[k]-m.def[k]; std+=u*m.def[k]; if(d>0) add+=u*d; else rem-=u*d; });
+  if(!(std>0)||(!add&&!rem)) return base; return Math.ceil(Math.round((base+add-rem*Math.min(1,base/std))*100)/100); }
 function linePrice(it,now){ var b=effPrice(it,now); return it.mix&&it.mix.free&&mixCustom(it)?mixPrice(it,b,mixOf(it)):b; }
 function mixText(it,lg){ if(it.mix.free){ var fa=mixOf(it); return it.mix.opts.map(function(o,k){ return fa[k]===it.mix.def[k]?'':mixNm(o.id,lg)+' '+(fa[k]?mixAmt(o.id,o.q*fa[k],lg):MXS.no[lg||lang]); }).filter(Boolean).join(' + '); }
   return mixComp(it).map(function(c){return mixNm(c.id,lg)+' '+mixAmt(c.id,c.q,lg);}).join(' + '); }
