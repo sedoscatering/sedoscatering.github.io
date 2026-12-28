@@ -237,9 +237,10 @@ footer p{font-size:14.5px;opacity:.9;margin-top:6px}
 .mix .mxst button:disabled{opacity:.35;cursor:default}
 .mix .mxl{margin:6px 0 0;font-size:13px;font-weight:700;color:#b45309}
 .mix .mxe{margin:16px 0 4px;padding:8px 12px;border-radius:10px;background:var(--primary);color:#fff;font-size:14px;font-weight:800}.mix .mxh+.mxe{margin-top:6px}
-.mix .mxe.exh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;color:var(--ink);border:1.5px dashed #e07a1f}.mix .mxe.exh small{font-size:12px;font-weight:700;color:#b45309}
+.mix .mxe.exh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#c2410c;color:#fff;margin:0 0 2px;border-radius:0;padding:10px 12px}.mix .mxe.exh small{font-size:12px;font-weight:700;color:#fff}
+.mxxb{margin:18px 0 4px;border:2px solid #c2410c;border-radius:12px;overflow:hidden;background:#fff3e8;color:#2b1a10}.mxxb .mxr{padding:7px 12px;border-top-color:#f3d3b8}.mxxb .mxx small{color:#6b4a35}
 .mix .mxr.mxx{grid-template-columns:1fr auto}.mxx small{display:block;font-size:12.5px;font-weight:600;color:var(--muted,#5b6b62);margin-top:1px}.mxx small b{color:#b45309}
-.mxadd{min-height:34px;border:1.5px solid #e07a1f;background:none;color:#b45309;border-radius:999px;padding:5px 14px;font:800 13px var(--sans);cursor:pointer;white-space:nowrap}
+.mxadd{min-height:34px;border:0;background:#c2410c;color:#fff;border-radius:999px;padding:5px 14px;font:800 13px var(--sans);cursor:pointer;white-space:nowrap}
 .mxt{display:inline-block;font:700 11px var(--sans);color:#b45309;border:1px solid #e07a1f;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
 .mxr.new{animation:mxnew 1.4s ease-out}@keyframes mxnew{0%,40%{background:rgba(224,122,31,.25)}100%{background:transparent}}.mix .mxe+.mxr{border-top:0}
 .mix .mxp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-top:9px;border-top:1.5px solid var(--line);font-size:14px;font-weight:700}.mix .mxp b{font-size:17px;color:var(--primary)}.mix .mxp small{font-weight:600;color:var(--muted,#5b6b62)}
@@ -1716,7 +1717,7 @@ function mixHTML(it){ if(!it.mix||blocked(it)||!cfg.layout.cart) return ''; var 
       '<span class="mxst"><button type="button" data-mix="'+esc(it.id)+'" data-k="'+k+'" data-d="-1" aria-label="'+esc(T('less'))+'"'+(dn?' disabled':'')+'>−</button>'+
       '<button type="button" data-mix="'+esc(it.id)+'" data-k="'+k+'" data-d="1" aria-label="'+esc(T('more'))+'"'+(up?' disabled':'')+'>+</button></span></div>'; });
   m.fixed.forEach(function(f){ if(!m.opts.some(function(o){return o.id===f.id;})) h+='<div class="mxr"><span class="mxn">'+esc(mixNm(f.id))+'</span><span class="mxq">'+esc(mixAmt(f.id,f.q))+'</span><span class="mxst"></span></div>'; });
-  if(xr) h+='<div class="mxe exh">'+esc(MXS.gX[lang])+'<small>'+esc(MXS.gXs[lang])+'</small></div>'+xr;
+  if(xr) h+='<div class="mxxb"><div class="mxe exh">'+esc(MXS.gX[lang])+'<small>'+esc(MXS.gXs[lang])+'</small></div>'+xr+'</div>';
   if(m.free) h+='<div class="mxp"><span>'+esc(MXS.setp[lang])+(low?' <small>('+esc(MXS.minp[lang]+' '+fmt(fmin))+')</small>':'')+'</span><b>'+esc(fmt(linePrice(it)))+'</b></div>';
   h+=left>0?'<div class="mxl">'+esc(MXS.left[lang])+': '+left+' '+esc(MXS.por[lang])+'</div>':'';
   h+='<div class="mxa">'+(cu?'<button type="button" class="mxr0" data-mixr="'+esc(it.id)+'">'+esc(MXS.reset[lang])+'</button>':'<span></span>')+'<button type="button" class="mxok" data-mixt="'+esc(it.id)+'"'+(left!==0?' disabled':'')+'>'+esc(MXS.done[lang])+'</button></div>';
