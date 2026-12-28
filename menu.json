@@ -221,7 +221,77 @@
    "hidden": false,
    "promoPrice": null,
    "promoId": "",
-   "parts": "Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet"
+   "parts": "Zeytinyağlı Sarma — 500 gr\nKuru Patlıcan Dolması — 250 gr\nKuru Biber Dolması — 250 gr\nÇiğ Köfte — 500 gr\nPeynirli Sigara Böreği — 500 gr\nİçli Köfte — 10 adet\nMimoza Salatası — 1 kg\nHaydari — 500 gr\nŞakşuka — 500 gr\nMor Lahana Turşusu — 500 gr\nRenkli Peynir Topları — 15 adet\nKanepe — 15 adet",
+   "mix": {
+    "free": true,
+    "min": 0.75,
+    "opts": [
+     {
+      "id": "sarma",
+      "q": 0.5
+     },
+     {
+      "id": "kuru-patlican",
+      "q": 0.25
+     },
+     {
+      "id": "kuru-biber",
+      "q": 0.25
+     },
+     {
+      "id": "cig-kofte",
+      "q": 0.5
+     },
+     {
+      "id": "sigara-peynir",
+      "q": 0.5
+     },
+     {
+      "id": "icli-kofte",
+      "q": 5
+     },
+     {
+      "id": "mimoza",
+      "q": 0.5
+     },
+     {
+      "id": "haydari",
+      "q": 0.5
+     },
+     {
+      "id": "saksuka",
+      "q": 0.5
+     },
+     {
+      "id": "mor-lahana-tursusu",
+      "q": 0.5
+     },
+     {
+      "id": "peynir-topu",
+      "q": 15
+     },
+     {
+      "id": "kanepe",
+      "q": 15
+     }
+    ],
+    "def": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "slots": 0,
+    "fixed": []
+   }
   },
   {
    "id": "yeni-il-10",
@@ -272,7 +342,77 @@
    "hidden": false,
    "promoPrice": 350,
    "promoId": "pyeniil2027",
-   "parts": "Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet"
+   "parts": "Zeytinyağlı Sarma — 1 kg\nKuru Patlıcan Dolması — 500 gr\nKuru Biber Dolması — 500 gr\nÇiğ Köfte — 1 kg\nPeynirli Sigara Böreği — 1 kg\nİçli Köfte — 20 adet\nMimoza Salatası — 1 kg\nHaydari — 1 kg\nŞakşuka — 1 kg\nMor Lahana Turşusu — 1 kg\nRenkli Peynir Topları — 30 adet\nKanepe — 30 adet",
+   "mix": {
+    "free": true,
+    "min": 0.75,
+    "opts": [
+     {
+      "id": "sarma",
+      "q": 0.5
+     },
+     {
+      "id": "kuru-patlican",
+      "q": 0.25
+     },
+     {
+      "id": "kuru-biber",
+      "q": 0.25
+     },
+     {
+      "id": "cig-kofte",
+      "q": 0.5
+     },
+     {
+      "id": "sigara-peynir",
+      "q": 0.5
+     },
+     {
+      "id": "icli-kofte",
+      "q": 5
+     },
+     {
+      "id": "mimoza",
+      "q": 0.5
+     },
+     {
+      "id": "haydari",
+      "q": 0.5
+     },
+     {
+      "id": "saksuka",
+      "q": 0.5
+     },
+     {
+      "id": "mor-lahana-tursusu",
+      "q": 0.5
+     },
+     {
+      "id": "peynir-topu",
+      "q": 15
+     },
+     {
+      "id": "kanepe",
+      "q": 15
+     }
+    ],
+    "def": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "slots": 0,
+    "fixed": []
+   }
   },
   {
    "id": "maras",
@@ -2858,7 +2998,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 51,
+ "mig": 52,
  "pay": {
   "wa": {
    "on": true
