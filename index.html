@@ -878,7 +878,8 @@ var cfg=null, baked=null, byId={}, lang='tr', cart={};
 var isAdmin=false, db=null, docRef=null, assets=null, ON_CLAUDE=false;
 var DAY=86400000, MIN=60000;
 try{var sl=localStorage.getItem('sedos-lang'); if(LANGS.indexOf(sl)>-1) lang=sl;}catch(e){}
-try{var sc=JSON.parse(localStorage.getItem('sedos-cart')||'{}'); if(sc&&typeof sc==='object'&&!Array.isArray(sc)) cart=sc;}catch(e){}
+/* sepet geçicidir: sayfa yenilenince boş başlar, içerik değişiklikleri de kalmaz */
+try{['sedos-cart','sedos-opt','sedos-mix'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
@@ -1653,14 +1654,14 @@ function syncLinks(){
   $$('[data-wa]').forEach(function(a){a.href=waLink(TM('hello'));});
   $('#send').href=BK.sent&&BK.sentMsg?waLink(BK.sentMsg):deliveryValid()?waLink(orderMsg()):'#';
 }
-function saveCart(){try{localStorage.setItem('sedos-cart',JSON.stringify(cart));localStorage.setItem('sedos-opt',JSON.stringify(OPT));localStorage.setItem('sedos-mix',JSON.stringify(MIX));}catch(e){}}
-var OPT={}; try{var so=JSON.parse(localStorage.getItem('sedos-opt')||'{}'); if(so&&typeof so==='object'&&!Array.isArray(so)) OPT=so;}catch(e){}
+function saveCart(){ /* sepetten çıkan ürün standart haline döner */ [MIX,MIXOPEN,OPT].forEach(function(o){ Object.keys(o).forEach(function(k){ if(!(cart[k]>0)) delete o[k]; }); }); }
+var OPT={};
 var OPTSTR={pick:{tr:'Nasıl hazırlansın?',az:'Necə hazırlansın?',ru:'Как приготовить?',en:'How should we prepare it?'},
   need:{tr:'Lütfen hazırlama şeklini seçin',az:'Zəhmət olmasa hazırlanma üsulunu seçin',ru:'Пожалуйста, выберите способ приготовления',en:'Please choose how it should be prepared'}};
 function optOf(it){ var o=it&&it.opts&&it.opts.length?it.opts[+OPT[it.id]]:null; return (o&&OPT[it.id]!=null&&OPT[it.id]!=='')?o:null; }
 function optName(it,lg){ var o=optOf(it), n=lg?(it.name[lg]||it.name.tr||''):L(it.name); if(mixCustom(it)) return n+' ('+mixText(it,lg)+')'; return o?n+' ('+(lg?(o[lg]||o.tr):L(o))+')':n; }
 /* ---- tepsi içeriği değiştirme (Maraş Tepsi): bir parçayı azaltıp aynı değerde başka parçayı artırma ---- */
-var MIX={}, MIXOPEN={}, MIXNEW='', MIXT=0; try{var sm=JSON.parse(localStorage.getItem('sedos-mix')||'{}'); if(sm&&typeof sm==='object'&&!Array.isArray(sm)) MIX=sm;}catch(e){}
+var MIX={}, MIXOPEN={}, MIXNEW='', MIXT=0;
 var MXS={btn:{tr:'İçeriği değiştir',az:'Tərkibini dəyiş',ru:'Изменить состав',en:'Change contents'},
   done:{tr:'Tamam',az:'Hazırdır',ru:'Готово',en:'Done'},
   reset:{tr:'Standart içeriğe dön',az:'Standart tərkibə qaytar',ru:'Вернуть стандартный состав',en:'Back to standard'},
@@ -1747,6 +1748,7 @@ function refreshCard(id){var it=byId[id]; if(!it) return; $$('.act[data-for]').f
 function setQty(id,q){
   var it=byId[id]; if(!it||blocked(it)||!showable(it)) return;
   var prev=cart[id]||0;
+  if(!prev){ delete MIX[id]; delete MIXOPEN[id]; }
   q=normQ(it,q); if(q>0) cart[id]=q; else delete cart[id];
   saveCart(); refreshCard(id); renderBar(); refreshOffer();
   if(q>prev) track('add_to_cart',{id:id,name:L(it.name),value:effPrice(it)*(q-prev)});
