@@ -1147,7 +1147,8 @@ function normalize(c){
   if(!(+c.mig>=51)){ c.items.forEach(function(i){ if(i.id==='cig-kofte'){ i.img='img/cig-kofte-2.jpg'; i.full=''; } }); }
   if(!(+c.mig>=52)){ var M52={"yeni-il-5":{"free":true,"min":0.75,"opts":[{"id":"sarma","q":0.5},{"id":"kuru-patlican","q":0.25},{"id":"kuru-biber","q":0.25},{"id":"cig-kofte","q":0.5},{"id":"sigara-peynir","q":0.5},{"id":"icli-kofte","q":5},{"id":"mimoza","q":0.5},{"id":"haydari","q":0.5},{"id":"saksuka","q":0.5},{"id":"mor-lahana-tursusu","q":0.5},{"id":"peynir-topu","q":15},{"id":"kanepe","q":15}],"def":[1,1,1,1,1,2,2,1,1,1,1,1]},"yeni-il-10":{"free":true,"min":0.75,"opts":[{"id":"sarma","q":0.5},{"id":"kuru-patlican","q":0.25},{"id":"kuru-biber","q":0.25},{"id":"cig-kofte","q":0.5},{"id":"sigara-peynir","q":0.5},{"id":"icli-kofte","q":5},{"id":"mimoza","q":0.5},{"id":"haydari","q":0.5},{"id":"saksuka","q":0.5},{"id":"mor-lahana-tursusu","q":0.5},{"id":"peynir-topu","q":15},{"id":"kanepe","q":15}],"def":[2,2,2,2,2,4,2,2,2,2,2,2]}}; c.items.forEach(function(i){ if(M52[i.id]&&!i.mix) i.mix=fixMix(M52[i.id]); }); }
   if(!(+c.mig>=53)){ c.items.forEach(function(i){ if((i.id==='yeni-il-5'||i.id==='yeni-il-10')&&i.mix&&i.mix.free) ["makarna-salatasi", "patates-salatasi", "havuc-tarator", "muhammara", "lobya"].forEach(function(x){ if(i.mix.opts.some(function(o){return o.id===x;})||!c.items.some(function(y){return y.id===x;})) return; i.mix.opts.push({id:x,q:0.5}); i.mix.def.push(0); }); }); }
-  c.mig=53;
+  if(!(+c.mig>=54)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'){ i.img='img/icli-kofte-2.jpg'; i.full=''; } }); }
+  c.mig=54;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }

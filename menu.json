@@ -991,7 +991,7 @@
     "until": ""
    },
    "stock": null,
-   "img": "img/icli-kofte.jpg",
+   "img": "img/icli-kofte-2.jpg",
    "full": "",
    "type": "std",
    "qMin": 10,
@@ -3048,7 +3048,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 53,
+ "mig": 54,
  "pay": {
   "wa": {
    "on": true
