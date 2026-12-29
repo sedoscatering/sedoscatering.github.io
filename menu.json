@@ -208,7 +208,8 @@
    "win": {
     "from": "2026-12-30",
     "to": "2026-12-31",
-    "until": "2026-12-28"
+    "until": "2026-12-30",
+    "untilT": "17:00"
    },
    "stock": null,
    "img": "img/yeniil-tepsi-5.jpg",
@@ -354,7 +355,8 @@
    "win": {
     "from": "2026-12-30",
     "to": "2026-12-31",
-    "until": "2026-12-28"
+    "until": "2026-12-30",
+    "untilT": "17:00"
    },
    "stock": null,
    "img": "img/yeniil-tepsi-10.jpg",
@@ -3016,14 +3018,14 @@
     "en": "New Year Platter 2027 — from 200 AZN"
    },
    "text": {
-    "tr": "Maraş Tepsisi + 6 çeşit meze.\n5 kişilik: 200 AZN · 10 kişilik (2 kat porsiyon): 400 yerine 350 AZN.\nSon sipariş: 28 Aralık · Teslimat: 30–31 Aralık.\nBelli bir tutara kadar Bolt ile teslimat (Bolt ücreti müşteriye ait), üstünü gelip kendiniz alırsınız.",
-    "az": "Maraş tepsisi + 6 çeşid meze.\n5 nəfərlik: 200 AZN · 10 nəfərlik (2 qat porsiya): 400 əvəzinə 350 AZN.\nSon sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.\nMüəyyən həddə qədər Bolt ilə çatdırılma (Bolt ödənişi müştəriyə aiddir), yuxarısı özünüz götürürsünüz.",
-    "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 28 декабря · Доставка 30–31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.",
-    "en": "Maras platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 28 Dec · Delivery 30–31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
+    "tr": "Maraş Tepsisi + 6 çeşit meze.\n5 kişilik: 200 AZN · 10 kişilik (2 kat porsiyon): 400 yerine 350 AZN.\nSon sipariş: 30 Aralık 17:00 · Teslimat: en geç 31 Aralık.\nBelli bir tutara kadar Bolt ile teslimat (Bolt ücreti müşteriye ait), üstünü gelip kendiniz alırsınız.",
+    "az": "Maraş tepsisi + 6 çeşid meze.\n5 nəfərlik: 200 AZN · 10 nəfərlik (2 qat porsiya): 400 əvəzinə 350 AZN.\nSon sifariş: 30 dekabr 17:00 · Çatdırılma: ən gec 31 dekabr.\nMüəyyən həddə qədər Bolt ilə çatdırılma (Bolt ödənişi müştəriyə aiddir), yuxarısı özünüz götürürsünüz.",
+    "ru": "Поднос «Мараш» + 6 видов закусок.\nНа 5 персон: 200 AZN · на 10 персон (двойная порция): 350 AZN вместо 400.\nЗаказ до 30 декабря, 17:00 · Доставка не позднее 31 декабря.\nДо определённого объёма — доставка Bolt (оплачивает получатель), больше — самовывоз.",
+    "en": "Maras platter + 6 kinds of meze.\nFor 5: 200 AZN · For 10 (double portion): 350 AZN instead of 400.\nOrder by 30 Dec, 17:00 · Delivery by 31 Dec.\nBolt delivery up to a certain size (fee paid by the customer); larger orders are picked up."
    },
    "img": "img/yeniil-vitrin.jpg",
    "start": "",
-   "end": "2026-12-28T23:59",
+   "end": "2026-12-30T17:00",
    "banner": true,
    "popup": true,
    "cta": "cat",
@@ -3090,7 +3092,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 55,
+ "mig": 56,
  "pay": {
   "wa": {
    "on": true
