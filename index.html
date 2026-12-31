@@ -1150,7 +1150,8 @@ function normalize(c){
   if(!(+c.mig>=54)){ c.items.forEach(function(i){ if(i.id==='icli-kofte'){ i.img='img/icli-kofte-2.jpg'; i.full=''; } }); }
   if(!(+c.mig>=55)){ c.items.forEach(function(i){ if(/^sigara-(patates|peynir|kiymali)$/.test(i.id)&&!(i.opts&&i.opts.length)) i.opts=[{"tr": "Buzluk için", "az": "Dondurucu üçün", "ru": "Для морозилки", "en": "For the freezer"}, {"tr": "Kızartma", "az": "Qızardılmış", "ru": "Жареные", "en": "Fried"}]; }); }
   if(!(+c.mig>=56)){ c.items.forEach(function(i){ if(i.id==='yeni-il-5'||i.id==='yeni-il-10') i.win={from:'2026-12-30',to:'2026-12-31',until:'2026-12-30',untilT:'17:00'}; }); (c.promos||[]).forEach(function(p){ if(p.id!=='pyeniil2027') return; p.active=true; p.end='2026-12-30T17:00'; var X={"tr": ["Son sipariş: 28 Aralık · Teslimat: 30–31 Aralık.", "Son sipariş: 30 Aralık 17:00 · Teslimat: en geç 31 Aralık."], "az": ["Son sifariş: 28 dekabr · Çatdırılma: 30–31 dekabr.", "Son sifariş: 30 dekabr 17:00 · Çatdırılma: ən gec 31 dekabr."], "ru": ["Заказ до 28 декабря · Доставка 30–31 декабря.", "Заказ до 30 декабря, 17:00 · Доставка не позднее 31 декабря."], "en": ["Order by 28 Dec · Delivery 30–31 Dec.", "Order by 30 Dec, 17:00 · Delivery by 31 Dec."]}; Object.keys(X).forEach(function(l){ if(p.text&&p.text[l]) p.text[l]=p.text[l].replace(X[l][0],X[l][1]); }); }); }
-  c.mig=56;
+  if(!(+c.mig>=57)){ c.items.forEach(function(i){ if(/^(havuc-tarator|saksuka|muhammara)$/.test(i.id)) i.price=30; }); }
+  c.mig=57;
   c.rev=num(c.rev,0,0); c.v=1;
   return c;
 }
