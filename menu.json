@@ -284,7 +284,7 @@
       "q": 0.5
      },
      {
-      "id": "havuc-tarator",
+      "id": "havuc-tarator-eski",
       "q": 0.5
      },
      {
@@ -431,7 +431,7 @@
       "q": 0.5
      },
      {
-      "id": "havuc-tarator",
+      "id": "havuc-tarator-eski",
       "q": 0.5
      },
      {
@@ -2695,10 +2695,10 @@
    "id": "havuc-tarator",
    "cat": "salata",
    "name": {
-    "tr": "Havuç Tarator",
-    "az": "Yerkökü tarator",
-    "ru": "Морковный таратор",
-    "en": "Carrot Tarator (Yogurt Dip)"
+    "tr": "Cevizli Havuçlu Tarator",
+    "az": "Qozlu yerkökü tarator",
+    "ru": "Морковный таратор с грецким орехом",
+    "en": "Carrot Tarator with Walnuts"
    },
    "desc": {
     "tr": "",
@@ -2706,7 +2706,7 @@
     "ru": "",
     "en": ""
    },
-   "price": 30,
+   "price": 35,
    "unit": "kg",
    "unitText": {
     "tr": "",
@@ -3005,6 +3005,51 @@
    "hidden": false,
    "promoPrice": null,
    "promoId": ""
+  },
+  {
+   "id": "havuc-tarator-eski",
+   "cat": "salata",
+   "name": {
+    "tr": "Havuç Tarator",
+    "az": "Yerkökü tarator",
+    "ru": "Морковный таратор",
+    "en": "Carrot Tarator (Yogurt Dip)"
+   },
+   "desc": {
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
+   },
+   "price": 30,
+   "unit": "kg",
+   "unitText": {
+    "tr": "",
+    "az": "",
+    "ru": "",
+    "en": ""
+   },
+   "badge": {
+    "text": {},
+    "color": "#c0392b",
+    "pos": "tl"
+   },
+   "win": {
+    "from": "",
+    "to": "",
+    "until": ""
+   },
+   "stock": null,
+   "img": "img/havuc-tarator.jpg",
+   "full": "",
+   "type": "std",
+   "qMin": 1,
+   "qStep": 1,
+   "pop": false,
+   "sold": false,
+   "hidden": true,
+   "promoPrice": null,
+   "promoId": ""
   }
  ],
  "promos": [
@@ -3092,7 +3137,7 @@
   "ru": "az",
   "en": "en"
  },
- "mig": 57,
+ "mig": 58,
  "pay": {
   "wa": {
    "on": true
